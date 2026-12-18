@@ -1759,7 +1759,10 @@ const origins=[
 ['섬서성 · 화음','농부','가난함','밤새 내린 봄비가 메마른 밭을 적시던 새벽, 첫 울음을 터뜨렸습니다.'],
 ['절강성 · 항주','뱃사공','보통','서호에 물안개가 걷힐 무렵, 나루터 끝 작은 집에서 태어났습니다.'],
 ['사천성 · 성도','대장장이','넉넉함','당신의 울음소리를 듣고 아버지는 한낮에 대장간 문을 닫았습니다.'],
-['하남성 · 낙양','표사','보통','긴 표행을 마친 아버지가 대문을 열 때, 안방에서 당신의 울음소리가 들렸습니다.']]
+['하남성 · 낙양','표사','보통','긴 표행을 마친 아버지가 대문을 열 때, 안방에서 당신의 울음소리가 들렸습니다.'],
+['강소성 · 양주','소금 상인','넉넉함','운하에 소금배가 줄지어 들어오던 저녁, 창고 위 다락방에서 태어났습니다.'],
+['안휘성 · 흡현','차농','빠듯함','황산 기슭 차밭에 첫물 찻잎이 돋던 날, 안개 속 초가에서 태어났습니다.'],
+['신강 · 하미','낙타 대상','가난함','모래바람이 멎은 새벽, 대상 행렬의 천막 안에서 첫 울음을 터뜨렸습니다.']]
 let training=1,selected=1;let scores=[],origin,randomName,randomSex,health,lifeName
 const pick=a=>a[Math.floor(Math.random()*a.length)]
 function identity(){
@@ -2022,7 +2025,7 @@ if(k==='p'){s.persona??={};for(let [a,n] of Object.entries(v))s.persona[a]=(s.pe
 if(k==='scroll'){s.items??=[];if(!s.items.includes(v))s.items.push(v);continue}
 if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()-v)/65))),enemy:v};continue}
 if(k==='flag'){s.flags.push(v);s.moments??={};s.moments[v]=date()}
-else if(k==='sect'){s.sect=v;s.skill+=4;s.qi+=2;s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';meet(s.masterName)}
+else if(k==='sect'){let r=sects.indexOf(v);if(r>=0&&r!==s.region){s.region=r;if(!s.discovered.includes(r))s.discovered.push(r)}s.sect=v;s.skill+=4;s.qi+=2;s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';meet(s.masterName)}
 else if(k==='death')die(v)
 else if(typeof v==='number')s[k]=(s[k]||0)+v
 else s[k]=v
@@ -2085,6 +2088,7 @@ log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.',
 if(s.m<s.next)return
 s.next=s.m+(a<12?[16,11,8][s.freq]+num(Math.random()*4):[38,24,14][s.freq]+num(Math.random()*8))
 let pool=stories.filter(t=>a>=t[0]&&a<=t[1]&&!s.seen.includes(t[2])&&(!t[5]||t[5]()))
+if(a>=10&&a<=16&&!s.sect&&!s.skill&&!s.flags.includes('wander')&&chance(.12)){s.flags.push('wander');return offer(pick(sects.filter((x,i)=>i!==s.region)))}
 if(a>=10&&!s.flags.includes('decline')&&!s.sect&&!s.skill&&a<35&&chance(p===2?.85:.53))return offer()
 if(a>=10&&p===2&&chance(.25)){
 let rate=clamp(15+s.stats[4]*.3+s.skill*.25+(s.pet?12:0))
@@ -2097,7 +2101,7 @@ let difficulty=10+num(Math.random()*100)
 if(a>=50&&chance(.52)){let who=pick(['옛 벗','이웃집 노인','마을 어른']);return event(pick(['오후의 찻자리','바둑 한 판','오랜 나들이']),'볕 좋은 오후, '+who+'이 술병 하나를 들고 찾아왔다. 머리가 희끗한 얼굴에 웃음 주름이 깊다.\n“자네 젊을 때 기억나나? 그때 참 대단했지.” 그가 툇마루에 걸터앉는다.\n먼 산에 아지랑이가 핀다.',['옛이야기를 나눈다','해가 질 때까지 웃었다. 잊었던 이름들이 하나씩 되살아났다.',{heart:4,family:2}],['함께 뒷산을 걷는다','느린 걸음으로 뒷산을 올랐다. 오랜만에 마음이 맑아졌다.',{health:3}],['젊은이들에게 들려줄 이야기를 정리한다','그와 함께 지난 일을 하나하나 짚어 가며 적었다. 손주들이 그 기록을 돌려 읽었다.',{knowledge:2,fame:2,family:2}],['바둑판을 꺼낸다','“이번엔 안 봐준다.” 저녁 먹는 것도 잊고 세 판을 내리 두었다.',{heart:5}])}if(s.skill&&chance(.5))return event('외나무다리','계곡 위 외나무다리. 반쯤 건넜을 때 맞은편에서 칼을 찬 낭인이 올라섰다. 한 사람이 겨우 지날 만한 폭이다.\n“비켜라.” 낭인이 턱짓한다. '+(power()<difficulty?'손등의 흉터와 무게중심이 예사롭지 않다. 쉽지 않은 상대다.':'어깨에 힘이 들어가 있고 발이 들떠 있다. 빈틈이 보인다.')+'\n발아래로 계곡물이 하얗게 부서진다.',['검을 든다','검을 뽑자 낭인의 눈빛이 달라졌다. 다리가 출렁였다.',{fight:difficulty,p:{brave:1}}],['길을 비킨다','뒷걸음으로 다리를 되돌아 나왔다. 낭인이 코웃음을 치며 지나갔다.',{p:{brave:-1}}],['“같이 건넙시다.” 하고 웃는다','먼저 몸을 옆으로 돌려 어깨를 내주었다. 낭인이 잠시 멈칫하더니 피식 웃었다. 둘이 어깨를 스치며 지나갔다.',{heart:2,p:{kind:1}},{kind:2}],['다리 밧줄을 흔들어 균형을 무너뜨린다','밧줄을 발로 힘껏 차자 다리가 크게 출렁였다. 낭인이 허우적대다 난간에 매달렸다. 그 옆을 유유히 지나갔다.',{fame:1,p:{honest:-2}},{honest:-2}])
 event('약장수의 봇짐','길가 느티나무 아래 늙은 약장수가 주저앉아 있다. 봇짐 끈이 끊어져 약병들이 흙바닥에 굴러다닌다.\n“허리가…… 허리가 나가서…….” 노인이 신음한다. 봇짐 옆에는 묵직한 돈주머니가 아무렇게나 놓여 있다.\n오가는 사람은 없다.',['봇짐을 고쳐 메고 마을까지 업어 드린다','노인을 업고 십 리를 걸었다. 마을 어귀에서 노인이 흰 사기 약병 하나를 내 손에 쥐여 주었다. “설련환(雪蓮丸)이라네. 천산 꼭대기 눈 속에서 핀 연꽃으로 지은 거지. 숨이 넘어갈 때 한 알 삼키게.”',{pills:1,fame:1,p:{kind:1}}],['돈주머니를 슬쩍한다','허리를 굽혀 약병을 주워 주는 척하며 돈주머니를 소매에 넣었다. 동전 소리에 노인이 고개를 들었다.',{money:1300,evil:6,crime:4,p:{honest:-2}}],['약을 넉넉히 사 드린다','“장사 공쳤으니 제가 몇 병 사지요.” 노인이 눈물을 글썽이며 약을 싸 주었다.',{money:-300,pills:1,p:{kind:1}}],['약초 이야기를 청해 듣는다','노인을 그늘에 앉히고 허리를 주물러 드렸다. 노인은 고마워하며 약초 보는 법을 한참 들려주었다.',{knowledge:4,p:{curious:1}},{curious:2}])
 }
-function offer(){let name=sects[s.region],P=SECT[name],dark=name==='천마신교'?{evil:3}:{};event('사문의 초대','마을 공터에서 '+(s.flags.includes('tale')?'이야기꾼에게 들은 검법을 흉내 내고':'나뭇가지를 휘두르며 놀고')+' 있는데, 지나가던 '+jo(P.who,'이가')+' 발을 멈췄다. '+P.look+'.\n그가 한참 내 손목과 발놀림을 지켜보더니 다가와 어깨를 짚었다. 단단한 손이다.\n'+P.line+'\n“나는 '+name+'의 '+P.master+(/[가-힣]/.test(P.master.slice(-1))&&(P.master.charCodeAt(P.master.length-1)-44032)%28?'이다':'다')+'.”',['무릎 꿇고 입문한다','그 자리에서 세 번 절했다. 떠나던 날 새벽, 어머니는 대문 밖까지 따라 나와 오래 손을 흔들었다. '+P.join,{sect:name,p:{brave:1},...dark}],['부모님 허락부터 받겠다고 한다','“집에 가서 여쭙고 오겠습니다.” 그가 웃었다. “효심이 있구나.” 부모님은 밤새 의논한 끝에 보따리를 싸 주셨다. '+P.join,{sect:name,family:3,p:{honest:1},...dark}],['혼자 익히겠다고 한다','“제 길은 제가 찾겠습니다.” 그는 어깨를 으쓱하고 기본 자세 하나만 일러 주고 떠났다. 그날부터 나무 검으로 그 자세를 수천 번 반복했다.',{skill:1,p:{brave:1}}],['집에 남는다','“집안일을 거들어야 해서요.” 그는 아쉬운 얼굴로 돌아섰다. 그날 저녁, 가족과 둘러앉은 밥상이 유난히 따뜻했다.',{family:5,flag:'decline'}],['무엇을 가르치는지 캐묻는다','“'+tech0(name)+'입니까? 내공은 언제 배웁니까?” 질문이 끝없이 이어지자 그가 껄껄 웃었다. “그 호기심이면 됐다. 따라오너라.” '+P.join,{sect:name,knowledge:2,p:{curious:1},...dark},{curious:3}])}
+function offer(far){let name=far||sects[s.region],P=SECT[name],dark=name==='천마신교'?{evil:3}:{},dec=far?{}:{flag:'decline'},go=far?' 그를 따라 '+regions[sects.indexOf(name)]+'까지 석 달을 걸었다.':'';event(far?'먼 곳의 손님':'사문의 초대',(far?'장날 객잔 앞에서 ':'마을 공터에서 ')+(s.flags.includes('tale')?'이야기꾼에게 들은 검법을 흉내 내고':'나뭇가지를 휘두르며 놀고')+' 있는데, '+(far?'낯선 ':'지나가던 ')+jo(P.who,'이가')+' 발을 멈췄다. '+(far?'먼 '+regions[sects.indexOf(name)]+'에서 볼일을 보러 왔다가 돌아가는 길이라 했다. ':'')+P.look+'.\n그가 한참 내 손목과 발놀림을 지켜보더니 다가와 어깨를 짚었다. 단단한 손이다.\n'+P.line+'\n“나는 '+name+'의 '+P.master+(/[가-힣]/.test(P.master.slice(-1))&&(P.master.charCodeAt(P.master.length-1)-44032)%28?'이다':'다')+'.”',['무릎 꿇고 입문한다','그 자리에서 세 번 절했다. 떠나던 날 새벽, 어머니는 대문 밖까지 따라 나와 오래 손을 흔들었다.'+go+' '+P.join,{sect:name,p:{brave:1},...dark}],['부모님 허락부터 받겠다고 한다','“집에 가서 여쭙고 오겠습니다.” 그가 웃었다. “효심이 있구나.” 부모님은 밤새 의논한 끝에 보따리를 싸 주셨다.'+go+' '+P.join,{sect:name,family:3,p:{honest:1},...dark}],['혼자 익히겠다고 한다','“제 길은 제가 찾겠습니다.” 그는 어깨를 으쓱하고 기본 자세 하나만 일러 주고 떠났다. 그날부터 나무 검으로 그 자세를 수천 번 반복했다.',{skill:1,p:{brave:1}}],['집에 남는다','“집안일을 거들어야 해서요.” 그는 아쉬운 얼굴로 돌아섰다. 그날 저녁, 가족과 둘러앉은 밥상이 유난히 따뜻했다.',{family:5,...dec}],['무엇을 가르치는지 캐묻는다','“'+tech0(name)+'입니까? 내공은 언제 배웁니까?” 질문이 끝없이 이어지자 그가 껄껄 웃었다. “그 호기심이면 됐다. 따라오너라.”'+go+' '+P.join,{sect:name,knowledge:2,p:{curious:1},...dark},{curious:3}])}
 function tech0(n){return styles[sects.indexOf(n)]||'검법'}
 
 let clock=0,backRun=false,ctxMusic,melody
