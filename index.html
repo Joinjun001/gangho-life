@@ -2040,7 +2040,7 @@ const NPC=[['고향','덕구','이웃집 동무. 받은 것은 묵 한 사발로
 let met=[]
 function meet(t){t=String(t);for(const [,n] of NPC)if(t.includes(n)&&!met.includes(n))met.push(n);if(t.includes('진무결')&&!met.includes('진무결'))met.push('진무결')}
 const GIVEN=['서하','운','설','하진','연','소월','이현','도윤','무영','청','유진','하림','수아','태경','은호','정원','가람','온'],SUR=[...'유정백진한서강임윤천소위설']
-function npcCard(c,k,g,n,disp,real,d,id){document.querySelector('.npcmodal')?.remove();let m=add(document.body,'div','','npcmodal'),card=add(m,'div','','npccard'+(k?'':' locked')),big=add(card,'div',k?'':'?','big'),b=add(card,'div','','body');m.onclick=e=>{if(e.target===m)m.remove()};let x=add(card,'button','✕','x');x.onclick=()=>m.remove();
+function npcCard(c,k,g,n,disp,real,d,id){document.querySelector('.npcmodal')?.remove();let m=add(document.querySelector('article')||document.body,'div','','npcmodal'),card=add(m,'div','','npccard'+(k?'':' locked')),big=add(card,'div',k?'':'?','big'),b=add(card,'div','','body');m.onclick=e=>{if(e.target===m)m.remove()};let x=add(card,'button','✕','x');x.onclick=()=>m.remove();
 if(k){let im=add(big,'img','');im.alt=disp;im.onerror=()=>{im.remove();big.textContent=n.split(' ').pop()[0]};im.src='portraits/'+id+(id==='seoha'||id==='sowol'?(s.sex==='여'?'_m':'_f'):'')+'.jpg'}
 add(b,'div',g==='고향'||g==='인연'?g:g+' 사람','tag');add(b,'h3',k?disp+(real?' (외팔이 노인)':''):'? ? ?');
 if(k){add(b,'p',d);add(b,'p',NPCD[id]+(real?' 본명은 진무결(陳無訣). 끝내 쓰지 못한 마지막 초식을 책 속에 남겼다.':''),'more');let r=[];if(s.masterName===n)r.push('나의 사부');if(s.sect&&SECT[s.sect]?.senior===n)r.push('나의 사형');if(s.married&&who('배우자')===n)r.push('나의 배우자');if(s.friend===n)r.push('나의 오랜 벗');if(s.student&&n==='도윤')r.push('나의 제자');if(r.length)add(b,'div','이번 생 · '+r.join(' · '),'rel')}
