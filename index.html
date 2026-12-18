@@ -33,7 +33,11 @@ article.dark{--paper:#132c31;--ink:#f0ead8;--sub:#b9d4cf;--red:#ffc591;--line:#b
 #manual{padding:6px 0}#manual h2{margin:6px 0;font-size:25px}#manual p{margin:10px 0 16px}#dots{display:flex;gap:5px;margin:8px 0}#dots span{height:7px;border-radius:2px;background:var(--line);flex:1}#dots .lit{background:var(--red)}#manual button{margin-top:15px}#manual button:disabled{background:var(--line);color:var(--ink);cursor:default}#manual .row{margin-top:8px}
 @media(max-width:600px){#tabs button{font-size:12px}.books{display:block}.shelf{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.book{gap:5px;padding:10px 5px}.book b{font-size:14px}.book svg{width:22px;height:22px}.mainMark{font-size:10px}#openArts{width:48px;padding:6px 0;margin:0}aside{flex-wrap:wrap;gap:6px}#ways{width:118px}#bio{flex-wrap:wrap}}
 body{font-size:16px;background:#ebe8de;padding:clamp(0px,3vw,44px) 0}body:has(.dark){background:#0a1d21}article{box-shadow:0 14px 60px #17282220}header{flex-wrap:wrap}button,select{font-size:14px}small,time{font-size:14px}button:disabled{opacity:.48;cursor:default}#scene{min-height:118px}#menu,.settings,.grid,#ways{display:flex;gap:5px;flex-wrap:wrap}.settings{padding:0 6% 16px;gap:16px}.settings select{width:auto;margin:0}#ways{width:auto;max-width:none;margin:10px 0}#ways button{flex:1;min-width:30px}#menu button,.grid button,#choices button,#back,#archive{border:1px solid var(--line)}#menu button{flex:1 0 41%;padding:7px 2px}#panel,#arena{padding:18px 5% 28px}#panel h3,#arena h3{margin:14px 0;color:var(--red)}.sub #content,.sub #birth,.sub footer,.sub #news{display:none}#log{max-height:330px;overflow:auto;padding:5px 9px 8px 1px}#choices{display:block}#choices button{width:100%;text-align:left;margin:5px 0}#choices h3{color:var(--red);margin:10px 0}#choices:not(:empty){padding:14px;background:#8f835a10;border-left:2px solid var(--red)}#arena canvas{position:static;width:100%;height:auto;image-rendering:pixelated}.grid{margin:12px 0}.grid button.on,#tabs .on{background:var(--ink);color:var(--paper)}.rowline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;gap:8px;flex-wrap:wrap}.rowline button{background:var(--line)}.scroll{max-height:410px;overflow:auto}.who{flex-wrap:wrap}#state{font-size:14px}#place h2{font-size:24px}#news{font-size:14px}#log .entry{padding-bottom:10px}#menu{margin-top:10px}#tabs{grid-template-columns:repeat(4,1fr)}.entry button{padding:0;color:var(--red)}#map{width:100%;height:auto;background:#73897e12}#map text{fill:var(--ink);font:15px Batang;cursor:pointer}#map g{cursor:pointer}#map circle{fill:var(--red)}@media(max-width:720px){body{padding:0}#content{display:block;padding:12px 5%}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border:0;padding:0}.bar{display:none}#menu{width:100%;margin:0 0 12px}#menu button{flex:1 0 20%}#ways{width:48%}header{gap:3px;padding:9px 4%}header button{padding:5px}header small{order:1;width:100%}#theme{margin-left:auto}#scene{min-height:92px}#place{padding:13px 5%}#log{max-height:220px}footer{position:sticky;bottom:0;background:var(--paper);z-index:4}footer button{padding:7px 5px}#state{width:100%}#theme{width:62px}.settings{font-size:14px}} #ways{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}#ways button{min-width:0;font-size:16px}#ways button:hover{background:#b7986244}#panel details{margin:8px 0}#panel details summary{padding:6px}#panel .meter{display:block;height:6px}#panel .cta{margin:6px 6px 4px 0}#panel .grid button{min-height:40px}.sub #panel[hidden]{display:none}#birth small{font-size:14px}#log{scrollbar-width:thin}#choices{max-height:none;overflow:visible}#choices p{margin:.55em 0;line-height:1.85}#choices .meta{display:block;color:var(--sub);font-size:12px;margin:-6px 0 4px}
-.npcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 10px;margin:8px 0 6px}.npcgroup{grid-column:1/-1;color:var(--sub);font-size:12px;margin:8px 0 -4px;border-bottom:1px solid var(--line);padding-bottom:4px}.npc{display:flex;flex-direction:column;gap:6px;padding:0;font-size:12.5px;text-align:center;border-radius:8px}.npc:hover{background:none}.npc .face{aspect-ratio:3/4;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;font-size:32px;font-family:serif;color:#2c3d37;background:radial-gradient(circle at 50% 35%,#f4efe1,#d7ceb5 70%,#bfb497);transition:transform .15s}.npc img{width:100%;height:100%;object-fit:cover;display:block}.npc:hover .face,.npc.on .face{transform:translateY(-2px);box-shadow:0 4px 10px #0002}.npc.on .face{outline:2px solid var(--red);outline-offset:1px}.npc.locked .face{background:linear-gradient(160deg,#4b524f,#262b29);color:#ffffff40;font-family:inherit;font-size:26px}.npc.locked span{color:var(--sub);letter-spacing:2px}.npcmodal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0009;animation:npcfade .2s}.npccard{position:relative;width:min(340px,88vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 44px #0007}.npccard .big{aspect-ratio:3/4;display:grid;place-items:center;font-size:72px;font-family:serif;color:#2c3d37;background:radial-gradient(circle at 50% 35%,#f4efe1,#d7ceb5 70%,#bfb497)}.npccard.locked .big{background:linear-gradient(160deg,#4b524f,#262b29);color:#ffffff40;font-family:inherit}.npccard .big img{width:100%;height:100%;object-fit:cover;display:block}.npccard .body{padding:14px 18px 18px}.npccard .tag{font-size:12px;color:var(--sub);letter-spacing:1px}.npccard h3{margin:2px 0 8px;font-size:20px;font-family:serif}.npccard p{margin:0 0 8px;font-size:14px;line-height:1.75}.npccard .more{color:var(--sub)}.npccard .rel{color:var(--red);font-size:13px;margin-top:10px}.npccard .x{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border-radius:50%;background:#000a;color:#fff;border:0;font-size:16px;line-height:32px}@keyframes npcfade{from{opacity:0}}.entry .fx{display:block;color:var(--red);font-size:12.5px;margin-top:3px;opacity:.9}#choices button{padding:9px 12px;line-height:1.5}#choices button:disabled{opacity:.4;cursor:not-allowed}#choices button:disabled:hover{background:none;color:inherit}#choices .next{text-align:center;margin-top:12px}.persona{gap:8px}.persona span{flex:0 0 3.6em;font-size:12px;color:var(--sub)}.persona span+.pmeter+span{text-align:right}.persona b{flex:0 0 5.5em;text-align:right;font-size:12px}.pmeter{flex:1;position:relative;height:6px;border-radius:3px;background:var(--line)}.pmeter i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red)}#choices button:hover{background:var(--ink);color:var(--paper)}#place{padding-top:15px}#planHint{font-size:13px;margin:6px 0;color:var(--sub)}@media(max-width:720px){#menu{margin-top:5px}#ways{width:50%}#planHint{width:100%;margin:0}#scene{min-height:96px}} </style><main>
+.profile{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.pname b{font-family:serif;font-size:20px;margin-right:8px}.pname span{color:var(--sub);font-size:12.5px}.prealm{color:var(--red);font-size:13.5px;margin-top:4px}.psub{color:var(--sub);font-size:12.5px;margin-top:2px}.hintp{color:var(--sub);font-size:12.5px;line-height:1.6}.stat{border-bottom:1px solid var(--line)}.stat summary{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;list-style:none}.stat summary::-webkit-details-marker{display:none}.stat .sn{flex:0 0 3.4em}.smeter{flex:1;position:relative;height:7px;border-radius:4px;background:var(--line)}.smeter span{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ink)}.smeter i{position:absolute;top:-3px;width:2px;height:13px;margin-left:-1px;background:var(--red)}.stat .sg{flex:0 0 4.4em;text-align:right;font-size:12.5px}.stat em{flex:0 0 2.4em;font-style:normal;font-size:11px}.stat em.up{color:#4f8a5b}.stat em.down{color:var(--red)}.stat p{margin:0 0 8px;font-size:13.5px;line-height:1.7;white-space:pre-line}.stat .more,.trait p.more{color:var(--sub);font-size:12.5px}.trait{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:8px 0}.trait b{font-family:serif;font-size:15px;margin-right:6px}.trait span{color:var(--sub);font-size:11.5px}.trait p{margin:4px 0 0;font-size:13px;line-height:1.7}.npcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px 10px;margin:8px 0 6px}.npcgroup{grid-column:1/-1;color:var(--sub);font-size:12px;margin:8px 0 -4px;border-bottom:1px solid var(--line);padding-bottom:4px}.npc{display:flex;flex-direction:column;gap:6px;padding:0;font-size:12.5px;text-align:center;border-radius:8px}.npc:hover{background:none}.npc .face{aspect-ratio:3/4;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;place-items:center;font-size:32px;font-family:serif;color:#2c3d37;background:radial-gradient(circle at 50% 35%,#f4efe1,#d7ceb5 70%,#bfb497);transition:transform .15s}.npc img{width:100%;height:100%;object-fit:cover;display:block}.npc:hover .face,.npc.on .face{transform:translateY(-2px);box-shadow:0 4px 10px #0002}.npc.on .face{outline:2px solid var(--red);outline-offset:1px}.npc.locked .face{background:linear-gradient(160deg,#4b524f,#262b29);color:#ffffff40;font-family:inherit;font-size:26px}.npc.locked span{color:var(--sub);letter-spacing:2px}.npcmodal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#0009;animation:npcfade .2s}.npccard{position:relative;width:min(340px,88vw);max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 44px #0007}.npccard .big{aspect-ratio:3/4;display:grid;place-items:center;font-size:72px;font-family:serif;color:#2c3d37;background:radial-gradient(circle at 50% 35%,#f4efe1,#d7ceb5 70%,#bfb497)}.npccard.locked .big{background:linear-gradient(160deg,#4b524f,#262b29);color:#ffffff40;font-family:inherit}.npccard .big img{width:100%;height:100%;object-fit:cover;display:block}.npccard .body{padding:14px 18px 18px}.npccard .tag{font-size:12px;color:var(--sub);letter-spacing:1px}.npccard h3{margin:2px 0 8px;font-size:20px;font-family:serif}.npccard p{margin:0 0 8px;font-size:14px;line-height:1.75}.npccard .more{color:var(--sub)}.npccard .rel{color:var(--red);font-size:13px;margin-top:10px}.npccard .x{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border-radius:50%;background:#000a;color:#fff;border:0;font-size:16px;line-height:32px}@keyframes npcfade{from{opacity:0}}.entry .fx{display:block;color:var(--red);font-size:12.5px;margin-top:3px;opacity:.9}#choices button{padding:9px 12px;line-height:1.5}#choices button:disabled{opacity:.4;cursor:not-allowed}#choices button:disabled:hover{background:none;color:inherit}#choices .next{text-align:center;margin-top:12px}.persona{gap:8px}.persona span{flex:0 0 3.6em;font-size:12px;color:var(--sub)}.persona span+.pmeter+span{text-align:right}.persona b{flex:0 0 5.5em;text-align:right;font-size:12px}.pmeter{flex:1;position:relative;height:6px;border-radius:3px;background:var(--line)}.pmeter i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red)}#choices button:hover{background:var(--ink);color:var(--paper)}#place{padding-top:15px}#planHint{font-size:13px;margin:6px 0;color:var(--sub)}@media(max-width:720px){#menu{margin-top:5px}#ways{width:50%}#planHint{width:100%;margin:0}#scene{min-height:96px}} 
+#panel .folio{border:1px solid var(--line);border-radius:5px;background:color-mix(in srgb,var(--paper) 96%,var(--ink));margin:10px 0;padding:13px 15px;overflow-wrap:anywhere;word-break:keep-all}#panel .folio.chosen{border-inline-start:4px solid var(--red);padding-inline-start:12px}#panel .folio .leafhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font:700 18px/1.5 "Batang",serif;color:var(--ink);padding:0;background:none;border:0}#panel .seal{font-weight:600;font-size:12px;color:var(--red);border:1px solid currentColor;border-radius:3px;padding:2px 6px}#panel .folio p{margin:7px 0;line-height:1.75;font-size:15px}#panel .folio small{display:block;color:var(--sub);margin:7px 0;font-size:13px;line-height:1.6}#panel .folio .meter{margin:8px 0;overflow:hidden}#panel .folio .cta{font-size:14px;padding:7px 12px}#panel .folio .cta:disabled{opacity:.6}#panel .folio .rowline{padding:5px 0;font-size:14px}
+#panel .kin{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:none;border-top:1px solid var(--line);padding:8px 0}#panel .kin:hover{color:var(--red)}#panel .kin span{display:grid;place-items:center;width:48px;height:54px;border-radius:3px;background:var(--line);font:22px Batang,serif;overflow:hidden}#panel .kin img{width:48px;height:54px;object-fit:cover;object-position:center top}#panel .ranknow{color:var(--red);font-weight:bold}
+#panel .gazette{border-block:4px double var(--ink);padding:8px 0;margin:16px 0}#panel .gazette h3{text-align:center;letter-spacing:.35em;font:700 21px Batang,serif}#panel .gazette p{margin:8px 0;padding:7px 0;border-top:1px solid var(--line);line-height:1.65}#panel .gazette time,#panel .chron time{display:block;color:var(--sub);font-size:12px;margin-bottom:4px}#panel .chron{padding-left:12px;border-left:2px solid var(--line);margin:8px 0 16px;line-height:1.75;overflow-wrap:anywhere}#panel .chron.major{border-color:var(--red)}#panel .chron.major time{color:var(--red);font-weight:bold}#panel .chron small{display:block;color:var(--sub);margin-top:4px}#panel .decade>summary{border-bottom:1px solid var(--line);cursor:pointer;font:700 17px Batang,serif}#panel .yearmark{color:var(--red);margin-top:14px}
+</style><main>
 
 <article class="born"><header><h1>강호일생 <i>江湖</i></h1><small id="date"></small><button id="theme" aria-pressed="false">☾ 다크</button><button id="sound" title="음악" aria-label="음악">♫ 끔</button><button id="archive">윤회록</button></header>
 <div id="scene"><canvas></canvas><div id="place"><small>湖 北　·　봄</small><h2>무당산</h2></div></div>
@@ -1763,6 +1767,8 @@ const origins=[
 ['하남성 · 낙양','표사','보통','긴 표행을 마친 아버지가 대문을 열 때, 안방에서 당신의 울음소리가 들렸습니다.'],
 ['강소성 · 양주','소금 상인','넉넉함','운하에 소금배가 줄지어 들어오던 저녁, 창고 위 다락방에서 태어났습니다.'],
 ['안휘성 · 흡현','차농','빠듯함','황산 기슭 차밭에 첫물 찻잎이 돋던 날, 안개 속 초가에서 태어났습니다.'],
+['하남성 · 등봉','고아 · 산사에서 자람','가난함','눈 내리는 새벽, 산사 일주문 앞 대바구니 안에서 울고 있었습니다. 새벽 종을 치러 나온 노스님이 당신을 품에 안고 들어갔습니다.'],
+['절강성 · 소흥','고아 · 주막에서 자람','가난함','장마철 주막 처마 밑에 누군가 강보에 싸인 당신을 두고 갔습니다. 주막 할멈이 혀를 차며 당신을 안아 들었습니다.'],
 ['신강 · 하미','낙타 대상','가난함','모래바람이 멎은 새벽, 대상 행렬의 천막 안에서 첫 울음을 터뜨렸습니다.']]
 let training=1,selected=1;let scores=[],origin,randomName,randomSex,health,lifeName
 const pick=a=>a[Math.floor(Math.random()*a.length)]
@@ -1772,14 +1778,15 @@ q('#person').textContent=lifeName
 q('#sex').textContent='0세　·　'+((q('#gender').value||randomSex)=='남'?'사내아이':'여자아이')
 q('#setting').textContent=q('#custom').value.trim()||q('#gender').value?'직접 설정':'무작위'
 }
+let innate=[]
 function roll(){
  training=1;selected=1;
-scores=Array.from({length:8},()=>20+Math.floor(Math.random()*80));origin=pick(origins.filter(o=>o!==origin))
+scores=Array.from({length:8},()=>15+Math.floor((Math.random()+Math.random())/2*85));innate=[];[['괴력',.05,[[4,20]]],['과목불망',.03,[[1,18],[5,10]]],['순양지체',.02,[[6,20],[0,10]]],['구음절맥',.015,[[6,25]]],['천살성',.02,[]],['도화살',.04,[[2,15]]],['역마살',.05,[]]].forEach(([n,p,b])=>{if(Math.random()<p&&!(n==='구음절맥'&&innate.includes('순양지체'))){innate.push(n);b.forEach(([i,v])=>scores[i]=Math.min(99,scores[i]+v))}});origin=pick(origins.filter(o=>o!==origin));if(origin[1].startsWith('고아')&&Math.random()<.6)origin=pick(origins.filter(o=>!o[1].startsWith('고아')))
 randomName=pick([...'유정백진한서강임윤천'])+pick(['서하','운','설','하진','연','소월','이현','도윤','무영','청','유진','하림'])
 randomSex=pick(['남','여']);identity()
 q('#story').textContent=origin[3]
-q('#home').innerHTML=['출생지','부모의 생업','살림살이'].map((a,i)=>'<div class="row"><small>'+a+'</small>'+origin[i]+'</div>').join('')
-q('#traits').innerHTML=['건강','지능','외모'].map((a,i)=>{let v=20+Math.floor(Math.random()*80);scores[i]=v;if(!i)health=v;return '<div class="row"><small>'+a+'</small><div class="meter"><span style="width:'+v+'%"></span></div><span class="num">'+v+'</span></div>'}).join('')
+q('#home').innerHTML=['출생지',origin[1].startsWith('고아')?'자란 곳':'부모의 생업','살림살이'].map((a,i)=>'<div class="row"><small>'+a+'</small>'+origin[i]+'</div>').join('')
+q('#traits').innerHTML=['건강','지능','외모'].map((a,i)=>{let v=scores[i];if(!i)health=v;return '<div class="row"><small>'+a+'</small><div class="meter"><span style="width:'+v+'%"></span></div><span class="num">'+v+'</span></div>'}).join('')
 }
 function birth(){pause();art.classList.remove('infant');art.classList.add('born');q('#date').textContent='천하력 310년 · 3월';q('#place small').textContent='誕 生　·　봄';q('#place h2').textContent='첫 숨';roll()}
 q('#custom').oninput=q('#gender').onchange=identity;q('#roll').onclick=roll
@@ -1803,13 +1810,16 @@ const STYLEDESC={태극검법:'검 끝으로 원을 그려 상대의 힘을 흘�
 const AX={brave:['대담','신중'],kind:['다정','냉정'],honest:['우직','영악'],curious:['호기심','차분']}
 const AXDESC={대담:'겁 없이 먼저 뛰어드는 아이',신중:'돌다리도 두드려 보고 건너는 아이',다정:'남의 눈물을 그냥 지나치지 못하는 아이',냉정:'제 몫을 먼저 챙길 줄 아는 아이',우직:'거짓말을 할 줄 모르는 아이',영악:'꾀가 많아 어른도 곧잘 속이는 아이',호기심:'무엇이든 왜냐고 묻는 아이',차분:'한자리에 진득하게 앉아 있는 아이'}
 function traits(){let p=s.persona||{};let r=Object.entries(AX).map(([k,[a,b]])=>[p[k]||0,a,b]).filter(([v])=>Math.abs(v)>=3).sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).map(([v,a,b])=>v>0?a:b);return r.length?r:['무던함']}
-function ok(n){if(!n)return true;return Object.entries(n).every(([k,v])=>AX[k]?(v>0?(s.persona?.[k]||0)>=v:(s.persona?.[k]||0)<=v):k==='int'?s.stats[1]>=v:(s[k]||0)>=v)}
+function ok(n){if(!n)return true;return Object.entries(n).every(([k,v])=>AX[k]?(v>0?(s.persona?.[k]||0)>=v:(s.persona?.[k]||0)<=v):k==='int'?(s.talent||s.stats)[1]>=v:(s[k]||0)>=v)}
 function tag(n){if(!n)return '';let [k,v]=Object.entries(n)[0];return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물'}[k]||k}
 function fxText(e){let r=[];for(let [k,v] of Object.entries(e||{})){if(k==='p'){for(let [a,n] of Object.entries(v))if(n)r.push(AX[a][n>0?0:1]+(Math.abs(n)>=3?' ▲▲':' ▲'));continue}
-let label={money:'재물',family:'가족 친밀',health:'건강',skill:'무학',qi:'내공',fame:'명성',evil:'악명',knowledge:'학식',heart:'마음',honor:'사문 공헌',pills:'환약'}[k];if(label&&typeof v==='number'&&v)r.push(label+' '+(v>0?'+':'')+fmt(v));if(k==='pet')r.push(jo(v,'과와')+' 함께하게 되었다');if(k==='scroll')r.push('획득 · '+v);if(k==='legacyArt')r.push('무공 습득 · '+v);if(k==='weapon')r.push('검 +'+v+'단계');if(k==='sect')r.push(v+' 입문')}
+let label={money:'재물',family:'가족 친밀',health:'건강',skill:'무학',qi:'내공',fame:'명성',evil:'악명',knowledge:'학식',heart:'마음',honor:'사문 공헌',pills:'환약'}[k];if(label&&typeof v==='number'&&v)r.push(label+' '+(v>0?'+':'')+(k==='money'?silver(v):fmt(v)));if(k==='pet')r.push(jo(v,'과와')+' 함께하게 되었다');if(k==='scroll')r.push('획득 · '+v);if(k==='legacyArt')r.push('무공 습득 · '+v);if(k==='weapon')r.push('검 +'+v+'단계');if(k==='sect')r.push(v+' 입문')}
 return r.join(' · ')}
 
 const stories=[
+[5,9,'새벽 종소리','노스님이 처음으로 종 치는 일을 맡겼다. 동이 트기 전, 얼음장 같은 마루를 맨발로 건너 종루에 올랐다.\n당목을 잡은 손이 떨린다. 너무 세게 치면 산이 깨고, 너무 약하면 아랫마을까지 닿지 않는다고 했다.\n아래에서 노스님이 합장한 채 기다리고 있다.',[['온 힘을 다해 친다','종소리가 골짜기를 세 번 돌아 나갔다. 노스님이 웃었다. “산이 다 깼구나.”',{p:{brave:1},health:2}],['숨을 고르고 천천히 친다','열여덟 번, 숨 한 번에 한 번씩. 마지막 여운이 사라질 때까지 기다렸다. 노스님이 고개를 끄덕였다. “종은 손이 아니라 숨으로 치는 게다.”',{heart:4,p:{honest:1}}],['노스님은 왜 혼자 사시느냐고 묻는다','노스님은 한참 말이 없다가 내 머리를 쓰다듬었다. “혼자가 아니지. 네가 왔잖느냐.”',{family:6,p:{kind:1}}]],()=>s.orphan&&s.guard==='노스님'],
+[5,10,'주막의 손님들','비 오는 밤, 주막에 젖은 손님들이 가득 찼다. 할멈 혼자 국밥을 나르느라 허리를 펴지 못한다.\n구석 자리의 칼 찬 사내가 술값 대신 낡은 동전 꾸러미를 내민다. 모자라는 게 눈에 보인다.\n할멈이 바쁜 틈에 나를 힐끗 본다. 어떻게 하라는 눈짓인지 모르겠다.',[['모자란 술값을 따진다','“두 푼 모자라요.” 사내가 껄껄 웃더니 동전 두 닢을 더 얹고, 내 이마를 손가락으로 튕겼다. “맹랑한 녀석이로구나.”',{money:20,p:{honest:1}}],['못 본 척하고 국밥을 한 그릇 더 갖다준다','사내는 말없이 국밥을 비웠다. 떠나며 문지방에 작은 나무 호루라기 하나를 두고 갔다.',{p:{kind:1},fame:1}],['칼 구경을 하게 해 달라고 조른다','사내가 칼집째 무릎에 올려 주었다. 손잡이에 감긴 가죽이 반들반들했다. “이걸 쥐려면 먼저 사람부터 돼야 한다.”',{p:{curious:1},knowledge:2}]],()=>s.orphan&&s.guard==='주막 할멈'],
+[8,11,'이름 없는 생일','마을 아이들이 생일상 자랑을 한다. 미역국에 수수팥떡까지 먹었다고.\n나는 내가 언제 태어났는지 모른다. {보호자:이가} 나를 처음 안아 든 날을 생일로 삼자고 했지만, 그날이 맞는지는 아무도 모른다.\n저녁 무렵, 부엌에서 무언가 끓는 냄새가 난다.',[['부엌으로 달려가 돕는다','{보호자:과와} 마주 앉아 미역국을 끓였다. 간이 조금 짰다. 그래도 내 생에 가장 맛있는 국이었다.',{family:8,p:{kind:1}}],['진짜 부모를 찾아 나서겠다고 말한다','{보호자:은는} 국자를 내려놓고 오래 나를 바라보았다. “크면 가 보거라. 그때도 이 집 문은 열려 있을 게다.”',{p:{curious:2},heart:3}],['아무렇지 않은 척 혼자 개울가로 간다','물수제비를 열한 번 떴다. 돌아오니 상 위에 국 한 그릇이 식지 않게 덮여 있었다.',{heart:-1,p:{brave:1}}]],()=>s.orphan],
 [1,2,'돌잡이','첫 돌. 마당에 멍석을 깔고 돌상을 차렸다. 이웃들이 모여들어 웃음소리가 담을 넘는다.\n상 위에는 실타래, 붓, 엽전 꾸러미, 나무 검, 그리고 할머니가 몰래 올려 둔 약초 한 줌이 놓여 있다.\n어머니가 나를 상 앞에 앉히자 모두가 숨을 죽인다. 작은 손이 허공을 휘젓는다.',[
  ['실타래를 쥔다','“오래 살겠구나!” 할머니가 손뼉을 쳤다. 실타래를 입에 넣으려다 어머니에게 빼앗겨 한참을 울었다.',{health:4,family:2}],
  ['할머니의 약초를 쥔다','할머니가 몰래 올려 둔 약초 한 줌을 꼭 쥐고 냄새를 맡았다. 할머니가 무릎을 쳤다. “이 녀석, 의원 되겠네! 우리 집안에 약손이 났어.” 그해부터 할머니는 약초 캐러 갈 때마다 나를 업고 다녔다.',{health:2,knowledge:2,p:{curious:1}}],
@@ -2003,13 +2013,13 @@ stories.push([16+i,125,again,msg,[gifts[i],['가족에게 소식을 전한다','
 
 const regions=['호북성','섬서성','절강성','사천성','하남성','강소성','안휘성','신강'],sects=['무당파','화산파','청월문','사천당가','소림사','개방','남궁세가','천마신교'],styles=['태극검법','매화검법','취월십삼검','비침술','나한권','타구봉법','창궁검법','천마도법'],jobs=['농사','약초꾼','표사','의원','대장장이','상인'],realms=['삼류','이류','일류','절정','초절정','화경','현경','생사경','자연경'],plans=['수련','가족','탐색','생업','자유']
 let s,book=[],running=false,speed=1,interval,panel='',cancel,selectedArt=0
-const key='gangho.life.1',age=()=>Math.floor(s.m/12),date=()=>age()+'세 · '+((s.m+2)%12+1)+'월',chance=p=>Math.random()<p,clamp=v=>Math.min(100,Math.max(0,v)),num=v=>Math.floor(v),escapeHtml=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=v=>num(v).toLocaleString('ko-KR'),power=()=>num(s.skill+s.qi/2+s.weapon*5+s.suit*3+s.health/8),realm=()=>s.skill<1?'일반인':realms[Math.min(8,num(Math.sqrt(s.skill/7)))]+' '+['초입','중기','후기','극'][num(Math.sqrt(s.skill/7)*4)%4],nick=()=>s.evil>=30?'혈수':s.fame>60?(SECT[s.sect]?.fame[1]||'검성'):s.fame>25?(SECT[s.sect]?.fame[0]||'청풍검객'):s.family>85?'효심 깊은 이':'무명',tech=()=>[s.sect?s.sect+' 심법':'토납법',s.custom||s.legacyArt||styles[sects.indexOf(s.sect)]||'기초검법','팔괘보','제운종']
+const key='gangho.life.1',age=()=>Math.floor(s.m/12),date=()=>age()+'세 · '+((s.m+2)%12+1)+'월',chance=p=>Math.random()<p,clamp=v=>Math.min(100,Math.max(0,v)),num=v=>Math.floor(v),escapeHtml=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=v=>num(v).toLocaleString('ko-KR'),power=()=>num(statPower()+s.skill+s.qi/2+gearBonus()+s.health/8),realm=()=>s.skill<1?'일반인':realms[realmIndex()]+' '+steps[realmStep()%4],nick=()=>s.evil>=30?'혈수':s.fame>60?(SECT[s.sect]?.fame[1]||'검성'):s.fame>25?(SECT[s.sect]?.fame[0]||'청풍검객'):s.family>85?'효심 깊은 이':'무명',tech=()=>[s.sect?s.sect+' 심법':'토납법',s.custom||s.legacyArt||styles[sects.indexOf(s.sect)]||'기초검법','팔괘보','제운종']
 function log(t){meet(t);s.logs.push([date(),t])}
 function save(){try{localStorage.setItem(key,JSON.stringify({s,book,met}))}catch{q('#date').title='저장 공간 부족'}}
 function create(){
 let r=regions.indexOf(origin[0].split(' · ')[0])
-let traces=book.filter(x=>x.sect||x.tech);let past=traces.length?pick(traces):null;return {legacy:past&&{name:past.name,sect:past.sect,tech:past.tech},m:0,name:lifeName,sex:q('#gender').value||randomSex,origin,stats:scores,health,money:[0,2200,4800,9000][['가난함','빠듯함','보통','넉넉함'].indexOf(origin[2])]+1800,region:r,plan:4,level:q('#difficulty').selectedIndex,freq:q('#freq').selectedIndex,
-skill:0,qi:0,fame:0,evil:0,crime:0,family:55,heart:50,knowledge:0,sect:'',job:0,side:-1,debt:0,weapon:0,suit:0,pills:0,uses:0,focus:1,exp:[0,0,0,0],logs:[],news:[],seen:[],flags:[],auto:false,wins:0,trait:'무던함',persona:{brave:0,kind:0,honest:0,curious:0},body:chance(.05)?'천생무골':chance(.12)?'병약한 몸':'보통 체질',limit:60+num(Math.random()*26),next:13,discovered:[r],honor:0,trip:null,pet:'',married:false,child:false}
+let traces=book.filter(x=>x.sect||x.tech);let past=traces.length?pick(traces):null;return {legacy:past&&{name:past.name,sect:past.sect,tech:past.tech},m:0,name:lifeName,sex:q('#gender').value||randomSex,origin,stats:scores.map(t=>Math.max(1,Math.round(t*.08))),talent:scores.slice(),drill:Array(8).fill(0),innate:innate.slice(),known:[],orphan:origin[1].startsWith('고아'),guard:origin[1].includes('산사')?'노스님':origin[1].startsWith('고아')?'주막 할멈':'',health,money:[0,2200,4800,9000][['가난함','빠듯함','보통','넉넉함'].indexOf(origin[2])]+1800,region:r,plan:4,level:q('#difficulty').selectedIndex,freq:q('#freq').selectedIndex,
+skill:0,qi:0,fame:0,evil:0,crime:0,family:origin[1].startsWith('고아')?30:55,heart:50,knowledge:0,sect:'',job:0,side:-1,debt:0,weapon:0,suit:0,pills:0,uses:0,focus:1,exp:[0,0,0,0],logs:[],news:[],seen:[],flags:[],auto:false,wins:0,trait:'무던함',persona:{brave:0,kind:0,honest:0,curious:0},body:chance(.05)?'천생무골':chance(.12)?'병약한 몸':'보통 체질',limit:60+num(Math.random()*26),next:13,discovered:[r],honor:0,trip:null,pet:'',married:false,child:false}
 }
 function die(cause){
 if(s.dead)return
@@ -2023,8 +2033,17 @@ function effect(obj){
 for(let [k,v] of Object.entries(obj)){
 if(k==='risk'){let margin=v-Math.random()*100;let j=margin>42?0:margin>0?1:margin>-12?2:margin>-40?3:4;let eff=[{skill:9,pills:2,scroll:'청운보'},{pills:1},{pills:1,health:-6},{health:-2},{health:-19,injury:true}][j];log(['대성공 · 빛의 정체는 바위틈 석실이었다. 가부좌를 튼 백골이 비급 『청운보(靑雲步)』와 붉은 환약 두 알을 품에 안고 있었다. 백골에 절을 올리고 비급을 거두었다.','성공 · 빛의 정체는 이끼 속에서 은은히 빛나는 영지(靈芝)였다. 뿌리째 조심스레 캐어 품에 넣었다.','부분 성공 · 미끄러져 손바닥이 찢어졌다. 그래도 바위틈에 자란 석곡(石斛) 한 줌은 건졌다.','실패 · 내려가 보니 빛은 깨진 사기 조각에 비친 햇살이었다. 빈손으로 기어 올라왔다.','대실패 · 넝쿨이 끊어졌다. 떨어지며 바위에 옆구리를 찧었다. 숨 쉴 때마다 갈비뼈가 울렸다.'][j]);s.logs[s.logs.length-1][2]=fxText(eff);effect(eff);continue}
 if(k==='p'){s.persona??={};for(let [a,n] of Object.entries(v))s.persona[a]=(s.persona[a]||0)+n;s.trait=traits()[0];continue}
+if(k==='petAge'){s.petAge=v;s.martenGuide=false;continue}
+if(k==='discoverSite'){s.sites??={};s.sites[v]??={region:s.region,found:date()};continue}
+if(k==='visitSite'){let site=s.sites?.[v];if(site&&!site.visited&&site.region===s.region){site.visited=date();effect(hiddenPlaces[v][3])}continue}
+if(k==='leaveSect'){leaveSect();continue}
+if(k==='takeSeal'){if(canSucceed()){s.chief=s.sect;s.fame+=8;spread('금인객',s.sect+'의 인장을 받았다','하룻밤에 아홉 문파를 평정하고 수장에 올랐다');log(s.sect+'의 '+jo(SECT[s.sect]?.title||'문주','이가')+' 되었다.')}continue}
+if(k==='deferSeal'){s.sealAfter=s.m+12;continue}
+if(k==='escort'){effect({fight:v});s.fight.escort=true;continue}
+if(k==='weapon'){improveGear(k,v);continue}
+if(s.drill&&typeof v==='number'&&v>0&&(k==='knowledge'||k==='heart'))s.drill[k==='knowledge'?1:3]=Math.min(.45,s.drill[k==='knowledge'?1:3]+v*(k==='knowledge'?.004:.003))
 if(k==='scroll'){s.items??=[];if(!s.items.includes(v))s.items.push(v);continue}
-if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()-v)/65))),enemy:v};continue}
+if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()+mastery(1)-v)/65))),enemy:v};continue}
 if(k==='flag'){s.flags.push(v);s.moments??={};s.moments[v]=date()}
 else if(k==='sect'){let r=sects.indexOf(v);if(r>=0&&r!==s.region){s.region=r;if(!s.discovered.includes(r))s.discovered.push(r)}s.sect=v;s.skill+=4;s.qi+=2;s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';meet(s.masterName)}
 else if(k==='death')die(v)
@@ -2046,60 +2065,181 @@ add(b,'div',g==='고향'||g==='인연'?g:g+' 사람','tag');add(b,'h3',k?disp+(r
 if(k){add(b,'p',d);add(b,'p',NPCD[id]+(real?' 본명은 진무결(陳無訣). 끝내 쓰지 못한 마지막 초식을 책 속에 남겼다.':''),'more');let r=[];if(s.masterName===n)r.push('나의 사부');if(s.sect&&SECT[s.sect]?.senior===n)r.push('나의 사형');if(s.married&&who('배우자')===n)r.push('나의 배우자');if(s.friend===n)r.push('나의 오랜 벗');if(s.student&&n==='도윤')r.push('나의 제자');if(r.length)add(b,'div','이번 생 · '+r.join(' · '),'rel')}
 else add(b,'p',g==='고향'?'어린 시절 고향에서 마주칠지도 모르는 사람.':g==='인연'?'살다 보면 언젠가 닿을 인연.':g+'에 몸담으면 만날 수 있다.','more');
 let a=c.getBoundingClientRect(),z=card.getBoundingClientRect();card.animate([{transform:'translate('+(a.left+a.width/2-z.left-z.width/2)+'px,'+(a.top+a.height/2-z.top-z.height/2)+'px) scale('+a.width/z.width+')',opacity:.5},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'})}
-function who(k){s.npc??={};if(k==='사부')return s.masterName||(s.masterName=SECT[s.sect]?.master||'외팔이 노인');if(k==='벗')return s.friend||(s.friend='덕구');if(k==='사형')return SECT[s.sect]?.senior||'현명';if(k==='배우자')return s.flags.includes('lostlove')&&s.married?'한소월':'윤서하';if(k==='제자')return '도윤';return s.npc[k]??=pick(GIVEN)}
-function fill(x){let t=SECT[s.sect]?.title||'장문인';return String(x).replace(/\{(사부|사형|배우자|자녀|벗|제자)(?::(..))?\}/g,(m,k,p)=>p?jo(who(k),p):who(k)).split('{장문인}은').join(jo(t,'은는')).split('{장문인}이').join(jo(t,'이가')).split('{장문인}').join(t).split('{서고}').join(s.sect==='소림사'?'장경각':'장서각')}
-function event(title,body,...opts){meet(fill(body));s.event={title,body:fill(body),opts:opts.map(o=>[fill(o[0]),fill(o[1]),...o.slice(2)])}}
+const realmNotes=['주먹을 뻗는 순간에만 힘을 모은다. 아직은 한 합마다 숨이 찬다.','발과 허리의 힘이 손끝까지 이어진다. 서너 합을 잇달아 겨룰 수 있다.','상대의 어깨가 움직이면 검이 닿을 자리가 보인다.','검 끝에 맺힌 기운이 칼날보다 한 치 먼저 비단을 가른다.','들숨과 날숨 사이에도 기운이 끊어지지 않는다. 검강이 강철을 꿰뚫는다.','초식의 틀이 사라진다. 손에 쥔 버들가지도 날 선 검과 같다.','기척을 거두면 지척의 새조차 놀라지 않는다.','맥이 멎을 듯 가늘어진 순간에도 한 줄기 진기가 온몸을 돈다.','바람이 옷깃을 스치고 물이 돌을 돌아가듯, 천지의 기운이 몸을 지난다.']
+const steps=['초입','중기','후기','극'],grades=['입문','기초','소성','숙련','정진','통달','대성','절예','화경','원만']
+function mastery(i){return s.skill>0?Math.min(10,1+num(Math.sqrt((s.exp?.[i]||0)*1.3))):0}
+function realmStep(){return s.skill<1?-1:Math.min(35,num(Math.sqrt(s.skill/7)*4))}
+function realmIndex(){return num(realmStep()/4)}
+function silver(value){let v=Math.abs(num(value)),n=num(v/1000);return (value<0?'−':'')+[n?fmt(n)+'냥':'',v%1000||!n?v%1000+'문':''].filter(Boolean).join(' ')}
+const gearBook={
+weapon:['병기',4,'칼날에 이가 빠졌다.',[
+['목검','대추나무를 깎아 만든 연습용 검. 손잡이에는 땀이 검게 배었다.'],['철검','장터 대장간에서 벼린 검. 날은 무뎌도 손에 묵직하다.'],['강검','쇠를 거듭 접어 두드렸다. 검신을 튕기면 맑은 소리가 난다.'],['청강검','푸른 날이 가죽 갑옷의 솔기를 파고든다.'],['백련검','백 번 달군 쇠에 물결 같은 무늬가 어렸다.'],['송문검','솔잎 무늬를 따라 검 끝까지 힘이 곧게 뻗는다.'],['추수검','가을 물처럼 맑은 검신에 잔흔 하나 남지 않는다.'],['한철검','한겨울에도 서늘한 기운이 손바닥을 찌른다.'],['명검','달빛 아래 검을 뽑으면 바람에 날린 머리칼도 두 동강 난다.']]],
+suit:['호신갑',3,'가슴팍의 솔기가 터졌다.',[
+['무명옷','빨아 입기 좋은 홑옷. 칼끝을 막기에는 얇다.'],['누비옷','솜을 촘촘히 누벼 몽둥이의 충격을 던다.'],['피갑','기름 먹인 소가죽이 어깨를 감싼다.'],['철편갑','가죽 안쪽에 손바닥만 한 철편을 덧댔다.'],['쇄자갑','작은 쇠고리가 서로 맞물려 칼날을 붙든다.'],['어린갑','비늘처럼 겹친 갑편이 빗겨 든 칼을 흘린다.'],['오금갑','검게 그을린 쇠가 불빛을 삼켜 밤길에 유리하다.'],['은사갑','은빛 철사를 엮어 도포 안에도 받쳐 입을 수 있다.'],['천잠보의','천잠의 실로 짠 보의. 비단처럼 부드러우나 비수도 쉬이 뚫지 못한다.']]],
+boots:['신발',1,'발뒤축이 뜯겨 나갔다.',[
+['짚신','새끼를 꼬아 삼았다. 비를 맞으면 금세 무거워진다.'],['마혜','삼베를 겹친 바닥이 발소리를 죽인다.'],['녹피화','사슴 가죽이 발목을 단단히 받쳐 준다.'],['비운화','얇고 질긴 밑창이 젖은 기와에도 잘 붙는다.'],['답설화','눈 위에 발자국을 남기지 않는다는 가벼운 신이다.']]]}
+function gearLevel(k){return Math.min(gearBook[k][3].length-1,Math.max(0,s[k]??0))}
+function gearBonus(){return Object.keys(gearBook).reduce((v,k)=>v+gearLevel(k)*gearBook[k][1],0)}
+function improveGear(k,n){
+s[k]=Math.min(gearBook[k][3].length-1,gearLevel(k)+n)
+if(s.damaged?.[k]<=s[k])delete s.damaged[k]}
+function wearGear(f){
+if(f.win&&f.enemy<power()+mastery(1)-12)return
+let slots=Object.keys(gearBook).filter(k=>gearLevel(k)>0)
+if(!slots.length||!chance(f.win?.08:.18))return
+let k=pick(slots),n=gearLevel(k),[,,damage,list]=gearBook[k]
+s.damaged??={};s.damaged[k]??=n;s[k]=n-1
+log('파손 · '+list[n][0]+'의 '+damage+' '+list[n-1][0]+'만큼밖에 힘을 쓰지 못한다.')}
+const ranks=[[0,0],[20,1],[55,2],[100,3]]
+function rankReady(i){let [honor,level]=ranks[i];return s.honor>=honor&&realmIndex()>=level}
+function sectRank(){if(!s.sect)return 0;if(s.founded||s.chief===s.sect)return 3;return rankReady(2)?2:rankReady(1)?1:0}
+function canSucceed(){return !!s.sect&&sectRank()===2&&rankReady(3)&&s.m>=(s.sealAfter||0)}
+function conferSeal(){
+let role=SECT[s.sect]?.title||'문주'
+event('봉인된 인함','대청에 모인 문도들이 일제히 길을 내주었다. 붉은 인주 냄새가 코끝을 찌른다.\n“이 인장으로 찍을 첫 문서는 그대의 취임장일세. '+s.sect+'의 '+role+' 자리를 맡아 주겠는가?”',['두 손으로 인장을 받는다','무릎을 꿇고 인장을 들었다. 등 뒤에서 수십 벌의 옷깃이 한꺼번에 스쳤다.',{takeSeal:true}],['한 해만 더 기다려 달라 청한다','인함의 끈을 다시 묶었다. 내년 이맘때 다시 뜻을 묻기로 했다.',{deferSeal:true}])}
+function leaveRule(){return s.sect==='천마신교'?'교를 등지면 흑풍대가 뒤를 쫓는다.':['소림사','무당파'].includes(s.sect)?'사문의 무공을 쓰지 않겠다고 맹세한다. 주력 무공의 숙련을 절반 잃는다.':'문패를 돌려주면 사문과의 의무도 끝난다.'}
+function leaveSect(){
+if(s.sect==='천마신교')s.pursuit=s.m+3+num(Math.random()*6)
+if(['소림사','무당파'].includes(s.sect)){log(jo(tech()[s.focus],'을를')+' 거두고 사문의 절학을 쓰지 않겠다고 맹세했다.');s.exp[s.focus]*=.5}
+s.sect='';s.chief='';s.honor=0;s.founded=false;s.master=false;s.masterName='';s.sealAfter=0}
+const commissions=[
+['서고 정리','안전 · 공헌 3, 학식 2','좀먹은 장부를 펼치니 낱장 사이로 마른 은행잎이 우수수 쏟아졌다.',['등잔을 켜고 베껴 쓴다','동이 틀 무렵 마지막 글자에 먹이 말랐다.',{honor:3,knowledge:2}],['책을 볕에 말린다','뜰 가득 책장을 펼쳐 놓고 아래위를 뒤집었다.',{honor:2,heart:2}]],
+['약초 채집','험로 · 공헌 6, 환약 1알, 건강 −4','절벽에 석곡이 노랗게 피었다. 비를 머금은 흙이 발밑에서 조금씩 무너진다.',['밧줄을 매고 내려간다','손바닥이 쓸렸지만 약낭을 가득 채웠다. 약당에서 환약 한 알을 내주었다.',{honor:6,pills:1,health:-4}],['개울가의 쑥을 벤다','젖은 쑥을 한 짐 져다 약당 처마에 걸었다.',{honor:2}]],
+['약재 호송','생사결 · 승리 시 공헌 10, 500문','여울을 건너던 말이 앞발을 들었다. 복면인이 표차 앞에 칼을 꽂고 섰다.',['선두에 나선다','칼을 뽑아 표차를 등지고 섰다.',{escort:45}],['700문에 나룻배를 빌린다','물안개 속으로 배를 돌려 약재를 무사히 넘겼다.',{money:-700,honor:4},{money:700}],['일단 표차를 물린다','발굽 소리만 남기고 왔던 길을 되짚었다.',{}]]]
+const provinces=[
+['무당산 운무차','보통','구름 낀 산허리로 짐꾼들의 방울 소리가 이어진다.'],
+['서안의 붉은 대추','높음','화산 잔도 아래로 돌멩이가 끝없이 굴러 떨어진다.'],
+['서호 용정차','낮음','연잎 사이로 비단을 실은 유람선이 미끄러진다.'],
+['촉금과 산초','높음','대숲에 습기가 깊다. 오솔길에는 독사 허물이 걸렸다.'],
+['낙양의 모란주','보통','황하의 누런 흙먼지가 나루터 주막까지 밀려온다.'],
+['소주의 비단','낮음','운하 양쪽으로 등불이 켜지고 밤장이 선다.'],
+['황산 모봉차','보통','흰 담과 검은 기와를 뒤로하면 곧장 산길이 시작된다.'],
+['화전옥과 건포도','매우 높음','해가 기울면 모래바람이 낙타 발자국을 지운다.']]
+const hiddenPlaces={
+'절벽 석실':['벼랑을 타고 늘어진 등나무 뒤로 정 자국이 보인다.','돌벽에 새긴 발자국마다 빗물이 고였다. 마지막 발자국만 반대로 돌아 있다.','돌바닥에 새긴 보법을 거꾸로 밟자 막혔던 허리가 부드럽게 돌아갔다.',{skill:3}],
+'안개 골짜기':['골짜기를 메운 안개 너머로 약초 냄새가 풍긴다.','물안개 아래 자줏빛 풀꽃이 두 송이 피었다.','약초를 그늘에 말려 환약 두 알을 빚었다.',{pills:2}],
+'흑사탄':['여울의 검은 모래가 허리춤의 쇠붙이에 들러붙는다.','찬 여울을 건너니 모래밭 한가운데만 하얗게 성에가 앉았다.','모래를 걷어 내고 살얼음에 싸인 한철 조각을 건졌다.',{scroll:'한철 조각'}],
+'송풍암':['바람이 불 때마다 솔숲에서 풍경이 운다.','무너진 암자의 방석에 아직도 솔향이 남았다.','풍경 소리에 맞춰 숨을 고르자 묵은 체기가 가시고 단전이 따뜻해졌다.',{qi:2}],
+'백설동':['포근한 날씨에도 얼음굴 입구에 눈이 남아 있다.','흰 털이 붙은 돌 틈에서 맑은 샘물이 솟는다.','흰 발자국이 남은 바위에 손을 대고 샘물을 한 모금 마셨다. 온몸에 온기가 퍼졌다.',{health:6,qi:1}]}
+function findSite(guide){
+let places=Object.keys(hiddenPlaces).filter(n=>!s.sites?.[n]&&(guide||n!=='백설동'))
+if(!places.length)return false
+let n=guide&&places.includes('백설동')?'백설동':pick(places)
+let body=guide?'사흘 전 숲으로 사라졌던 흰 담비가 길목에 앉아 있다. 뒷발에 둥글게 남은 쇠덫 자국. 백령초다. 소매를 문 녀석이 자꾸만 고개를 돌린다.':'사냥꾼의 표식이 끊긴 자리에서 좁은 샛길 하나를 찾았다.'
+event(guide?'흰 담비와의 재회':'지도에 없는 길',body+'\n'+hiddenPlaces[n][0],[guide?'백령초를 따라간다':'샛길을 더듬어 간다','비경 발견 · '+jo(n,'을를')+' 찾아 '+regions[s.region]+' 지도에 길을 그려 넣었다.',{discoverSite:n,...(guide?{martenGuide:true}:{})}],['다음에 다시 온다',guide?'백령초를 품에 안고 산을 내려왔다.':'부러진 가지를 세워 길목에 꽂았다.',{heart:1}])
+return true}
+const workBook=[
+['새벽에 물꼬를 트고 해 질 녘까지 논두렁을 돌본다.',12],
+['해 뜨기 전 산에 들어 이슬 맺힌 약초의 잎맥을 가려낸다.',13,0,'건강',30],
+['표차 곁을 지키며 낯선 고갯길을 먼저 살핀다.',14,4,'근골',35],
+['손목에서 맥을 짚고 달일 약재의 분량을 헤아린다.',15,1,'지능',45],
+['쇠가 노랗게 달아오를 때를 기다려 망치를 내리친다. 이따금 한철을 만난다.',16,4,'근골',40],
+['나루의 시세와 뱃삯을 따져 비단과 찻잎을 사들인다.',17,1,'지능',38]]
+function wage(i){return i*23+112}
+function accounts(p){
+let main=wage(s.job)*(p===3?2:1),side=s.side>=0?75:0,shop=s.shop?145:0,living=s.sect?50:105,child=s.child?40:0,wit=s.talent&&age()>=12?num(Math.max(0,(s.stats[1]-40)*1.2)):0
+return {main,side,shop,living,child,wit,net:main+side+shop+wit-living-child}}
+const STATN=['건강','지능','외모','정신력','근골','오성','단전','검재'],GRADE=['하','중하','중','상','극상'],tier=v=>v<25?0:v<45?1:v<65?2:v<80?3:4,statKnown=j=>s.level===0||j<3||s.skill>0&&j!==6||s.qi>=5
+const STATI=[['타고난 기력과 병을 이겨 내는 힘','기력 회복 · 병치레 · 타고난 수명','강호 탐색으로 산과 들을 누비기 · 몸 쓰는 생업. 마흔다섯을 넘기면 서서히 줄어든다'],['배움과 셈, 사람의 속을 읽는 머리','생업 수입 · 글과 관련된 선택지','서당과 책 · 생업에 힘쓰기 · 인연 돌보기'],['첫인상과 풍채','혼례 비용 · 아이를 얻을 가능성 · 인연 사건','사람을 만나고 몸가짐을 가꾸는 인연 돌보기. 세월이 흐르면 바랜다'],['두려움을 견디고 마음을 다잡는 힘','결투의 고비 · 내상 회복 속도','위기를 넘기는 선택 · 강호 탐색 · 수련'],['뼈대와 근육, 몸이 버틸 수 있는 한계','전투력 · 절벽 같은 위험한 도전','무공 수련 · 몸을 쓰는 생업 · 강호 탐색'],['무공의 이치를 깨닫는 속도','모든 무공의 수련 속도','무공 수련 · 깨달음을 주는 사건'],['내공을 담는 그릇','내공이 쌓이는 속도','심법을 주력으로 수련 · 운기조식'],['검을 다루는 감각','검법 성장 속도 · 전투력','검법을 주력으로 수련']]
+const STATL=[['조금만 찬바람을 쐬어도 기침이 난다. 약사발이 늘 머리맡에 있다.','잔병치레가 잦다. 무리하면 며칠씩 앓아눕는다.','보통 사람만큼 튼튼하다. 계절이 바뀔 때 한 번쯤 고뿔을 앓는다.','웬만한 고뿔은 하룻밤 자고 나면 낫는다. 피로를 쉽게 털어낸다.','무쇠 같은 몸. 한겨울 냇물에 뛰어들어도 멀쩡하다.'],['셈이 서툴러 장터에서 거스름돈을 자주 떼인다.','글은 겨우 읽지만 긴 문장은 버겁다.','제 앞가림할 만큼의 글과 셈은 한다.','한 번 들은 이야기를 조리 있게 되풀이한다. 서당 훈장이 눈여겨본다.','책장을 넘기는 손이 멈추지 않는다. 사람들이 어려운 일을 물으러 찾아온다.'],['사람들이 눈을 마주치기 전에 먼저 고개를 돌린다.','수수하다. 사람 많은 장터에서는 금세 묻힌다.','단정한 인상. 처음 보는 사람도 경계하지 않는다.','지나가던 사람이 한 번 더 돌아본다.','객잔에 들어서면 수저 소리가 잠시 멎는다.'],['작은 일에도 손이 떨리고 밤잠을 설친다.','겁이 나면 발이 먼저 뒤로 물러선다.','두려워도 해야 할 일은 한다.','칼끝이 눈앞에 와도 숨이 흐트러지지 않는다.','산이 무너져도 눈썹 하나 까딱하지 않는다.'],['팔다리가 가늘어 물동이 하나에도 허리가 휜다.','힘쓰는 일은 남들보다 반 박자 늦다.','보통 장정만큼의 힘과 체력.','뼈대가 굵고 단단하다. 무관 사범이 손목을 쥐어 보고 고개를 끄덕인다.','타고난 무골. 쌀가마를 어깨에 메고도 숨이 고르다.'],['같은 동작을 백 번 해도 몸이 이치를 따라오지 않는다.','남들이 한 번에 알아듣는 것을 두세 번 들어야 한다.','가르침을 받으면 차근차근 따라간다.','하나를 배우면 둘을 짐작한다.','하나를 들으면 열을 깨닫는다. 사부가 더 가르칠 것이 없다며 웃는다.'],['기운이 단전에 머물지 않고 새어 나간다.','숨을 모아도 금세 흩어진다.','고르게 숨을 쉬면 아랫배가 따뜻해진다.','운기할 때마다 기운이 물처럼 고인다.','단전이 깊은 우물 같다. 아무리 부어도 넘치지 않는다.'],['검을 쥐면 손목이 굳고 발이 엉킨다.','검이 아직 몸에 붙지 않는다.','가르친 대로는 검을 휘두른다.','검 끝이 손가락처럼 움직인다.','검을 쥐는 순간 검과 한 몸이 된다. 타고난 검재.']]
+const INNATE={괴력:['신체','타고난 장사. 근골의 자질이 남다르다.'],과목불망:['신체','한 번 본 것은 잊지 않는다. 지능과 오성의 자질이 높다.'],순양지체:['체질','몸 안에 양기가 들끓는다. 단전과 건강의 자질이 높다.'],구음절맥:['체질','음한지기가 경맥을 막고 있다. 단전의 그릇은 크지만, 내공으로 다스리지 못하면 오래 살지 못한다.'],천살성:['운명','피를 부르는 별 아래 태어났다. 시비와 칼부림이 끊이지 않는다.'],도화살:['운명','사람을 끄는 별. 외모의 자질이 높고 인연이 쉽게 맺힌다.'],역마살:['운명','한곳에 머물지 못하는 별. 먼 곳의 부름을 자주 받고 길 위에서 발이 빠르다.']}
+const BODYD={천생무골:'뼈와 근육이 무공을 위해 빚어진 몸. 같은 수련으로도 남보다 훨씬 빨리 늘고, 근골이 쉽게 상하지 않는다.','병약한 몸':'약하게 태어났다. 기력이 조금씩 새어 나가니 늘 몸을 살피고 약을 가까이해야 한다.','보통 체질':'모나지 않은 몸. 특별히 앓지도, 특별히 뛰어나지도 않다.'}
+const KINT=['열두 살의 봄','사문의 초대','먼 곳의 손님']
+function kin(t){if(!s.orphan)return t;let g=s.guard||'주막 할멈';return String(t).replace(/(아버지|어머니|부모님)(가|는|를|와|께서|께|의)?/g,(m,w,p)=>p==='가'?jo(g,'이가'):p==='는'?jo(g,'은는'):p==='를'?jo(g,'을를'):p==='와'?jo(g,'과와'):g+(p||'')).replace('밤새 의논한 끝에','밤새 고민한 끝에').replace('곰방대',g==='노스님'?'염주':'곰방대')}
+function curve(i,a){let c=a<=12?.15+a*.035:a<=20?.57+(a-12)*.045:Math.min(1,.93+(a-20)*.014),slow=1-Math.min(.6,(s.skill||0)/300);if([0,2,4].includes(i)&&a>45)c*=Math.max(.35,1-(a-45)*.012*slow);if([1,3,5].includes(i)&&a>65)c*=Math.max(.5,1-(a-65)*.01*slow);return c}
+function growStats(snap){let a=age();s.drill??=Array(8).fill(0);s.talent.forEach((t,i)=>{let cap=Math.min(100,t*curve(i,a)*(.55+s.drill[i])),v=s.stats[i];v=snap?cap:v+(cap-v)*(cap>v?.35:.2);s.stats[i]=Math.max(1,Math.min(100,Math.round(v)))})}
+function practice(p,a){if(!s.talent)return;let d=s.drill,up=(i,x)=>d[i]=Math.min(.45,d[i]+x);if(a<12){up(0,.0008);up(1,.0012);up(3,.0008);return}
+;[[[4,.003],[0,.002]],[[3,.002],[2,.0015],[1,.001]],[[0,.003],[3,.003],[4,.002]],[[1,.003],[4,.0015],[0,.001]]][p]?.forEach(([i,x])=>up(i,x))
+if(s.skill>0&&p===0){up(4,.002);up(5,.002);up(3,.001);up(6,s.focus===0?.0045:.002);up(7,s.focus===1?.0045:.0015)}
+let k=[6,7,7,1,4,3,7,4][sects.indexOf(s.sect)];if(k!=null)up(k,.001)}
+const statPower=()=>s.talent?((s.stats[3]-50)/10+(s.stats[4]-50)/8+(s.stats[7]-50)/8)*(s.skill>0?1:.4):0
+function innateYear(a){if(!s.innate?.length)return;let K=x=>{if(!s.known.includes(x)){s.known.push(x);return s.level>0}};let has=x=>s.innate.includes(x)
+if(has('과목불망')&&a===7&&K('과목불망'))log('서당 담 너머로 한 번 들은 천자문을 처음부터 끝까지 외웠다. 훈장이 붓을 떨어뜨렸다. 한 번 본 것은 잊지 않는 아이, 과목불망이었다.')
+if(has('괴력')&&a===10&&K('괴력'))log('장터에서 쌀가마를 번쩍 들어 올리자 어른들이 혀를 내둘렀다. 타고난 괴력이었다.')
+for(let x of ['순양지체','구음절맥'])if(has(x)&&!s.known.includes(x)&&(s.skill>0&&a>=12||a===15)&&K(x))log(x==='순양지체'?(s.master?fill('{사부:이가}'):'떠돌이 의원이')+' 내 손목을 짚더니 눈을 크게 떴다. “몸 안에 양기가 들끓는구나. 순양지체다. 내공을 쌓으면 남보다 곱절은 빠르겠다.”':(s.master?fill('{사부:은는}'):'떠돌이 의원은')+' 내 맥을 짚고 오래 말이 없었다. “구음절맥이로구나. 경맥에 얼음이 끼어 있다. 내공으로 다스리지 못하면 마흔을 넘기기 어렵다.”')
+if(a===16)for(let x of ['천살성','도화살','역마살'])if(has(x)&&K(x))log('장터 점쟁이가 내 얼굴을 보더니 부채를 접었다. '+{천살성:'“피를 부르는 별이 이마에 걸렸구먼. 칼을 멀리하든가, 칼을 잘 쓰든가 둘 중 하나야.”',도화살:'“눈가에 복숭아꽃이 피었어. 사람이 꼬이겠구먼. 좋은 사람만 꼬이면 좋으련만.”',역마살:'“발밑에 말이 달렸어. 한곳에 오래 붙어 있을 팔자가 아니야.”'}[x])
+if(has('구음절맥')&&!s.flags.includes('yinheal')&&s.qi>=30){s.flags.push('yinheal');s.drill[6]=Math.min(.45,s.drill[6]+.1);log('단전에 고인 음한지기를 내공으로 감싸 한 바퀴 돌렸다. 얼음 같던 경맥이 녹아내리고, 차가운 기운이 오히려 손끝에 맺혔다. 구음절맥을 다스렸다.')}
+if(has('도화살')&&a>=16&&a<40&&chance(.12))log(pick(['장터에서 처음 본 이가 손수건을 떨어뜨리고 갔다. 주워 보니 향내가 났다.','객잔 주인 딸이 국밥에 고기를 한 점 더 얹어 주었다. 옆자리 사내가 혀를 찼다.','이름 모를 이에게서 서찰이 왔다. 읽고 나서 한참 웃었다.']))}
+function spread(alias,truth,tale){
+s.nicks??=[];s.rumors??=[]
+if(!s.nicks.includes(alias)){s.nicks.push(alias);log('별호 · 그날부터 내 이름 앞에 ‘'+alias+'’ 한마디가 따라붙었다.')}
+let loc=regions[s.region],other=pick(regions.filter(r=>r!==loc))
+s.news.unshift([date(),loc+' 소식 · '+jo(s.name,'이가')+' '+truth+'.'])
+s.rumors.push({due:s.m+2+num(Math.random()*5),text:other+' 장터 · '+alias+' '+jo(s.name,'이가')+' '+(chance(.45)?tale:truth)+'고 한다.'})}
+function rumorsDue(){
+if(!s.rumors?.length)return
+for(let rumor of s.rumors)if(rumor.due<=s.m)s.news.unshift([date(),rumor.text])
+s.rumors=s.rumors.filter(r=>r.due>s.m)}
+function milestone(t,fx=''){
+for(let [label,re] of [['임종',/이야기가 여기서 끝났다|마지막 숨|눈을 감았다|기운이 스러/],['전투',/^(승리|패배) ·/],['혼인',/잔칫상 밑|혼례를 올|백년가약을 맺/],['자녀',/아이가 태어났다/],['입문',/입문|무관에서 무료로/],['기연',/비경 발견|답사 ·|비급|백령초|한철 조각|독비검결|영지[(]/],['사승',/사부|사형|제자로/],['무림',/창안하였다|별호 ·|의 (장문인|가주|방장|문주|방주|천마)[이가] 되었다/]])if(re.test(t+' '+fx))return label
+return ''}
+function who(k){if(k==='보호자')return s.guard||'어머니';s.npc??={};if(k==='사부')return s.masterName||(s.masterName=SECT[s.sect]?.master||'외팔이 노인');if(k==='벗')return s.friend||(s.friend='덕구');if(k==='사형')return SECT[s.sect]?.senior||'현명';if(k==='배우자')return s.flags.includes('lostlove')&&s.married?'한소월':'윤서하';if(k==='제자')return '도윤';return s.npc[k]??=pick(GIVEN)}
+function fill(x){let t=SECT[s.sect]?.title||'장문인';return String(x).replace(/\{(사부|사형|배우자|자녀|벗|제자|보호자)(?::(..))?\}/g,(m,k,p)=>p?jo(who(k),p):who(k)).split('{장문인}은').join(jo(t,'은는')).split('{장문인}이').join(jo(t,'이가')).split('{장문인}').join(t).split('{서고}').join(s.sect==='소림사'?'장경각':'장서각')}
+function event(title,body,...opts){let K=s.orphan&&KINT.includes(title)?kin:x=>x;meet(fill(body));s.event={title,body:K(fill(body)),opts:opts.map(o=>[K(fill(o[0])),K(fill(o[1])),...o.slice(2)])}}
 function choose(i){
 let a=s.event.opts[i];if(!a||!ok(a[3]))return
 s.event=null;log(a[0]+' · '+a[1]);let entry=s.logs[s.logs.length-1];effect(a[2]||{});let fx=fxText(a[2]);if(fx)entry[2]=fx
 }
 function outcome(){
 let f=s.fight;s.fight=null
-if(!f.win&&s.weapon&&chance(.2)){s.weapon--;log('칼날이 상했다. 장비 단계가 떨어졌다.')}if(f.win){log('승리 · 검을 거두자 상대가 고개를 숙였다.');effect({skill:3,fame:4,wins:1,money:500})}
-else{log('패배 · 어깨에 깊은 상처가 남았다.');s.injury=true;if(chance(.18))die('전사');else effect({health:-22})}
+wearGear(f)
+if(f.win){
+log('승리 · 검을 거두자 상대가 고개를 숙였다.');effect({skill:3,fame:4,wins:1,money:500})
+if(f.escort){s.honor+=10;log('약재를 한 궤짝도 잃지 않았다. 사문 공헌이 10 올랐다.');spread('호표객','약재를 실은 표차를 지켰다','홀로 산채 셋을 쑥대밭으로 만들었다')}
+else if(s.wins===1||s.wins%5===0)spread(s.wins===1?'일검객':'백전객','대결에서 승리를 거뒀다','맨손으로 장정 서른을 쓰러뜨렸다')}
+else{log('패배 · 어깨에 깊은 상처가 남았다.');s.injury=true;if(chance(.18))die('전사');else effect({health:-22+mastery(2)})}
 }
 function tick(){
 if(s.dead||s.event||s.fight)return
 s.m++
+rumorsDue()
 let a=age(),p=s.plan===4?num(Math.random()*4):s.plan
 if(s.m===192&&s.legacy&&!s.flags.includes('legacy')){
 let b=s.legacy;s.flags.push('legacy')
 return event('먼 시대의 흔적','소나기를 피해 들어간 무너진 사당. 거미줄 걷힌 제단 아래에 이끼 낀 석판이 묻혀 있었다.\n손으로 흙을 털어 내자 낯선 이름이 드러났다. '+b.name+'. 그 곁에 '+(b.tech?'‘'+b.tech+'’의 검로가 새겨져 있다.':jo(b.sect,'을를')+' 세운 내력이 적혀 있다.')+'\n처음 보는 이름인데, 어쩐지 손끝이 저릿하다. 오래전 내가 이 길을 걸었던 것만 같다.',...(b.sect&&!s.sect?[['후인을 찾는다','석판에 적힌 길을 따라 산을 넘었다. '+b.sect+'의 늙은 문지기가 내 얼굴을 한참 바라보더니 문을 열어 주었다.',{sect:b.sect}]]:[]),...(b.tech?[['남겨진 초식을 익힌다','석판 앞에서 사흘 밤낮 검로를 따라 그렸다. 처음 보는 초식인데 몸이 먼저 길을 알았다.',{skill:3,legacyArt:b.tech}]]:[]),['석판을 탁본해 간다','한지에 먹을 묻혀 석판을 떴다. 밤마다 그 이름을 손끝으로 더듬었다.',{knowledge:3,p:{curious:1}}],['묵념한다','들꽃 한 줌을 석판 위에 올렸다. 빗소리가 그칠 때까지 그 자리에 앉아 있었다.',{heart:2}])}
 if(a===12&&s.m%12===0&&!s.flags.includes('persona')){s.flags.push('persona');let t=traits(),known=t.filter(x=>AXDESC[x]);return event('열두 살의 봄','열두 번째 봄이 왔다. 저녁상을 물린 뒤, 아버지가 등잔불 아래서 나를 오래 바라보았다.\n“'+(known.length?'너는 '+known.slice(0,2).map(x=>AXDESC[x]).join('이었고, ')+'였지.':'너는 이렇다 할 말썽 없이 무던하게 자랐구나.')+' 이제 너도 집안일을 거들 나이다.”\n아버지가 곰방대를 내려놓는다. “너는 어떤 사람이 되고 싶으냐?”\n어린 시절이 남긴 성품 · '+t.join(' · '),['“강한 사람이 되겠습니다.”','아버지는 말없이 내 어깨를 두드렸다. 그 손이 생각보다 무거웠다.',{p:{brave:1}}],['“남을 돕는 사람이 되겠습니다.”','어머니가 부엌에서 웃는 소리가 들렸다. “누굴 닮아 저런다니.”',{p:{kind:1},family:2}],['“부끄럽지 않은 사람이 되겠습니다.”','아버지가 고개를 끄덕였다. “그거면 됐다. 나머지는 따라온다.”',{p:{honest:1}}],['“넓은 세상을 보고 싶어요.”','아버지는 한참 창밖을 보다가 말했다. “나도 그랬다.” 처음 듣는 이야기였다.',{p:{curious:1}}],['“아직 모르겠어요.”','“모르는 게 당연하지.” 아버지가 웃으며 등잔 심지를 낮췄다.',{heart:2}])}
+if(s.trip&&s.innate?.includes('역마살')&&s.trip.left>1&&chance(.3))s.trip.left--
 if(s.trip&&!--s.trip.left){s.region=s.trip.to;s.trip=null;s.discovered.push(s.region);log(regions[s.region]+'에 도착했다.')}
 if(a===12&&s.m%12===0&&s.skill===0&&chance(.3)){log('무관에서 무료로 기본 자세를 배웠다.');s.skill=1}
 if(a>=12){
-s.money+=num((s.job*23+112)*(p===3?2:1)+(s.side>=0?75:0)+(s.shop?145:0)-(s.sect?50:105)-(s.child?40:0))
+s.money+=accounts(p).net
 if(s.money<0){s.money=0;s.health-=.8}
 if(p===1)s.family=clamp(s.family+.55)
 if(s.skill>0){
 let b=(p===0?.21:.064)*(1+s.stats[5]/110)*(s.body==='천생무골'?1.5:1)*(s.injury?.4:1)
-s.skill+=b;s.qi+=b*(s.focus===0?.75:.36);s.exp[s.focus]+=b
+s.skill+=b*(s.talent&&s.focus===1?.8+s.stats[7]/250:1);s.qi+=b*(s.focus===0?.75:.36)*(s.talent?.6+s.stats[6]/125:1);s.exp[s.focus]+=b
 }
 }
-if(s.injury&&chance(.08)){s.injury=false;log('상처가 아물어 다시 수련할 수 있게 되었다.')}
-s.health=clamp(s.health+(a>60?-.11:.13)-(s.body==='병약한 몸'?.085:0))
+practice(p,a)
+if(s.injury&&chance(.05+s.stats[3]/1500)){s.injury=false;log('상처가 아물어 다시 수련할 수 있게 되었다.')}
+s.health=clamp(s.health+(a>60?-.11:.13)-(s.body==='병약한 몸'?.085:0)+(s.talent?(s.stats[0]-45)/2500:0))
 if(s.health<=0)return die('병사')
-if(a>=Math.min(150,s.limit+num(Math.sqrt(s.skill)*2.5))){
+if(a>=Math.min(150,s.limit+num(Math.sqrt(s.skill)*2.5)+num(((s.talent?.[0]??55)-55)/4)-(s.innate?.includes('구음절맥')&&!s.flags.includes('yinheal')?25:0))){
 if(!s.last){s.last=true;return event('마지막 봄','창밖에 매화가 피었다. 몇 번째 보는 매화인지 이제 세지 않는다.\n손끝이 차갑다. 숨이 길게 나갔다가 짧게 돌아온다. 기운이 서서히 흩어지는 것이 느껴진다.\n'+(s.married||s.child?'문밖에서 식구들의 낮은 말소리가 들린다. ':'방 안이 고요하다. ')+'마지막으로 무엇을 남길까?',['가족을 부른다','식구들이 머리맡에 둘러앉았다. 따스한 손을 잡고, 한 사람 한 사람의 이름을 불렀다. 마지막 이름을 부르고 눈을 감았다.',{death:'노환'}],['일생을 기록으로 남긴다','떨리는 손으로 붓을 들었다. 태어나던 날부터 오늘까지. 마지막 획을 긋고 붓을 내려놓았다.',{death:'노환'}],...(s.skill>20?[['마지막 초식을 펼친다','지팡이를 짚고 마당에 섰다. 평생 익힌 검로를 천천히 그렸다. 매화 꽃잎이 검 끝을 따라 흩날렸다.',{death:'노환'}]]:[]),['홀로 뒷산에 오른다','아무에게도 알리지 않고 뒷산에 올랐다. 어린 날 뛰놀던 마을이 한눈에 내려다보였다. 바위에 기대 앉아 해 지는 것을 보았다.',{death:'노환'}])}}
-if(chance(.00013)){let [c,t]=a<12?pick([['돌림병','마을에 돌림병이 돌았다. 온몸에 붉은 열꽃이 피어 사흘 밤낮을 앓았다. 어머니의 손이 끝까지 이마를 떠나지 않았다.'],['열병','한겨울 밤, 갑자기 열이 끓어올랐다. 아버지가 의원을 업고 고개를 넘어왔을 때는 숨이 이미 가늘었다.']]):pick([['낙마','고갯길에서 말이 뱀을 보고 놀라 뒷발로 섰다. 떨어지며 머리를 바위에 부딪쳤다.'],['실족','비에 젖은 산길에서 발을 헛디뎠다. 붙잡을 나뭇가지 하나 없는 벼랑이었다.'],['산사태','장마 끝에 뒷산이 무너져 내렸다. 피할 틈이 없었다.']]);log(t);return die(c)}
-if(s.m%12===0){
-if(a===1&&book.length&&chance(.4)){log('꿈속에서 낯익은 손이 붓 잡는 법을 알려주었다.');s.stats[1]=clamp(s.stats[1]+1)}
+if(chance(.00013)){let [c,t]=a<12?pick([['돌림병','마을에 돌림병이 돌았다. 온몸에 붉은 열꽃이 피어 사흘 밤낮을 앓았다. 어머니의 손이 끝까지 이마를 떠나지 않았다.'],['열병','한겨울 밤, 갑자기 열이 끓어올랐다. 아버지가 의원을 업고 고개를 넘어왔을 때는 숨이 이미 가늘었다.']]):pick([['낙마','고갯길에서 말이 뱀을 보고 놀라 뒷발로 섰다. 떨어지며 머리를 바위에 부딪쳤다.'],['실족','비에 젖은 산길에서 발을 헛디뎠다. 붙잡을 나뭇가지 하나 없는 벼랑이었다.'],['산사태','장마 끝에 뒷산이 무너져 내렸다. 피할 틈이 없었다.']]);log(kin(t));return die(c)}
+if(s.m%12===0){if(s.talent){s.prevStats=s.stats.slice();growStats();innateYear(a)}
+if(a===1&&book.length&&chance(.4)){log('꿈속에서 낯익은 손이 붓 잡는 법을 알려주었다.');(s.talent||s.stats)[1]=clamp((s.talent||s.stats)[1]+1)}
 if(a===12)log('집안 살림을 돕기 시작했다. 생업과 수련 방침을 정할 수 있다.')
 if(s.sect)s.honor+=2;if(s.pet==='백령초'&&chance(.32)){s.pills++;log('백령초가 물어 온 풀뿌리에서 향기가 났다.')}
-if(a%3===0){let loc=pick(regions);s.news.unshift([date(),pick([loc+'에 장마가 길어져 약재 값이 올랐다.',(x=>x+'의 '+jo(SECT[x]?.title||'장문인','이가')+' 후계자를 찾는다.')(pick(sects)),loc+'의 장터에 이름 모를 검객이 나타났다.',nick()+' '+s.name+' 이야기가 주막까지 퍼졌다.'])]);s.expensive=loc}
-if(s.married&&!s.child&&a<48&&chance(.23)){s.child=true;log(fill('작은 손이 내 손가락을 꼭 쥐었다. 아이가 태어났다. 이름은 {자녀}.'))}
+if(a%3===0){let loc=pick(regions);s.news.unshift([date(),pick([loc+'에 장마가 길어져 약재 값이 올랐다.',(x=>x+'의 '+jo(SECT[x]?.title||'장문인','이가')+' 후계자를 찾는다.')(pick(sects)),loc+'의 장터에 이름 모를 검객이 나타났다.'])]);s.expensive=loc}
+if(s.married&&!s.child&&a<48&&chance(.23*(s.talent?.7+s.stats[2]/160:1))){s.child=true;log(fill('작은 손이 내 손가락을 꼭 쥐었다. 아이가 태어났다. 이름은 {자녀}.'))}
 if(s.pet&&a>s.petAge+14){log('늙은 '+jo(s.pet,'을를')+' 양지바른 곳에 묻었다.');s.pet=''}
 if(s.crime>0)s.crime--
-log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.','문밖에 핀 매화를 바라보았다.','처음으로 혼자 심부름을 했다.','나뭇가지로 흙바닥에 글씨를 썼다.'][a]:a<12?pick(['마을 아이들과 개울가를 달렸다.','서당 너머 글 읽는 소리를 들었다.','우물가에서 강호의 소문을 들었다.']):[s.skill?tech()[s.focus]+'에 매진했다. '+realm()+' · 내공 '+num(s.qi)+'년':'마당에서 기초 체력을 길렀다.','가족과 계절 음식을 나누었다.','산길을 걸으며 낯선 발자국을 쫓았다.',jobs[s.job]+' 일에 힘썼다. 잔고 '+fmt(s.money)+'문.'][p])
+log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.','문밖에 핀 매화를 바라보았다.','처음으로 혼자 심부름을 했다.','나뭇가지로 흙바닥에 글씨를 썼다.'][a]:a<12?pick(['마을 아이들과 개울가를 달렸다.','서당 너머 글 읽는 소리를 들었다.','우물가에서 강호의 소문을 들었다.']):[s.skill?tech()[s.focus]+'에 매진했다. '+realm()+' · 내공 '+num(s.qi)+'년':'마당에서 기초 체력을 길렀다.','가족과 계절 음식을 나누었다.','산길을 걸으며 낯선 발자국을 쫓았다.',jobs[s.job]+' 일에 힘썼다. 잔고 '+silver(s.money)+'.'][p])
 }
+if(s.pursuit&&s.m>=s.pursuit){s.pursuit=0;return event('흑풍대의 추격','등 뒤로 불꽃 문양의 비수가 날아와 문설주에 박혔다.\n“십만대산에서 발을 뺀 자가 어디까지 달아날 줄 알았느냐.”\n검붉은 소매가 어둠 속에서 흔들린다.',['돌아서서 맞선다','천마신교의 추격자와 칼을 맞댔다.',{fight:78}],['벼랑 아래로 몸을 던진다','나뭇가지에 옆구리가 찢겼다. 피 묻은 겉옷을 여울에 띄워 추격을 따돌렸다.',{injury:true,health:-14}])}
+if(s.m%12===0&&canSucceed())return conferSeal()
+if(!s.trip&&s.pet==='백령초'&&!s.martenGuide&&a>(s.petAge??0)&&s.m%6===0&&findSite(true))return
+if(!s.trip&&s.plan===2&&a>=10&&s.m%3===0&&chance(.13)&&findSite(false))return
 if(s.m<s.next)return
 s.next=s.m+(a<12?[16,11,8][s.freq]+num(Math.random()*4):[38,24,14][s.freq]+num(Math.random()*8))
-let pool=stories.filter(t=>a>=t[0]&&a<=t[1]&&!s.seen.includes(t[2])&&(!t[5]||t[5]()))
-if(a>=10&&a<=16&&!s.sect&&!s.skill&&!s.flags.includes('wander')&&chance(.12)){s.flags.push('wander');return offer(pick(sects.filter((x,i)=>i!==s.region)))}
+let pool=stories.filter(t=>a>=t[0]&&a<=t[1]&&!s.seen.includes(t[2])&&(!t[5]||t[5]())&&!(s.orphan&&/아버지|어머니|부모/.test(t[3]+JSON.stringify(t[4]))))
+if(s.innate?.includes('천살성')&&a>=14&&a<60&&chance(.1)&&s.flags.filter(x=>x==='살성').length<5){s.flags.push('살성');return event('피를 부르는 별',pick(['객잔에서 국밥을 먹는데, 옆자리 사내가 일부러 내 발을 밟고 지나간다. 돌아보니 셋이 이쪽을 보며 웃고 있다.','좁은 고갯길에서 맞은편에서 오던 무사가 길을 비키지 않는다. 그의 손이 이미 칼자루에 가 있다.','장터 한복판에서 술 취한 낭인이 나를 가리키며 소리친다. “네놈, 어제 그놈이지?” 처음 보는 얼굴이다.'])+'\n이상하게도 이런 일이 자주 일어난다. 피가 피를 부르는 날이 있다.',['맞선다','물러설 마음이 없었다. 상대가 먼저 칼을 뽑았다.',{fight:Math.max(12,num(power()*.9+4)),p:{brave:1}}],['고개를 숙이고 물러난다','고개를 숙였다. 등 뒤에서 비웃음이 들렸지만, 오늘 피는 흐르지 않았다.',{heart:-2,p:{brave:-1}}])}
+if(a>=10&&a<=16&&!s.sect&&!s.skill&&!s.flags.includes('wander')&&chance(s.innate?.includes('역마살')?.3:s.orphan?.25:.12)){s.flags.push('wander');return offer(s.orphan&&sects[s.region]!=='개방'&&chance(.5)?'개방':pick(sects.filter((x,i)=>i!==s.region)))}
 if(a>=10&&!s.flags.includes('decline')&&!s.sect&&!s.skill&&a<35&&chance(p===2?.85:.53))return offer()
+if(a>=12&&!s.items?.includes('한철 조각')&&chance(s.job===4?.07:.018))return event('불에 녹지 않는 쇠','풀무질을 멈춘 대장장이가 잿더미를 뒤적인다. 불길 속에서도 서리가 맺힌 쇳조각 하나가 집게 끝에 물려 나왔다.\n“이걸 쪼개려면 망치 잡을 손이 하나 더 있어야겠소.”',['함께 쇠를 두드린다','해 질 무렵에야 쇠가 갈라졌다. 대장장이가 작은 쪽을 내 손에 쥐여 주었다.',{health:-2,scroll:'한철 조각'}],['풀무를 밟고 품삯을 받는다','풀무에서 손을 떼자 땀에 젖은 엽전 꾸러미가 손에 들렸다.',{money:240}])
 if(a>=10&&p===2&&chance(.25)){
-let rate=clamp(15+s.stats[4]*.3+s.skill*.25+(s.pet?12:0))
+let rate=clamp(15+mastery(3)+s.stats[4]*.3+s.skill*.25+(s.pet?12:0))
 return event('절벽 아래의 빛','산길을 걷다 이상한 것을 보았다. 깎아지른 절벽 아래, 이끼 낀 바위틈에서 한 줄기 빛이 새어 나온다. 짐승의 눈빛도, 반딧불도 아니다.\n절벽은 열 길이 넘는다. 바위마다 이슬이 맺혀 미끄럽고, 아래쪽에서 물 흐르는 소리가 들린다.\n'+(s.level===0?'성공 가능성 약 '+num(rate)+'%':s.level===1?(rate<50?'발을 헛디디기 쉬워 보인다.':'발 디딜 틈이 군데군데 보인다.'):'골짜기에서 바람이 거세게 올라온다.'),['칡넝쿨을 잡고 내려간다','넝쿨을 손목에 감고 한 발씩 바위를 더듬어 내려갔다.',{risk:rate,p:{brave:1}}],['길을 재촉한다','빛을 등지고 걸음을 서둘렀다. 해 지기 전 마을에 닿았지만, 그날 밤 꿈에 그 빛이 나왔다.',{p:{brave:-1}}],['표식을 남기고 사람을 데려온다','바위에 칼로 표식을 새기고 마을로 내려가 밧줄과 사람을 구했다. 이튿날 돌아왔을 때 빛은 사라졌지만, 바위틈에서 이끼 낀 옻칠 약함을 건졌다. 안에는 밀랍으로 봉한 환약 한 알. 겉에 ‘대환단(大還丹) 반 알’이라는 글씨가 희미했다.',{pills:1,p:{brave:-1,curious:1}}],...(s.qi>=20?[['경공으로 단숨에 뛰어내린다','숨을 들이쉬고 몸을 던졌다. 바위 세 개를 디딘 끝에 소리 없이 내려섰다. 빛의 정체는 백골의 허리춤에서 반짝이던 청동 검패였다. 그 품에는 낡은 검보 『낙화검보(落花劍譜)』가 들어 있었다. 첫 장에 “꽃이 질 때처럼 힘을 빼라”는 한 줄이 적혀 있었다.',{skill:6,scroll:'낙화검보'}]]:[]))}
 if(!s.pet&&a>=8&&chance(s.flags.includes('redfruit')?.3:.055)){return event('눈처럼 흰 담비','산길 옆 바위틈에서 낑낑대는 소리가 난다. 들여다보니 눈처럼 흰 담비 한 마리가 웅크리고 있다.\n뒷발에 사냥꾼의 쇠덫이 물려 있고, 하얀 털이 피로 물들었다. 담비는 이를 드러내며 으르렁거리지만 눈빛은 겁에 질려 있다.\n이런 털빛은 처음 본다. 장터에 가져가면 꽤 값이 나갈 것이다.',['덫을 풀고 상처를 치료한다','손등을 두 번 물렸다. 그래도 덫을 벌려 발을 빼내고 약초를 짓이겨 발라 주었다. 담비는 도망가지 않고 내 뒤를 따라왔다.'+(s.flags.includes('redfruit')?' 그 털빛을 보고서야 알았다. 혈영과 바위틈에 걸려 있던 흰 털의 주인이었다. 영물 담비라 산에서 귀한 풀을 찾아내는 재주가 있었다.':' 이 녀석은 산에서 귀한 풀 냄새를 기막히게 맡았다. 이름을 백령초라 지어 주었다.'),{pet:'백령초',petAge:a,p:{kind:2}}],['먹을 것을 두고 물러난다','말린 고기를 바위 위에 놓고 멀찍이 물러났다. 한참 뒤 돌아보니 고기도 담비도 사라지고 없었다. 덫만 벌어져 있었다.',{heart:2,p:{kind:1}}],['잡아서 장터에 판다','보자기로 담비를 감싸 장터로 갔다. 모피상이 눈을 반짝이며 은자를 세었다.',{money:1500,p:{kind:-2},evil:1}],['지나간다','못 들은 척 걸음을 옮겼다. 해가 저물었다.',{}])}
 if(s.crime>=3&&chance(.4))return event('관아의 추적','객잔에서 국밥을 먹는데 문이 거칠게 열렸다. 붉은 띠를 두른 포쾌 셋이 들어선다. 맨 앞의 사내가 방문(榜文)을 펼쳐 들고 내 얼굴과 번갈아 본다.\n“이 자다. 목격자가 셋이야.”\n손님들이 슬금슬금 자리를 뜬다. 뒷문 쪽 창문이 반쯤 열려 있다.',['벌금을 낸다','은자 두 냥을 내밀었다. 포쾌는 돈을 세어 보더니 방문을 찢었다.',{money:-2000,crime:-s.crime}],['맞선다','젓가락을 내려놓고 일어섰다. 포쾌들이 일제히 칼을 뽑았다.',{fight:65,evil:4,p:{brave:1}}],['창문으로 도망친다','의자를 걷어차고 창밖으로 뛰어내렸다. 지붕을 세 개 넘고서야 호각 소리가 멀어졌다. 발목을 접질렸다.',{health:-5,p:{brave:1,honest:-1}}],['순순히 죄를 자백한다','두 손을 내밀었다. 옥에서 석 달을 보냈다. 나오던 날, 옥졸이 “당신 같은 사람은 처음 봤소” 하였다.',{crime:-s.crime,health:-6,evil:-3,p:{honest:2}}],['다른 이에게 누명을 씌운다','“저 사람이오. 내가 다 봤소.” 구석의 떠돌이를 가리켰다. 포쾌가 떠돌이를 끌고 나갔다.',{crime:-s.crime,evil:8,p:{honest:-3,kind:-2}},{honest:-3}])
@@ -2129,7 +2269,7 @@ q('#inspect strong').textContent=s.name
 q('.who small').textContent=age()+'세 · '+realm()
 if(q('.who svg').dataset.young!==String(age()<12)){q('.who svg').outerHTML=age()<12?q('#baby').outerHTML.replace('id="baby"',''):original;q('.who svg').dataset.young=age()<12}
 all('.bar').forEach((el,i)=>{el.firstChild.textContent=i?'내공　'+num(s.qi)+'년':'건강　'+num(s.health);el.querySelector('span').style.width=(i?Math.min(100,s.qi):s.health)+'%'})
-q('#age').textContent=fmt(s.money)+'문 · '+nick()
+q('#age').textContent=silver(s.money)+' · '+nick()
 let list=q('#log');list.replaceChildren()
 for(let [d,t,fx] of s.logs.slice(-7)){let e=add(list,'div','','entry');add(e,'time',d);let p=add(e,'p',t);if(fx)add(p,'small',fx,'fx')}
 list.scrollTop=list.scrollHeight
@@ -2169,6 +2309,20 @@ if(s){running=backRun;paint()}
 }
 function line(a,b=''){let row=add(side,'div','','rowline');add(row,'span',a);if(b!=='')add(row,'b',b);return row}
 function act(t,fn,disabled=false){let b=button(side,t,()=>{fn();save();if(s.event||s.fight||s.dead)closePanel();else openPanel(panel)},'cta');b.disabled=disabled;return b}
+function sectPortrait(img,sect,elder){
+let i=sects.indexOf(sect),robe=['#4e696a','#82392e','#36617a','#2b5845','#ad6c2a','#695333','#374c74','#582433'][i],hair=elder?'#686254':'#252422'
+let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 54"><path fill="#e6d9bc" d="M0 0h48v54H0z"/><circle cx="32" cy="18" r="14" fill="#f6ecd5"/><path fill="'+robe+'" d="M0 54l3-11 14-7h14l14 7 3 11"/><path fill="#e3b289" d="M18 30h12v10l-6 6-6-6"/><path stroke="#eddfc4" stroke-width="3" fill="none" d="M15 37l10 11m8-11L19 54"/><path fill="#efc699" stroke="#765340" d="M13 20Q12 8 24 8t11 12l-1 9q-10 16-20 0z"/>'
+if(i!==4)svg+='<path fill="'+hair+'" d="M12 28C7 19 10 9 19 8Q16 1 24 1t5 7q12 4 7 21l-4-12q-9 1-14-4l-4 6z"/><path stroke="'+robe+'" stroke-width="2" d="M16 8l17-2"/>'
+if(i===5||i===7)svg+='<path fill="'+robe+'" d="M10 14l28 1v4l-28-2z"/>'
+svg+='<path stroke="#342c28" fill="none" d="M15 21l7 1m4 0 7-1m-17 3h5m6 0h5m-8 0-1 4h2m-4 3h6"/><path fill="#3a271d" d="M18 24h2v2h-2zm10 0h2v2h-2z"/>'
+if(elder)svg+='<path fill="'+hair+'" d="M13 25q2 6 10 8 9-2 12-8-1 14-12 21-9-8-10-21m2 9q3-6 9-5 6-1 9 5l-9-3z"/>'
+img.onerror=null;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg+'</svg>')}
+function folio(label,badge,selected=false){
+let c=add(side,'div','','folio'+(selected?' chosen':'')),head=add(c,'div','','leafhead')
+add(head,'strong',label);if(badge)add(head,'span',badge,'seal')
+return c}
+function gauge(c,ratio){let bar=add(c,'div','','meter');add(bar,'span','').style.width=clamp(ratio*100)+'%'}
+function action(c,label,fn,locked=false){let b=act(label,fn,locked||!!s.dead||!!s.event||!!s.fight);c.append(b);return b}
 function openPanel(name){
 if(cancel)return
 if(!panel)backRun=running
@@ -2176,77 +2330,204 @@ panel=name;pause();art.classList.add('sub');side.hidden=false;side.replaceChildr
 if(!s?.dead)button(side,s?'일생으로':'탄생으로',closePanel,'cta')
 if(s&&!s.dead&&name!=='윤회록'){
 let g=add(side,'div','','grid');menus.forEach(n=>button(g,n,()=>openPanel(n),n===name?'on':''))
-add(side,'small',s.name+' · '+date()+' · '+fmt(s.money)+'문')
+add(side,'small',s.name+' · '+date()+' · '+silver(s.money))
 }
 let title=t=>add(side,'h3',t),txt=t=>add(side,'p',t)
 title(name)
 if(name==='윤회록'||name==='일생'){
-if(s?.dead){title(s.name+' · 향년 '+age()+'세 · '+s.dead);txt('“'+s.epitaph+'”');line(realm(),nick());line('승리 '+s.wins+'회 · 방문 '+new Set(s.discovered).size+'곳','명성 '+s.fame+' · 악명 '+s.evil);txt('성품 '+traits().join(' · ')+' · '+s.body+' · '+s.stats.map((v,i)=>['건강','지능','외모','정신력','근골','오성','단전','검재'][i]+' '+v).join(' / '));txt(s.child?'아이는 해마다 당신이 좋아하던 꽃을 들고 산을 올랐다.':s.student?'남겨진 제자가 사문의 문을 다시 열었다.':'함께 걷던 사람들은 당신의 이야기를 오래 기억했다.');button(side,'새로운 삶',newLife,'cta')}
+if(s?.dead){title(s.name+' · 향년 '+age()+'세 · '+s.dead);txt('“'+s.epitaph+'”');line(realm(),nick());line('승리 '+s.wins+'회 · 방문 '+new Set(s.discovered).size+'곳','명성 '+s.fame+' · 악명 '+s.evil);txt('성품 '+traits().join(' · ')+' · '+s.body);if(s.innate?.length)line('타고난 특성',s.innate.map(x=>x+(s.level>0&&!s.known?.includes(x)?'(생전에 몰랐음)':'')).join(' · '));title('능력과 자질');s.stats.forEach((v,i)=>line(STATN[i]+(s.talent&&!statKnown(i)?' · 생전 미발견':''),v+(s.talent?' · 자질 '+GRADE[tier(s.talent[i])]+' '+s.talent[i]:'')));txt(s.child?'아이는 해마다 당신이 좋아하던 꽃을 들고 산을 올랐다.':s.student?'남겨진 제자가 사문의 문을 다시 열었다.':'함께 걷던 사람들은 당신의 이야기를 오래 기억했다.');button(side,'새로운 삶',newLife,'cta')}
 if(s&&!s.dead)button(side,'현재 삶 포기',()=>{side.replaceChildren();title('현재 삶을 포기하시겠습니까?');txt('현재 진행 기록은 사라지며 사망 통계에 포함되지 않습니다.');button(side,'계속 살기',closePanel);button(side,'포기하고 다시 태어나기',newLife,'cta')})
 title('강호견문록 · 최근 '+book.length+'생')
 txt('경험한 사건 '+new Set(book.flatMap(b=>b.seen)).size+'종 · 이 브라우저에 자동 저장')
 book.forEach(b=>{let d=add(side,'details','');add(d,'summary',b.name+' · '+b.age+'세 · '+b.realm);add(d,'p',b.ep);let l=add(d,'div','','scroll');b.logs.forEach(a=>add(l,'p',a.join('　')))})
 return}
 if(name==='인물'){
+let pc=add(side,'div','','profile'),pn=add(pc,'div','','pname');add(pn,'b',s.name);add(pn,'span',age()+'세 · '+(s.sex==='남'?'사내':'여인')+' · '+s.origin[0]+' 출신');add(pc,'div',realm()+(s.skill>=1?' · 내공 '+num(s.qi)+'년':'')+' · '+nick(),'prealm');add(pc,'div',(age()<12?'성품이 자라는 중':'성품 · '+traits().join(' · '))+(s.level===0||age()>12?' · '+s.body:''),'psub')
 let tabs=add(side,'div','','grid'),info=add(side,'div','')
 function view(i){
 info.replaceChildren()
 Array.from(tabs.children).forEach((el,j)=>el.classList.toggle('on',i===j))
-if(i===0)s.stats.forEach((v,j)=>{let known=s.level===0||j<3||s.skill>0&&j!==6||s.qi>=5
-let el=add(info,'details','');add(el,'summary',['건강','지능','외모','정신력','근골','오성','단전','검재'][j]+'　'+(!known?'미발견':s.level===2?(v>65?'뛰어남':'보통'):v+' / 100'));add(el,'p',known?['타고난 건강','학습과 사고','첫인상','위기 대처','육체의 잠재력','수련 효율','내공 잠재력','검술 적성'][j]:'무공 입문과 운기를 통해 알아보세요.')})
+if(i===0){add(info,'p',s.level===0?'막대는 지금의 능력, 붉은 눈금은 타고난 자질입니다. 능력은 나이와 수련, 생업과 선택으로 자질을 향해 자라고, 늙으면 몸부터 줄어듭니다.':'막대는 지금의 능력입니다. 나이와 수련, 생업과 선택으로 자라고, 늙으면 몸부터 줄어듭니다.'+(s.level===1?' 스물다섯이 넘으면 타고난 자질이 드러납니다.':''),'hintp')
+s.stats.forEach((v,j)=>{let el=add(info,'details','','stat'),sm=add(el,'summary','');add(sm,'span',STATN[j],'sn')
+if(!statKnown(j)){add(sm,'div','','smeter');add(sm,'span','미발견','sg');add(el,'p','아직 드러나지 않았다. 무공에 입문하거나 운기를 익히면 알 수 있다.','more');return}
+let m=add(sm,'div','','smeter');add(m,'span','').style.width=v+'%';let showT=s.talent&&(s.level===0||s.level===1&&age()>=25);if(showT)add(m,'i','').style.left=s.talent[j]+'%'
+add(sm,'span',s.level===2?GRADE[tier(v)]:GRADE[tier(v)]+' '+v,'sg');let d=v-(s.prevStats?.[j]??v);add(sm,'em',d&&s.level<2?(d>0?'▲':'▼')+Math.abs(d):'',d>0?'up':'down')
+add(el,'p',(age()<6&&j>2?'아직 어려 가늠하기 어렵다. ':'')+STATL[j][tier(v)]);add(el,'p',STATI[j][0]+'\n영향 · '+STATI[j][1]+'\n키우는 법 · '+STATI[j][2]+(showT?'\n타고난 자질 · '+GRADE[tier(s.talent[j])]+' '+s.talent[j]:'')+(d&&s.level<2?'\n지난 한 해 · '+(d>0?'+':'')+d:''),'more')})}
 else if(i===1){add(info,'p',age()<12?'어린 시절의 선택이 성품을 빚는 중입니다. 열두 살 봄에 성품이 자리를 잡습니다.':'성품 · '+traits().join(' · ')+'\n성품에 따라 열리는 선택지가 달라지고, 관전 중 캐릭터의 선택에도 반영됩니다.');Object.entries(AX).forEach(([k,[a,b]])=>{let v=s.persona?.[k]||0,r=add(info,'div','','rowline persona');add(r,'span',b);let m=add(r,'div','','pmeter');add(m,'i','').style.left=(50+Math.max(-10,Math.min(10,v))*4.5)+'%';add(r,'span',a);add(r,'b',v?(v>0?a:b)+' '+Math.abs(v):'중간')})}
-else add(info,'p',[null,null,s.level===0||age()>12?s.body:'아직 발견하지 못했습니다.','현재 건강 '+num(s.health)+' · '+(s.health<40?'요양이 필요합니다.':'기력이 남아 있습니다.'),s.injury?'내상으로 수련 효율이 떨어졌습니다. 약방을 찾아가세요.':'현재 확인된 부상이 없습니다.'][i])
+else if(i===2){if(s.level>0&&age()<=12){add(info,'p','아직 몸이 다 자라지 않아 체질을 가늠하기 어렵습니다. 열세 살 무렵 드러납니다.')}else{let c=add(info,'div','','trait');add(c,'b',s.body);add(c,'p',BODYD[s.body]||'')}
+;(s.innate||[]).filter(x=>s.level===0||s.known?.includes(x)).forEach(x=>{let c=add(info,'div','','trait');add(c,'b',x);add(c,'span',INNATE[x][0]);add(c,'p',INNATE[x][1]+(x==='구음절맥'&&s.flags.includes('yinheal')?' 이제는 음한지기를 다스려 오히려 힘으로 삼았다.':''))})
+add(info,'p','타고난 체질과 운명 가운데 일부는 살아가며 드러납니다. 숨은 것은 죽은 뒤 결산에서 모두 밝혀집니다.','hintp')}
+else if(i===3){let hp=s.health,a=age();add(info,'p',(hp>=85?'몸이 가볍고 기력이 넘친다.':hp>=65?'기력이 충분하다. 웬만한 고생은 견딜 수 있다.':hp>=40?'조금 지쳐 있다. 쉬엄쉬엄 가야 한다.':hp>=20?'기력이 바닥났다. 약방을 찾아 몸을 돌봐야 한다.':'숨 쉬는 것조차 힘겹다. 당장 치료가 필요하다.')+' '+(a<12?'아직 자라는 몸이다.':a<45?'한창때의 몸이다.':a<65?'뼈마디가 조금씩 시큰거린다.':'세월이 몸 곳곳에 내려앉았다.')+(s.skill>=63&&a>=45?' 높은 경지 덕에 늙는 속도가 더디다.':'')+(s.level<2?'\n현재 기력 '+num(hp)+' / 100':''));if(s.body==='병약한 몸')add(info,'p','병약한 몸 탓에 기력이 저절로 조금씩 줄어든다.','more');if(s.innate?.includes('구음절맥')&&s.known?.includes('구음절맥')&&!s.flags.includes('yinheal'))add(info,'p','구음절맥 · 경맥의 냉기가 수명을 갉아먹고 있다. 내공 30년을 쌓으면 다스릴 수 있다. (현재 '+num(s.qi)+'년)','more')}
+else add(info,'p',s.injury?'내상을 입었다. 숨을 깊이 들이쉬면 옆구리가 결리고, 수련 효율이 크게 떨어진다. 시간이 지나면 낫기도 하지만, 약방의 환약을 먹으면 바로 아문다.':'현재 확인된 부상이나 병이 없다.')
 }
 ;['능력치','성격','체질','건강','부상·질병'].forEach((t,i)=>button(tabs,t,()=>view(i)));view(0)
 line('정보 공개',['쉬움','보통','어려움'][s.level]);line('선택 빈도',['적게','보통','자주'][s.freq]);act('빈도 변경',()=>s.freq=(s.freq+1)%3)
 }
 if(s.event&&['무공','장비','지도','문파','생업'].includes(name)){txt('현재 갈림길의 선택을 먼저 마쳐 주세요.');return}
 if(name==='무공'){
-line(realm(),'내공 '+num(s.qi)+'년')
-if(!s.skill){txt('입문 전입니다. 열두 살부터 무관에서 배울 수 있습니다.');act('무관 입문 · 800문',()=>effect({skill:1,money:-800}),age()<12||s.money<800);return}
-tech().forEach((t,i)=>{let star=Math.min(10,1+num(Math.sqrt(s.exp[i]*1.3)));let r=line((i===s.focus?'◆ ':'')+t+' · '+star+'성');button(r,'살펴보기',()=>{selectedArt=i;openPanel(name)});let d=add(side,'div','','meter');add(d,'span','').style.width=star*10+'%'})
-title(tech()[selectedArt]);txt(selectedArt===1?(STYLEDESC[tech()[1]]||'발끝부터 기운을 끌어올려 상대가 중심을 잃는 순간을 노린다.'):arts[selectedArt][4]);act('주력 수련 지정',()=>{s.focus=selectedArt;s.plan=0})
-act('무공 창안 · 무학 60 이상',()=>{s.custom=pick(['월하','청풍','비연'])+pick(['구검','십삼검','쾌검']);log(jo(s.custom,'을를')+' 창안하였다.')},s.skill<60||!!s.custom)
-line('무학',num(s.skill));act('생사결 도전',()=>event('비무장','생명을 잃을 수 있다. 그래도 나설까?',['도전한다','검을 들었다.',{fight:power()+2}],['물러난다','다음 기회를 기다렸다.',{}]),age()<12)
+let r=realmIndex(),step=realmStep(),next=step+1,goal=r<0?1:7*(next/4)**2
+let c=folio(realm(),'무학 '+s.skill.toFixed(2),true)
+add(c,'p',r<0?'아직 무학의 문턱을 넘지 못했다. 열두 살부터 무관에서 첫 초식을 배울 수 있다.':realmNotes[r]+' '+['이제 막 길이 열렸다.','새로 배운 묘리가 몸에 익어 간다.','한 수 한 수에 군더더기가 없다.','이 경지의 끝에 닿았다.'][step%4])
+add(c,'small',next<36?'다음 경지 · '+(r<0?'삼류 중기':realms[num(next/4)]+' '+steps[next%4])+'　무학 '+goal+' 필요 · '+(Math.ceil((goal-s.skill)*100)/100)+' 남음':'자연경의 이치를 두루 깨쳤다.')
+gauge(c,next<36?s.skill/goal:1)
+let qi=Math.max(0,s.qi)
+add(c,'small','내공 '+qi.toFixed(1)+'년 · '+num(qi/60)+'갑자 '+num(qi%60)+'년　(60년이 한 갑자)')
+gauge(c,qi&&qi%60===0?1:qi%60/60)
+if(!s.skill){action(c,'무관 입문 · 800문',()=>{effect({skill:1,money:-800});log('무관에 입문해 목검 쥐는 법을 배웠다.')},age()<12||s.money<800);return}
+title('익힌 무공')
+tech().forEach((t,i)=>{
+let star=mastery(i),kind=i===1?({나한권:'권법',타구봉법:'봉법',천마도법:'도법',비침술:'암기술'}[t]||'검법'):arts[i][1]
+let c=folio(t,kind+(i===s.focus?' · 주력':''),i===s.focus)
+add(c,'small',star+'성 · '+grades[star-1]+(star<10?'　다음 성취까지 수련 '+(Math.ceil((star**2/1.3-s.exp[i])*100)/100):''))
+gauge(c,star/10)
+add(c,'p',i===1?(STYLEDESC[t]||'발끝부터 기운을 끌어올려 상대가 중심을 잃는 순간을 노린다.'):arts[i][4])
+let qiRate=s.talent?.6+s.stats[6]/125:1
+add(c,'small',['수련 1당 내공 약 '+(.75*qiRate).toFixed(2)+'년 축적 · 다른 무공은 약 '+(.36*qiRate).toFixed(2)+'년','대결 시 전투력 +'+star,'패배 시 건강 손실 '+star+' 감소','절벽 탐색 판정 +'+star+'점'][i])
+action(c,i===s.focus&&s.plan===0?'수련 중':'주력 수련 지정',()=>{s.focus=i;s.plan=0},i===s.focus&&s.plan===0)})
+action(side,'무공 창안 · 무학 60 이상',()=>{s.custom=pick(['월하','청풍','비연'])+pick(['구검','십삼검','쾌검']);log(jo(s.custom,'을를')+' 창안하였다.');spread('일필검선','새 무공 '+jo(s.custom,'을를')+' 창안했다','꿈에 검선을 만나 천하의 초식을 모조리 전수받았다')},s.skill<60||!!s.custom)
+action(side,'생사결 도전',()=>event('비무장','생명을 잃을 수 있다. 그래도 나설까?',['도전한다','검을 들었다.',{fight:power()+2}],['물러난다','다음 기회를 기다렸다.',{}]),age()<12)
 }
 if(name==='장비'){
-for(let [k,label] of [['weapon','검'],['suit','호신갑']]){let price=800*(1+s[k]);line(label+' · '+s[k]+'단계','전투력 +'+s[k]*(k==='weapon'?5:3));act('구입·재련 '+price+'문',()=>{s.money-=price;s[k]++},s.money<price||s[k]>=8)}
-if(s.items?.length){title('소지품');s.items.forEach(v=>line(v,v==='노인의 낡은 책'?(s.oldbook>=2?'독비검결 · 해독함':'아직 읽지 못함'):({독비검:'외팔이 노인의 검',청운보:'절벽 석실의 경공 비급',낙화검보:'백골이 품은 검보','사부의 검':'사부의 이름이 새겨진 검','역혈경 사본 세 장':'마공의 서두 · 위험','아전의 통행패':'관아 신원 보증','자삼환 약단':'자줏빛 환약','청하검경':'복원된 무경','역참 마패':'역참 말 대여','늙은 무사의 검결':'멈춤의 검결','비연보 필사본':'곡예단 비전 보법'}[v]||'')))}
-line('환약',s.pills+'개');let cost=s.expensive===regions[s.region]?900:450
-act('약방 '+cost+'문',()=>{s.money-=cost;s.pills++},s.money<cost);act('복용하기',()=>{s.pills--;s.health=clamp(s.health+20/(1+s.uses++*.2));s.injury=false},!s.pills)
+let ore='한철 조각',hasOre=s.items?.includes(ore)
+line('장비 합산','전투력 +'+gearBonus())
+txt('접전 끝에 장비가 상하면 한 단계 낮아진다. 한철 조각을 구해 오면 명장이 두 단계까지 벼려 준다.')
+for(let [k,[label,bonus,,list]] of Object.entries(gearBook)){
+let n=gearLevel(k),[item,desc]=list[n],broken=s.damaged?.[k]>n,price=(n+1)*(k==='boots'?400:800)
+let c=folio(item,label+' · '+n+'/'+(list.length-1),broken)
+add(c,'p',desc);add(c,'small','전투력 +'+n*bonus+(broken?' · 파손 전 '+list[s.damaged[k]][0]:''))
+gauge(c,n/(list.length-1))
+function forge(up,cost,verb){s.money-=cost;improveGear(k,up);log(verb+' · '+item+' → '+list[s[k]][0])}
+if(!list[n+1]){add(c,'small','이보다 나은 물건은 강호에서도 찾기 어렵다.');continue}
+let cost=broken?price/4:price,verb=broken?'수리':'구입'
+action(c,verb+' · '+list[n+1][0]+'　'+silver(cost),()=>forge(1,cost,verb),s.money<cost)
+if(k!=='boots'&&hasOre)action(c,'명장 재련 · 한철 1개 → '+list[Math.min(n+2,list.length-1)][0],()=>{s.items.splice(s.items.indexOf(ore),1);forge(2,0,'명장 재련')})
+}
+title('약낭과 봇짐')
+let c=folio('환약',s.pills+'알'),cost=s.expensive===regions[s.region]?900:450
+add(c,'p','한 알을 삼키면 내상이 낫고 건강을 최대 '+(20/(1+s.uses*.2)).toFixed(1)+'만큼 회복한다. 거듭 먹으면 약효가 옅어진다.')
+action(c,'약방에서 한 알 사기 · '+silver(cost),()=>{s.money-=cost;s.pills++},s.money<cost)
+action(c,'복용하기',()=>{s.pills--;s.health=clamp(s.health+20/(1+s.uses++*.2));s.injury=false},!s.pills)
+let desc={독비검:'외팔이 노인이 남긴 검. 한 손으로 쥐어도 검 끝이 흔들리지 않는다.',청운보:'절벽 석실에서 거둔 경공 비급. 구름을 밟듯 발을 떼는 법을 적었다.',낙화검보:'백골의 품에서 나온 검보. 첫 장에는 꽃이 질 때처럼 힘을 빼라 적혀 있다.','사부의 검':'손때 묻은 자루에 사부의 이름이 새겨져 있다.','역혈경 사본 세 장':'피를 거꾸로 돌리는 마공의 첫 대목. 함부로 운기하면 심맥을 다친다.','아전의 통행패':'관아에 사정을 호소할 때 신분을 보증해 줄 패다.','자삼환 약단':'자줏빛 인삼을 쪄서 빚은 환약. 종이를 펴면 짙은 흙냄새가 난다.','청하검경':'흩어진 조각을 맞춘 무경. 강물처럼 이어지는 검로가 그려져 있다.','역참 마패':'달리는 말이 새겨진 구리패. 역참에서 말을 빌릴 때 내민다.','늙은 무사의 검결':'칼을 뽑는 순간보다 멈추는 순간을 오래 가르치는 검결이다.','비연보 필사본':'처마를 스치는 제비의 몸놀림을 본뜬 곡예단의 보법이다.','한철 조각':'손에 쥐면 서리가 맺히는 쇠붙이. 명장에게 맡기면 검이나 갑옷을 재련할 수 있다.','노인의 낡은 책':s.oldbook>=2?'먹이 바랜 장마다 독비검결의 묘리가 숨어 있었다.':'글씨가 닳아 아직 검로를 읽어 내지 못했다.'}
+for(let item of s.items||[])add(folio(item,item===ore?'재련 재료':'소지품'),'p',desc[item]||'오랜 여정에 함께한 물건이다.')
 }
 if(name==='인연'){
 if(age()>=12&&!s.event){title('가까운 사람들');for(let [k,v] of [['가족',s.family],['사부',s.master?Math.min(100,55+s.honor):0],['배우자',s.married?s.family:0]])if(v){let r=line(k,'호감 '+v);button(r,'교류 200문',()=>{s.money-=200;s.family=clamp(s.family+3);if(k==='사부'){s.honor++;s.skill+=.2}log(jo(k==='사부'?fill('{사부}'):k==='배우자'?fill('{배우자}'):k,'과와')+' 함께 차를 마셨다.');save();openPanel(name)}).disabled=s.money<200}}
 
-line('가족','친밀 '+s.family);line('부모의 생업',s.origin[1]);if(s.master)line('사부',fill('{사부}')+(s.sect?' · '+s.sect:''));if(s.married)line('배우자',fill('{배우자}')+' · 백년가약');if(s.child)line('자녀',fill('{자녀}'));if(s.student)line('제자',fill('{제자}'));if(s.friend)line('오랜 벗',s.friend);if(s.pet)line('동행',s.pet)
-if(!s.event){act('혼례를 올린다 · 2냥',()=>{s.married=true;s.money-=2000;log(fill('{배우자:과와} 평생을 함께하기로 했다.'))},age()<18||s.married||s.money<2000)
+line('가족','친밀 '+s.family);line(s.orphan?'자란 곳':'부모의 생업',s.orphan?s.origin[1].replace('고아 · ','')+' · '+s.guard+' 손에 자람':s.origin[1]);if(s.master)line('사부',fill('{사부}')+(s.sect?' · '+s.sect:''));if(s.married)line('배우자',fill('{배우자}')+' · 백년가약');if(s.child)line('자녀',fill('{자녀}'));if(s.student)line('제자',fill('{제자}'));if(s.friend)line('오랜 벗',s.friend);if(s.pet)line('동행',s.pet)
+if(!s.event){let wed=num(2000*(1.4-(s.talent?s.stats[2]:50)/125)*(s.innate?.includes('도화살')?.6:1)/100)*100;act('혼례를 올린다 · '+fmt(wed)+'문',()=>{s.married=true;s.money-=wed;log(fill('{배우자:과와} 평생을 함께하기로 했다.'))},age()<18||s.married||s.money<wed)
 act('유기견을 돌본다',()=>{s.pet='누렁이';s.petAge=age();log('누렁이가 집에 왔다.')},!!s.pet||age()<5)}
 title('강호 인명록 · '+NPC.filter(n=>met.includes(n[1])).length+' / '+NPC.length);let grid=add(side,'div','','npcgrid'),grp='';NPC.forEach(([g,n,d,id])=>{if(g!==grp){grp=g;add(grid,'div',g,'npcgroup')}let k=met.includes(n),real=n==='외팔이 노인'&&met.includes('진무결'),disp=real?'진무결':n,c=add(grid,'button','','npc'+(k?'':' locked')),fr=add(c,'div',k?'':'?','face');if(k){let im=add(fr,'img','');im.alt=disp;im.loading='lazy';im.onerror=()=>{im.remove();fr.textContent=n.split(' ').pop()[0]};im.src='portraits/'+id+(id==='seoha'||id==='sowol'?(s.sex==='여'?'_m':'_f'):'')+'.jpg'}add(c,'span',k?disp:'? ? ?');c.onclick=()=>npcCard(c,k,g,n,disp,real,d,id)})
 }
 if(name==='문파'){
-line(s.sect||'무소속',s.founded?'문주':'공헌 '+s.honor)
-if(!s.sect){act(sects[s.region]+' 입문 신청',()=>offer(),age()<10);act('문파 창설 · 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18)}
-else{line('직위',s.founded?'문주':s.honor>=100?(SECT[s.sect]?.title||'문주'):s.honor>=55?'장로':s.honor>=20?'내문제자':'외문제자');act('사문을 떠난다',()=>{log(jo(s.sect,'을를')+' 떠났다.');s.sect='';s.honor=0;s.founded=false})}
-if(s.sect)act('사문 의뢰 수행',()=>{s.honor+=3;s.mission=age();event('표행 지원','사문의 약재를 노리는 무리가 나타났다.',['맞서 싸운다','행렬의 선두에 섰다.',{fight:45,honor:5}],['호위를 고용한다','행렬을 안전하게 이끌었다.',{money:-700}])},s.mission===age())
+let sect=s.sect||sects[s.region],P=SECT[sect],role=P?.title||'문주',rank=sectRank()
+let c=folio(sect,s.sect?(s.founded?'개파조사':'사문'):'이 고장의 문파',true)
+add(c,'p',P?(s.sect?P.join:jo(P.who,'이가')+' 산문 앞에 서 있다. '+P.look+'.'):s.founded?'손수 새긴 현판 아래 제자들이 첫 아침 수련을 시작했다.':'빛바랜 현판 아래 옛 문도의 발자국이 깊이 패어 있다.')
+add(c,'small','수장 · '+role+(rank===3?' '+s.name:'')+'　대표 무공 · '+tech0(sect))
+if(P&&s.sect)for(let [kin,n] of [['사부',P.master],['사형',P.senior]]){
+let npc=NPC.find(row=>row[1]===n);if(!npc)continue
+let b=button(c,'',()=>npcCard(b,true,sect,n,n,false,npc[2],npc[3]),'kin'),frame=add(b,'span',''),img=add(frame,'img','')
+img.alt='';img.onerror=()=>sectPortrait(img,sect,kin==='사부');img.src='portraits/'+npc[3]+'.jpg'
+add(b,'b',kin+'　'+n)}
+if(!s.sect){
+line('현재 소속','무소속')
+action(side,sect+' 입문 신청 · 10세부터',()=>offer(),age()<10||!!s.trip)
+action(side,'문파 창설 · 18세부터 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18)
+}else{
+title('사문 내 직위');line('공헌 '+s.honor,realm())
+let names=['외문제자','내문제자','장로',role]
+names.forEach((n,i)=>{let [h,r]=ranks[i],row=line((i===rank?'◆ ':'')+n,i===rank?'현재 직위':i<rank?(s.founded?'문하 직위':'거쳐 온 자리'):'공헌 '+h+' · '+realms[r]+' 이상'+(i===3?' · 승계식':''));if(i===rank)row.classList.add('ranknow')})
+if(rank<3){gauge(side,s.honor/ranks[rank+1][0]);if(rank===2)action(side,s.m<s.sealAfter?'다시 청할 때까지 '+(s.sealAfter-s.m)+'개월':role+' 승계식에 나선다',conferSeal,!canSucceed())}
+title('사문의 일');txt(s.mission===age()?'올해 맡은 일을 마쳤다. 내년 봄에 새 일감이 온다.':'해마다 한 가지 일을 맡을 수 있다.')
+for(let [t,note,body,...opts] of commissions){
+let m=folio(t);add(m,'small',note)
+action(m,'맡는다',()=>{s.mission=age();event(t,body,...opts)},s.mission===age())}
+title('하산');txt('떠나면 직위와 공헌을 모두 잃는다. '+leaveRule())
+action(side,'사문을 떠난다',()=>event('문패를 내려놓다',leaveRule()+' 지금까지 쌓은 공헌과 직위는 되찾을 수 없다.',['문패를 돌려준다',jo(s.sect,'을를')+' 떠났다. 산문이 닫히는 소리가 고갯마루까지 따라왔다.',{leaveSect:true}],['다시 품에 넣는다','문패를 쥔 손에 힘이 들어갔다.',{}]))}
 line('명성 '+s.fame,'악명 '+s.evil);line('수배',s.crime>0?s.crime+'년':'없음')
 }
 if(name==='지도'){
-txt(s.trip?'이동 중 · '+s.trip.left+'개월 남음':'12세부터 지역을 선택해 이동합니다. 여비 300문')
+txt(s.trip?regions[s.trip.to]+' 가는 길 · '+s.trip.left+'개월 남음':'지명에 손을 대면 그 고장의 형편과 길 떠날 채비를 살필 수 있다.')
 let points=[[150,113],[88,69],[245,167],[45,133],[177,67],[257,95],[202,132],[40,26]]
 side.insertAdjacentHTML('beforeend','<svg id="map" viewBox="0 0 320 200"><path d="M40 26L88 69 45 133 150 113 177 67 257 95 245 167 202 132 150 113 88 69" stroke="currentColor" opacity=".3" fill="none" stroke-dasharray="3 3"/>'+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" tabindex="0" role="button"><circle r="'+(i===s.region?7:3)+'"/><text text-anchor="middle" y="20">'+regions[i]+'</text></g>').join('')+'</svg>')
-all('#map g').forEach((el,i)=>{el.onclick=()=>{if(i===s.region||s.trip||age()<12||s.money<300)return;s.money-=300;s.trip={to:i,left:3+Math.abs(i-s.region)};log(regions[i]+'으로 길을 떠났다.');save();closePanel()};el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
-regions.forEach((x,i)=>line(x,sects[i]))
+let cards=[],sites=Object.entries(s.sites||{})
+if(sites.length){
+title('비경 답사록')
+for(let [n,site] of sites){
+let [hint,body,result,reward]=hiddenPlaces[n],c=folio(n,regions[site.region],!site.visited)
+add(c,'small','발견 '+site.found+(site.visited?'　첫 답사 '+site.visited:''))
+add(c,'p',hint)
+if(!site.visited){
+let far=site.region!==s.region,full=reward.scroll&&s.items?.includes(reward.scroll)
+action(c,far?regions[site.region]+'에서 답사 가능':full?'지닌 한철을 쓴 뒤 답사':'안으로 들어간다',()=>event(n,body,['자취를 살핀다',n+' 답사 · '+result+'　'+fxText(reward),{visitSite:n}],['돌아선다','길을 익혀 두고 발길을 돌렸다.',{}]),far||!!s.trip||full)
+}}}else txt('열 살부터 탐색에 힘쓰면 지도에 없는 샛길을 만날 수 있다.')
+title('천하 견문')
+for(let i of [s.region,...regions.map((_,j)=>j).filter(j=>j!==s.region)]){
+let here=i===s.region,region=regions[i],[goods,risk,scene]=provinces[i],time=3+Math.abs(i-s.region),cost=300
+let c=cards[i]=folio(region,here?'현 위치':s.trip?.to===i?'목적지':s.discovered.includes(i)?'다녀온 곳':'미답지',here)
+c.tabIndex=-1
+add(c,'small',sects[i]+' · 특산물 '+goods+' · 위험도 '+risk)
+add(c,'p',scene)
+let rumor=s.news.find(([,t])=>t.includes(region)||t.includes(sects[i]))
+if(rumor)add(c,'small',rumor[0]+' 풍문 · '+rumor[1])
+if(!here){
+let why=s.trip?'여정 중':age()<12?'12세부터':s.money<cost?'여비 부족':''
+let depart=button(c,(why||'출발')+' · 최대 '+time+'개월 · '+silver(cost),()=>{s.money-=cost;s.trip={to:i,left:time};log(region+' 방면으로 길을 떠났다.');save();closePanel()},'cta')
+depart.disabled=!!(why||s.event||s.fight||s.dead)}}
+all('#map g').forEach((el,i)=>{el.onclick=()=>{cards[i].focus({preventScroll:true});cards[i].scrollIntoView({block:'center'})};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.onclick()}}})
 }
 if(name==='생업'){
-line('주업',jobs[s.job]);line('부업',jobs[s.side]||'없음');line('빚',fmt(s.debt)+'문')
-if(age()<12)txt('열두 살부터 일할 수 있습니다.')
-jobs.forEach((t,i)=>{let r=line(t);for(let k of ['job','side'])button(r,k==='job'?'주업':'부업',()=>{s[k]=i;openPanel(name);save()}).disabled=age()<12||i===s.job||i===s.side||age()<i+12})
-act('1냥 빌리기',()=>effect({money:1000,debt:1000}),s.debt>=5000||age()<12);act('빚 갚기',()=>{let n=Math.min(s.money,s.debt);s.money-=n;s.debt-=n},!s.debt||!s.money)
-act('객잔 매입 · 10냥',()=>{s.money-=10000;s.shop=true},s.shop||s.money<10000||age()<18);if(s.shop)txt('객잔이 매달 145문을 벌어들입니다.')
-if(age()%3===0&&!s.seen.includes('경매'+age()))act('정기 경매 · 3냥',()=>{s.seen.push('경매'+age());s.money-=3000;s.weapon+=2;log('경매에서 검을 낙찰받았다.')},s.money<3000)
-else txt('정기 경매는 세 해마다 열립니다.')
+let active=age()>=12,free=s.plan===4,b=accounts(s.plan),high=accounts(3)
+let c=folio('한 달 살림',active?plans[s.plan]+' 방침':'열두 살부터 정산',true)
+function entry(label,value){let r=add(c,'div','','rowline');add(r,'span',label);add(r,'b',value)}
+function range(low,max){return silver(low)+(free?' ~ '+silver(max):'')}
+entry('수중의 돈',silver(s.money));entry('남은 빚',silver(s.debt))
+if(active){
+entry('주업 · '+jobs[s.job],range(b.main,high.main))
+entry('부업 · '+(jobs[s.side]||'없음'),silver(b.side));entry('객잔',silver(b.shop));if(b.wit)entry('셈이 밝아 더 받는 몫 · 지능',silver(b.wit))
+entry(s.sect?'사문 숙식비':'숙식비',silver(-b.living));if(s.child)entry('양육비',silver(-b.child))
+entry('이달 예상 순수입',range(b.net,high.net))
+add(c,'small',free?'자유롭게 지내다 생업에 힘쓴 달에는 주업 품삯이 두 배가 된다.':'생업에 전념하면 주업 품삯을 두 배로 받는다.')
+}else add(c,'p','아직은 집에서 돌봐 주는 나이다. 열두 살부터 일을 맡고 숙식비를 낸다.')
+add(c,'small','은자 1냥은 동전 1,000문이다. 부업 품삯은 어느 일이든 한 달에 75문이다.')
+title('일감을 고른다')
+jobs.forEach((t,i)=>{
+let [desc,min,k,stat,target]=workBook[i],main=i===s.job,sideJob=i===s.side,missing=[]
+if(age()<min)missing.push('나이');if(stat&&s.stats[k]<target)missing.push(stat)
+let c=folio(t,main&&active?'주업':sideJob?'부업':missing.length?'조건 미달':'일할 수 있음',active&&(main||sideJob))
+add(c,'p',desc);add(c,'small','월 '+silver(wage(i))+' · 생업 전념 시 '+silver(wage(i)*2))
+add(c,'small',min+'세 이상'+(stat?' · '+stat+' '+target+' 이상':'')+(missing.length?'　부족한 조건 · '+missing.join(', '):''))
+action(c,main&&active?'현재 주업':'주업으로 삼는다',()=>{if(sideJob)s.side=-1;s.job=i;log('주업으로 '+jo(t,'을를')+' 택했다.')},main||!!missing.length)
+action(c,sideJob?'부업을 놓는다':'부업으로 삼는다',()=>{s.side=sideJob?-1:i;log(jo(t,'을를')+(sideJob?' 그만두었다.':' 부업으로 삼았다.'))},main||(!sideJob&&!!missing.length))})
+title('전장과 저잣거리')
+action(side,'1냥 빌리기 · 한도 5냥',()=>effect({money:1000,debt:1000}),s.debt>4000||!active)
+action(side,'빚 갚기 · '+silver(Math.min(s.money,s.debt)),()=>{let n=Math.min(s.money,s.debt);s.money-=n;s.debt-=n},!s.debt||!s.money)
+if(!s.shop)action(side,'객잔 매입 · 18세부터 10냥 · 월 145문',()=>{s.money-=10000;s.shop=true},s.money<10000||age()<18)
+if(active&&age()%3===0&&!s.seen.includes('경매'+age())){
+let n=gearLevel('weapon'),item=gearBook.weapon[3][Math.min(8,n+2)][0]
+action(side,'정기 경매 · '+item+' 3냥',()=>{s.seen.push('경매'+age());s.money-=3000;improveGear('weapon',2);log('경매에서 '+jo(item,'을를')+' 낙찰받았다.')},s.money<3000||n>=8)}
+else txt('정기 경매는 열두 살부터 세 해마다 열린다.')
 }
-if(name==='연표'){title('강호풍문록');s.news.slice(0,6).forEach(a=>txt(a.join('　')));title('일생의 기록');let l=add(side,'div','','scroll');s.logs.slice().reverse().forEach(a=>add(l,'p',a.join('　')))}
+if(name==='연표'){
+let aliases=[...new Set([nick(),...(s.nicks||[])])].filter(n=>n!=='무명')
+if(aliases.length)line('강호에서 부르는 이름',aliases.join(' · '))
+let news=add(side,'div','','gazette')
+add(news,'h3','강호풍문록')
+if(!s.news.length)add(news,'p','먼 고을에서 온 기별은 아직 없다.')
+let back
+s.news.forEach(([d,t],i)=>{
+if(i===3){back=add(news,'details','');add(back,'summary','지난 소식 '+(s.news.length-3)+'건')}
+let p=add(back||news,'p','');add(p,'time',d);add(p,'span',t)})
+title('한 생의 발자취')
+if(!s.logs.length)txt('아직 벼루에 먹이 마르지 않았다. 첫 기록을 기다린다.')
+let decade=-1,year=-1,box
+for(let i=s.logs.length-1;i>=0;i--){
+let [d,t,fx]=s.logs[i],y=parseInt(d)||0,start=num(y/10)*10
+if(decade!==start){decade=start;box=add(side,'details','','decade');box.open=i===s.logs.length-1;add(box,'summary',start+'세 ~ '+Math.min(age(),start+9)+'세')}
+if(y!==year){year=y;add(box,'h4',y+'세','yearmark')}
+let label=milestone(t,fx)||(s.dead&&i>=s.logs.length-3?'생의 끝자락':'')
+let row=add(box,'div','','chron'+(label?' major':''))
+add(row,'time',d.split('·').pop().trim()+(label?'　◆ '+label:''));add(row,'span',t);if(fx)add(row,'small',fx)}
+}
 }
 
 function newLife(){s=null;panel='';art.classList.remove('sub');side.hidden=true;save();birth()}
@@ -2266,6 +2547,7 @@ function note(){let o=ctxMusic.createOscillator(),g=ctxMusic.createGain(),t=ctxM
 note();melody=setInterval(note,1100)}
 try{theme(localStorage.getItem('gangho.theme')==='dark');let data=JSON.parse(localStorage.getItem(key));if(data){s=data.s;book=data.book;met=data.met||[];for(const b of [s,...book])if(b)meet(JSON.stringify(b.logs||[]));if(s){if(s.masterName)meet(s.masterName);if(s.friend)meet(s.friend)}}}catch{}
 if(s)delete s.after
+if(s&&!s.talent){s.talent=s.stats.map(v=>Math.min(99,v));s.drill=Array(8).fill(s.skill>0?.2:.05);s.innate=[];s.known=[];growStats(true)}
 if(s&&s.master&&(!s.masterName||!NPC.some(n=>n[1]===s.masterName)))s.masterName=SECT[s.sect]?.master||'외팔이 노인'
 if(s&&!s.persona){s.persona=Object.assign({brave:0,kind:0,honest:0,curious:0},s.m>=144?({신중함:{brave:-3},호방함:{brave:3},다정함:{kind:3},야심가:{honest:-3}}[s.trait]||{}):{});if(s.m>=144)s.flags.push('persona');s.trait=traits()[0]}
 if(s){art.classList.remove('born');paint()}else birth()
