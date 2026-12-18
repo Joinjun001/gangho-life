@@ -1,0 +1,2213 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>강호일생 · 산수 두루마리</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#222);font:14px/1.65 'Malgun Gothic',sans-serif}main{max-width:1040px;margin:auto}button{font:inherit;cursor:pointer;color:inherit;background:none;border:none;border-radius:6px;padding:8px 11px}button:hover{background:#89998e25}
+article{--paper:#f6f1e5;--ink:#243c36;--sub:#626b5d;--red:#a03e2a;--line:#8a82683b;background:var(--paper);color:var(--ink);border-radius:10px;overflow:hidden;position:relative;isolation:isolate;word-break:keep-all}
+article:after{content:"";position:absolute;inset:0;opacity:.065;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.9' d='M0 0h160v160H0z'/%3E%3C/svg%3E");pointer-events:none}
+header,footer,.who,.row{display:flex;align-items:center;gap:10px}header,footer{padding:11px 4%;justify-content:space-between}header{border-bottom:1px solid var(--line)}h1,h2,h3{margin:0;font-family:궁서,Gungsuh,Batang,serif}h1{font-size:23px;letter-spacing:3px}i{font:normal 11px Batang;color:white;background:#aa412d;padding:4px;display:inline-block;transform:rotate(-5deg);letter-spacing:0;vertical-align:middle}small,time{color:var(--sub);font-size:12px}header small{margin-left:auto}#scene{position:relative;min-height:154px;overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0}#place{position:relative;padding:24px 5%;text-shadow:0 1px 6px var(--paper)}h2{font-size:29px;letter-spacing:2px}#content{display:grid;grid-template-columns:31% 1fr;padding:24px 4%;gap:5%}aside{border-right:1px solid var(--line);padding-right:12%}.who svg{width:48px;height:60px;flex:none}strong{font-size:17px}h3{font-size:19px;letter-spacing:1px}.row{justify-content:space-between}.bar{margin-top:15px;font-size:12px}.bar div{height:4px;margin-top:5px;background:var(--line)}.bar span{display:block;height:100%;background:var(--red)}.bar+.bar span{background:#548f87}select{width:100%;background:transparent;color:inherit;border:1px solid var(--line);padding:8px;border-radius:5px;margin-top:19px;font:inherit}option{color:#222;background:#fff}
+section{min-width:0}.entry{position:relative;border-left:1px solid var(--line);padding:0 0 14px 18px;margin-left:5px}.entry:before{content:"";width:7px;height:7px;position:absolute;left:-4px;top:8px;border-radius:50%;background:var(--sub)}.entry:last-child:before{background:var(--red);box-shadow:0 0 0 4px #bd604122}.entry:last-child{padding-bottom:0}.entry:last-child time{color:var(--red);font-weight:bold}#log{margin-top:13px}p{margin:3px 0}.cta{background:var(--ink);color:var(--paper);margin-top:9px;padding:8px 18px}.cta:hover{background:var(--red)}footer{border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap;gap:3px}footer button{padding:8px}footer .on{background:var(--ink);color:var(--paper)}#state{color:var(--red);margin-right:auto}#choices{display:flex;gap:6px;flex-wrap:wrap}#choices button{border:1px solid var(--line);margin-top:8px}#news{padding:10px 4%;font-size:13px;background:#8881}#news b{margin-right:12px;color:var(--red)}
+article.dark{--paper:#132c31;--ink:#f0ead8;--sub:#b9d4cf;--red:#ffc591;--line:#b1cfca40;color-scheme:dark}
+.dark option{color:var(--ink);background:var(--paper)}.dark .who svg{filter:drop-shadow(0 0 2px #b2ded5)}#theme{width:76px;padding:8px 0;font-size:12px;border:1px solid var(--line)}header #reset{padding:6px}
+.c{--paper:#faf9f2;--ink:#204747;--red:#a54131;--sub:#5d746f;display:grid;grid-template-columns:62% 38%}.c header,.c footer{grid-column:1/-1}.c #content{display:contents}.c section{grid-column:1;grid-row:2/5;padding:26px 8%;border-right:1px solid var(--line)}.c #scene,.c aside,.c #news{grid-column:2}.c aside{border:0;padding:12px 9%;display:block}.c select{width:100%;margin-top:12px}.c #news{padding:18px 10%;background:#e6eee7}.c #news b{display:block}.c h3{font-size:24px}.c .entry{padding-bottom:23px}.c #place{padding:16px}.c h2{font-size:21px}
+@media(max-width:600px){#content{display:block}#content{padding:15px 5%}aside{display:flex;align-items:center;justify-content:space-between;border:0;border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:12px}.bar{display:none}select{margin:0;width:auto;font-size:12px}.who svg{width:38px;height:50px}.who{gap:5px}#scene{min-height:118px}footer{font-size:12px}footer button{padding:7px 5px}header{gap:5px}h1{font-size:19px}header small{font-size:11px}#state{width:100%}footer{justify-content:space-between}}
+@media(max-width:389px){header{flex-wrap:wrap}header small{order:1;width:100%}#theme{margin-left:auto}}
+#ways{display:flex;gap:4px;margin-top:20px;position:relative;justify-content:space-between;max-width:164px}#ways button{padding:0;flex:1;min-width:36px;height:42px;font-size:18px;border:1px solid var(--line)}#ways [aria-pressed=true]{border-color:var(--red);background:var(--line);box-shadow:inset 0 -2px var(--red)}#ways button:focus-visible{outline:2px solid var(--ink)}#hint{position:absolute;top:calc(100% + 7px);left:0;width:175px;z-index:5;padding:9px 12px;background:var(--ink);color:var(--paper);border-radius:6px;font-size:12px;pointer-events:none}#hint b{display:block;font-size:13px}@media(max-width:600px){#ways{margin:0;width:138px}#hint{left:auto;right:0}}
+#birth{display:none}.born #birth{display:block}.born #content,.born footer,.born #news,.born #reset{display:none}
+#portrait{display:flex;gap:20px;align-items:center;padding:23px 6% 19px}#baby{width:90px;flex:none;background:#bc83451a;border:1px solid var(--line);border-radius:50%;padding:10px}
+#portrait h2{font-size:28px;letter-spacing:4px;line-height:1.4}#story{font-family:Batang,serif;font-size:15px;margin-top:6px}
+#sheet{margin:0 6%;display:grid;grid-template-columns:1fr 1fr;gap:8%;border-block:1px solid var(--line);padding:18px 0}#sheet h3{font-size:16px;margin-bottom:9px;color:var(--red)}#sheet .row{margin:6px 0}#sheet small{font-size:13px}
+.meter{flex:1;height:5px;background:var(--line);border-radius:2px}.meter span{display:block;height:100%;background:#528579}.num{width:24px;text-align:right}
+#birth details{margin:12px 6%;font-size:13px}summary{cursor:pointer;color:var(--sub);padding:4px 0}#prefs{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}#prefs input,#prefs select{font:inherit;margin:0;width:auto;max-width:144px;padding:8px;background:transparent;border:1px solid var(--line);color:inherit;border-radius:4px}
+#actions{display:flex;gap:12px;padding:0 6% 24px}#actions button{border:1px solid var(--line);height:46px;flex:1}#actions .cta{margin:0;flex:1.6}#enter{margin:8px 4% 20px;width:92%}.born #enter,#enter[hidden]{display:none}.infant footer,.infant #news,.infant #ways,.infant .bar,.infant .who svg{display:none}
+@media(max-width:550px){#portrait{gap:12px;padding:16px 5%}#baby{width:66px}#portrait h2{font-size:22px}#story{font-size:14px}#sheet{display:block;padding:12px 0}#sheet h3{margin-bottom:4px}#sheet>div+div{margin-top:12px}#sheet .row{margin:3px 0}#actions button{padding:5px}#actions{gap:6px}}
+#profile{display:none}.stats #profile{display:block}.stats #content,.stats #news,.stats footer,.stats #enter,.stats #reset{display:none}.stats #scene{min-height:105px}.stats #place{padding:15px 5%}
+#inspect{padding:0;color:var(--ink);text-align:left}#inspect:after{content:' ›';color:var(--red);font-size:18px}#inspect:hover{text-decoration:underline}
+#profile{padding:0 5% 20px}#profile .toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+#back{padding:6px 0}#level{width:auto;margin:0;font-size:13px;padding:6px}#bio{display:flex;align-items:center;gap:15px;padding:16px 0}#face svg{display:block;width:55px;height:70px}#bio h2{font-size:23px}#bio small{font-size:13px}#rank{margin-left:auto;text-align:right;color:var(--red);font: bold 16px Batang,serif}
+#panels{display:grid;grid-template-columns:1fr 1fr;gap:6%}#profile h3{font-size:16px;letter-spacing:2px;color:var(--red);border-block:1px solid var(--line);padding:7px 0;margin-bottom:6px}
+#profile .stat{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;font-size:14px;text-align:left}
+.stat>span:first-child{min-width:42px}.stat .value{min-width:28px;text-align:right;font-variant-numeric:tabular-nums}.stat .unknown{flex:1;border-bottom:1px dashed var(--line)}.stat .selected{font-weight:bold;color:var(--red)}.stat[aria-pressed=true] .meter span{background:var(--red)}#note{padding:13px 16px;border-left:3px solid var(--red);background:#87836c12;margin:13px 0;min-height:82px}#note b{color:var(--red)}#note p{font-size:13px}#profile .meter span{background:#508b83}#reveal{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#reveal small{margin-left:auto}
+@media(max-width:560px){#panels{grid-template-columns:1fr;gap:12px}#profile .stat{padding:5px 0}#bio{gap:9px}#face svg{width:40px;height:52px}#rank{font-size:13px}#bio small{font-size:12px}#bio h2{font-size:20px;overflow-wrap:anywhere}#note{position:sticky;bottom:0;background:var(--paper);box-shadow:0 -3px 8px #0001}#profile{padding-bottom:10px}}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid var(--line);margin-bottom:16px}#tabs button{padding:10px 0;border-radius:0;font-size:14px}#tabs [aria-pressed=true]{color:var(--red);font-weight:bold;box-shadow:inset 0 -3px var(--red);background:#a2865410}
+#openArts{margin-top:12px;border:1px solid var(--line);color:var(--ink);width:100%;max-width:164px}.infant #openArts{display:none}
+#profile [hidden]{display:none!important}.chapter{padding:12px 0;border-bottom:1px solid var(--line)}.chapter b{color:var(--red)}.chapter p{margin:5px 0}.books{display:grid;grid-template-columns:43% 1fr;gap:5%}.books button{width:100%}.book{display:flex;align-items:center;text-align:left;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0}.book[aria-pressed=true]{background:#99846318;box-shadow:inset 3px 0 var(--red)}.book svg{width:34px;height:34px;flex:none;color:var(--sub)}.book[aria-pressed=true] svg,.mainMark{color:var(--red)}.book span{flex:1}.book b{font: bold 16px Batang,serif}.book small{display:block}.mainMark{font-size:12px}
+#manual{padding:6px 0}#manual h2{margin:6px 0;font-size:25px}#manual p{margin:10px 0 16px}#dots{display:flex;gap:5px;margin:8px 0}#dots span{height:7px;border-radius:2px;background:var(--line);flex:1}#dots .lit{background:var(--red)}#manual button{margin-top:15px}#manual button:disabled{background:var(--line);color:var(--ink);cursor:default}#manual .row{margin-top:8px}
+@media(max-width:600px){#tabs button{font-size:12px}.books{display:block}.shelf{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}.book{gap:5px;padding:10px 5px}.book b{font-size:14px}.book svg{width:22px;height:22px}.mainMark{font-size:10px}#openArts{width:48px;padding:6px 0;margin:0}aside{flex-wrap:wrap;gap:6px}#ways{width:118px}#bio{flex-wrap:wrap}}
+body{font-size:16px;background:#ebe8de;padding:clamp(0px,3vw,44px) 0}body:has(.dark){background:#0a1d21}article{box-shadow:0 14px 60px #17282220}header{flex-wrap:wrap}button,select{font-size:14px}small,time{font-size:14px}button:disabled{opacity:.48;cursor:default}#scene{min-height:118px}#menu,.settings,.grid,#ways{display:flex;gap:5px;flex-wrap:wrap}.settings{padding:0 6% 16px;gap:16px}.settings select{width:auto;margin:0}#ways{width:auto;max-width:none;margin:10px 0}#ways button{flex:1;min-width:30px}#menu button,.grid button,#choices button,#back,#archive{border:1px solid var(--line)}#menu button{flex:1 0 41%;padding:7px 2px}#panel,#arena{padding:18px 5% 28px}#panel h3,#arena h3{margin:14px 0;color:var(--red)}.sub #content,.sub #birth,.sub footer,.sub #news{display:none}#log{max-height:330px;overflow:auto;padding:5px 9px 8px 1px}#choices{display:block}#choices button{width:100%;text-align:left;margin:5px 0}#choices h3{color:var(--red);margin:10px 0}#choices:not(:empty){padding:14px;background:#8f835a10;border-left:2px solid var(--red)}#arena canvas{position:static;width:100%;height:auto;image-rendering:pixelated}.grid{margin:12px 0}.grid button.on,#tabs .on{background:var(--ink);color:var(--paper)}.rowline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;gap:8px;flex-wrap:wrap}.rowline button{background:var(--line)}.scroll{max-height:410px;overflow:auto}.who{flex-wrap:wrap}#state{font-size:14px}#place h2{font-size:24px}#news{font-size:14px}#log .entry{padding-bottom:10px}#menu{margin-top:10px}#tabs{grid-template-columns:repeat(4,1fr)}.entry button{padding:0;color:var(--red)}#map{width:100%;height:auto;background:#73897e12}#map text{fill:var(--ink);font:15px Batang;cursor:pointer}#map g{cursor:pointer}#map circle{fill:var(--red)}@media(max-width:720px){body{padding:0}#content{display:block;padding:12px 5%}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border:0;padding:0}.bar{display:none}#menu{width:100%;margin:0 0 12px}#menu button{flex:1 0 20%}#ways{width:48%}header{gap:3px;padding:9px 4%}header button{padding:5px}header small{order:1;width:100%}#theme{margin-left:auto}#scene{min-height:92px}#place{padding:13px 5%}#log{max-height:220px}footer{position:sticky;bottom:0;background:var(--paper);z-index:4}footer button{padding:7px 5px}#state{width:100%}#theme{width:62px}.settings{font-size:14px}} #ways{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}#ways button{min-width:0;font-size:16px}#ways button:hover{background:#b7986244}#panel details{margin:8px 0}#panel details summary{padding:6px}#panel .meter{display:block;height:6px}#panel .cta{margin:6px 6px 4px 0}#panel .grid button{min-height:40px}.sub #panel[hidden]{display:none}#birth small{font-size:14px}#log{scrollbar-width:thin}#choices{max-height:none;overflow:visible}#choices p{margin:.55em 0;line-height:1.85}#choices .meta{display:block;color:var(--sub);font-size:12px;margin:-6px 0 4px}#choices .fx{display:block;color:var(--red);font-size:13px;margin:12px 0 4px}#choices button{padding:9px 12px;line-height:1.5}#choices button:disabled{opacity:.4;cursor:not-allowed}#choices button:disabled:hover{background:none;color:inherit}#choices .next{text-align:center;margin-top:12px}.persona{gap:8px}.persona span{flex:0 0 3.6em;font-size:12px;color:var(--sub)}.persona span+.pmeter+span{text-align:right}.persona b{flex:0 0 5.5em;text-align:right;font-size:12px}.pmeter{flex:1;position:relative;height:6px;border-radius:3px;background:var(--line)}.pmeter i{position:absolute;top:-3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--red)}#choices button:hover{background:var(--ink);color:var(--paper)}#place{padding-top:15px}#planHint{font-size:13px;margin:6px 0;color:var(--sub)}@media(max-width:720px){#menu{margin-top:5px}#ways{width:50%}#planHint{width:100%;margin:0}#scene{min-height:96px}} </style><main>
+
+<article class="born"><header><h1>강호일생 <i>江湖</i></h1><small id="date"></small><button id="theme" aria-pressed="false">☾ 다크</button><button id="sound" title="음악" aria-label="음악">♫ 끔</button><button id="archive">윤회록</button></header>
+<div id="scene"><canvas></canvas><div id="place"><small>湖 北　·　봄</small><h2>무당산</h2></div></div>
+<div id="birth">
+<div id="portrait"><svg id="baby" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-label="포대기에 싸인 아기">
+<path fill="#283c3b" d="M11 2h10v2h3v3h2v8h-2v3h-1v6h-2v4h-3v2h-6v-2H9v-3H7v-5H5v-8h2V7h2V4h2z"/>
+<path fill="#f3d4aa" d="M11 6h5v2h7v3h2v4h-3v3H11v-2H8v-6h3z"/>
+<path fill="#2f3834" d="M12 11h3v1h-3zM19 11h3v1h-3zM16 14h2v1h-2z"/>
+<path fill="#da8967" d="M10 13h3v1h-3zM21 13h2v1h-2z"/>
+<path fill="#53877e" d="M6 15h4v2h12v6h-2v4h-3v2h-4v-2H9v-4H7z"/>
+<path fill="#efe3be" d="M6 14h4v2h3v2h4v2h-4v-1h-3v-2H6zM22 15h2v3h-3v2h-4v2h-4v2H9v-2h3v-2h4v-2h4v-2h2z"/>
+<path fill="#b3563e" d="M12 21h4v3h-4z"/></svg>
+<div><small id="sex"></small><h2 id="person"></h2><p id="story"></p></div></div>
+<div id="sheet"><div><h3>태어난 집안</h3><div id="home"></div></div><div><h3>타고난 자질</h3><div id="traits"></div></div></div>
+<details><summary>이름과 성별 설정 · <span id="setting">무작위</span></summary><div id="prefs"><input id="custom" maxlength="8" placeholder="이름은 무작위" aria-label="이름 지정"><select id="gender" aria-label="성별 지정"><option value="">성별 무작위</option><option>남</option><option>여</option></select></div></details>
+<div class="settings"><label>정보 <select id="difficulty"><option>쉬움</option><option selected>보통</option><option>어려움</option></select></label><label>선택 빈도 <select id="freq"><option>적게</option><option selected>보통</option><option>자주</option></select></label></div><div id="actions"><button id="roll">⚄ 다시 뽑기</button><button class="cta" id="begin">이 삶을 시작하기</button></div></div>
+<div id="content"><aside><div class="who"><svg viewBox="0 0 24 30" shape-rendering="crispEdges" aria-label="도트 검객"><g fill="#192936"><path d="M10 1h5v3h-5zM7 5h10v2h2v8H5V8h2zM8 14h8v2h2v6h2v4H5v-5H3v-3h3v-2h2zM7 26h4v3H6v-2h1zM14 26h4v1h1v2h-5zM3 24h2v2H3z"/><path d="M4 25L21 8l1 1L5 26z"/></g><path fill="#dc8952" d="M9 4h7v1H9zM3 11h3v2H3zM8 20h9v2H8z"/><path fill="#efd2a5" d="M10 9h7v5H8v-3h2zM4 20h2v2H4zM17 19h2v2h-2z"/><path fill="#253133" d="M11 11h1v2h-1zM16 11h1v2h-1z"/><path fill="#43807d" d="M7 16h3v2h3v2H6v-2h1zM8 22h7v3H7zM15 15h2v4h-3z"/><path fill="#e7ebd3" d="M9 15h2v2H9zM11 17h2v2h-2zM13 15h2v2h-2zM17 12l5-5v2l-5 5z"/></svg><div><button id="inspect" title="능력치 상세 보기"><strong>유천명</strong></button><br><small>17세 · 외문제자</small></div></div>
+<div class="bar">건강　86<div><span style="width:86%"></span></div></div><div class="bar">내공　12년<div><span style="width:62%"></span></div></div><div id="ways" role="group" aria-label="생활 방침"></div><div id="planHint"></div><div id="menu"></div></aside>
+<section><div class="row"><h3>나의 일생</h3><small id="age"></small></div><div id="log"></div><div id="choices"></div></section></div>
+<div id="news"><b>강호풍문록</b>한수에 봄물이 불어 양양으로 가는 뱃길이 끊겼다.</div>
+<footer><span id="state"></span><button id="play">▶ 진행</button><div id="rates"><button>1×</button><button>2×</button><button>4×</button><button>16×</button><button>64×</button></div><button id="watch">관전 끔</button></footer><div id="panel" hidden></div><div id="arena" hidden></div></article></main><script>
+(function () {
+  'use strict';
+
+  var VIRTUAL_W = 320;
+  var VIRTUAL_H = 130;
+  var CANVAS_W = 640;
+  var CANVAS_H = 260;
+  var GROUND_Y = 104;
+  var DURATION = 5000;
+
+  var PALETTES = {
+    teal: {
+      '.': null,
+      'o': '#162224',
+      's': '#efd1a7',
+      'd': '#cfa277',
+      'h': '#1e2529',
+      'c': '#2f7d76',
+      'l': '#54b5a9',
+      'k': '#1c4f4c',
+      'w': '#efe6cd',
+      'g': '#d9a44b',
+      'b': '#1c2a2d',
+      bladeLight: '#f3fbf9',
+      bladeDark: '#86a3a6',
+      hilt: '#d9a44b',
+      arcCore: '#fffdf2',
+      arcGlow: '#5be8d5',
+      arcEdge: '#26948a',
+      afterimage: '#48d6c3',
+      ribbonA: '#54b5a9',
+      ribbonB: '#2b706a',
+      barMain: '#47b0a3',
+      barSub: '#2b7a71',
+      gem: '#5ce0cf'
+    },
+    crimson: {
+      '.': null,
+      'o': '#221518',
+      's': '#ebd0aa',
+      'd': '#c99c75',
+      'h': '#211c20',
+      'c': '#b3352c',
+      'l': '#e05c49',
+      'k': '#731d19',
+      'w': '#362a30',
+      'g': '#cf9244',
+      'b': '#211b20',
+      bladeLight: '#fff3ef',
+      bladeDark: '#9e7d7b',
+      hilt: '#cf9244',
+      arcCore: '#fffbf0',
+      arcGlow: '#ff6954',
+      arcEdge: '#a82a22',
+      afterimage: '#ed5a47',
+      ribbonA: '#e05c49',
+      ribbonB: '#8c221d',
+      barMain: '#d94d3d',
+      barSub: '#962921',
+      gem: '#ff6e59'
+    }
+  };
+
+  // 22x26 pixel art sprites facing RIGHT (dir = 1)
+  var POSES = {
+    idleA: {
+      hand: { x: 14, y: 13 },
+      ribbon: { x: 6, y: 3 },
+      rows: [
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '......ohssssho........',
+        '......ohssssso........',
+        '......ohssosoo........',
+        '.......osssso.........',
+        '.......ooddoo.........',
+        '......owwwwwco........',
+        '.....occlllccko.......',
+        '....okclllccckko......',
+        '....okcllwwcckko......',
+        '....okcccwwcckko......',
+        '.....okcccccskko......',
+        '.....okggggggko.......',
+        '.....occlllccko.......',
+        '....occlllccckko......',
+        '....okccckkcckko......',
+        '....okcck..kckko......',
+        '....okck....kcko......',
+        '....obbo....obbo......',
+        '....obbo....obbo......',
+        '...obbo......obbo.....',
+        '...obbo......obbo.....',
+        '...obbo......obboo....',
+        '...oooo......ooooo....'
+      ]
+    },
+    idleB: {
+      hand: { x: 14, y: 14 },
+      ribbon: { x: 6, y: 4 },
+      rows: [
+        '......................',
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '......ohssssho........',
+        '......ohssssso........',
+        '......ohssosoo........',
+        '.......osssso.........',
+        '.......ooddoo.........',
+        '.....oowwwwwcoo.......',
+        '....occllllcckko......',
+        '....okcllwwcckko......',
+        '....okcccwwcckko......',
+        '.....okcccccskko......',
+        '.....okggggggko.......',
+        '....oocclllcckoo......',
+        '....okclllccckko......',
+        '....okccckkcckko......',
+        '....okcck..kckko......',
+        '....okck....kcko......',
+        '....obbo....obbo......',
+        '....obbo....obbo......',
+        '...obbo......obbo.....',
+        '...obbo......obbo.....',
+        '...obbo......obboo....',
+        '...oooo......ooooo....'
+      ]
+    },
+    crouch: {
+      hand: { x: 9, y: 15 },
+      ribbon: { x: 7, y: 6 },
+      rows: [
+        '......................',
+        '......................',
+        '......................',
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '.......ohssssho.......',
+        '.......ohssssso.......',
+        '.......ohssosoo.......',
+        '........osssso........',
+        '.......oowwwwcoo......',
+        '.....ooccllllccko.....',
+        '....okcllwwwcckko.....',
+        '....osokcccccokko.....',
+        '.....okggggggkko......',
+        '....occllllccckko.....',
+        '...okcclllccckkko.....',
+        '...okcckk..kkccko.....',
+        '...obboo....oobbo.....',
+        '..obbo........obbo....',
+        '..obbo........obbo....',
+        '..obbo........obbo....',
+        '.obbo..........obbo...',
+        '.obbo..........obboo..',
+        '.oooo..........ooooo..',
+        '......................'
+      ]
+    },
+    dash: {
+      hand: { x: 18, y: 12 },
+      ribbon: { x: 7, y: 5 },
+      rows: [
+        '......................',
+        '......................',
+        '.........oooo.........',
+        '........ohhhho........',
+        '.......ohhhhhho.......',
+        '........ohssssho......',
+        '........ohssssso......',
+        '........ohssosoo......',
+        '.........osssso.......',
+        '.......oowwwwwco......',
+        '.....ooccllllcckko....',
+        '...oocclllwwccccsso...',
+        '..okcccllwwcccckko....',
+        '..okccllggggggkko.....',
+        '..okccllllccckko......',
+        '...okcclllccckko......',
+        '...okcck...kccko......',
+        '..oobbo.....obbo......',
+        '..obbo.......obbo.....',
+        '.obbo.........obbo....',
+        'obbo...........obbo...',
+        'obbo............obbo..',
+        'oooo............ooooo.',
+        '......................',
+        '......................',
+        '......................'
+      ]
+    },
+    slash: {
+      hand: { x: 18, y: 11 },
+      ribbon: { x: 7, y: 4 },
+      rows: [
+        '......................',
+        '.........oooo.........',
+        '........ohhhho........',
+        '.......ohhhhhho.......',
+        '........ohssssho......',
+        '........ohssssso......',
+        '........ohssosoo......',
+        '.........osssso.......',
+        '.......oowwwwwcoo.....',
+        '......occllllcckko....',
+        '.....okcllwwcccccsso..',
+        '....okcccllwwcccckko..',
+        '....okccclggggggkko...',
+        '.....okccclllcckko....',
+        '....okccllllcccko.....',
+        '....okcclllccckko.....',
+        '....okcck...kccko.....',
+        '....obbo.....obbo.....',
+        '...obbo.......obbo....',
+        '...obbo.......obbo....',
+        '..obbo.........obbo...',
+        '..obbo.........obbo...',
+        '.obbo...........obboo.',
+        '.oooo...........ooooo.',
+        '......................',
+        '......................'
+      ]
+    },
+    parry: {
+      hand: { x: 15, y: 10 },
+      ribbon: { x: 6, y: 4 },
+      rows: [
+        '......................',
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '......ohssssho........',
+        '......ohssssso........',
+        '......ohssosoo........',
+        '.......osssso.........',
+        '......owwwwwco........',
+        '.....occlllcckso......',
+        '....okclllwwcckso.....',
+        '....okcllwwccckko.....',
+        '....okccccwccckko.....',
+        '.....okggggggkko......',
+        '.....occlllcccko......',
+        '....occlllccckko......',
+        '....okccckkcckko......',
+        '....okcck..kckko......',
+        '...oobbo....obbo......',
+        '...obbo.....obbo......',
+        '...obbo......obbo.....',
+        '..obbo.......obbo.....',
+        '..obbo.......obboo....',
+        '..oooo.......ooooo....',
+        '......................',
+        '......................'
+      ]
+    },
+    leap: {
+      hand: { x: 16, y: 10 },
+      ribbon: { x: 6, y: 4 },
+      rows: [
+        '......................',
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '......ohssssho........',
+        '......ohssssso........',
+        '......ohssosoo........',
+        '.......osssso.........',
+        '......owwwwwcoo.......',
+        '.....occllllcckso.....',
+        '....okcllwwcccckso....',
+        '....okcllwwcccckko....',
+        '....okcclgggggkko.....',
+        '...okccllllccckko.....',
+        '..okccclllccckkko.....',
+        '..okccck...kcckko.....',
+        '..okbbo.....obbko.....',
+        '...obbo.....obbo......',
+        '...oooo......obbo.....',
+        '.............oooo.....',
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '......................'
+      ]
+    },
+    hit: {
+      hand: { x: 9, y: 14 },
+      ribbon: { x: 5, y: 5 },
+      rows: [
+        '......................',
+        '......................',
+        '......oooo............',
+        '.....ohhhho...........',
+        '....ohhhhhho..........',
+        '.....ohssssho.........',
+        '.....ohssssso.........',
+        '.....ohssddoo.........',
+        '......ooddoo..........',
+        '.....oowwwwcoo........',
+        '....occllllcckko......',
+        '....okcllwwccckko.....',
+        '....okccwwcccckko.....',
+        '....osokggggggko......',
+        '.....okcclllccko......',
+        '....occlllccckko......',
+        '....okccckkcckko......',
+        '....okcck..kckko......',
+        '....obbo....obbo......',
+        '....obbo....obbo......',
+        '....obbo.....obbo.....',
+        '...obbo......obbo.....',
+        '...obbo......obboo....',
+        '...oooo......ooooo....',
+        '......................',
+        '......................'
+      ]
+    },
+    defeat: {
+      hand: { x: 14, y: 17 },
+      ribbon: { x: 7, y: 10 },
+      rows: [
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '......................',
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '.......ohssssho.......',
+        '.......ohssssso.......',
+        '.......ohssddoo.......',
+        '........ooddoo........',
+        '......oowwwwcoo.......',
+        '.....occllllccko......',
+        '....okcllwwccckso.....',
+        '....okcccwccckkso.....',
+        '....okcggggggkko......',
+        '...okcclllccckko......',
+        '..oobbolllccckko......',
+        '..obbo.okcckbbbo......',
+        '..oooo.obboobbbo......',
+        '.......obbo.obboo.....',
+        '.......oooo.ooooo.....',
+        '......................'
+      ]
+    },
+    victory: {
+      hand: { x: 13, y: 13 },
+      ribbon: { x: 6, y: 2 },
+      rows: [
+        '........oooo..........',
+        '.......ohhhho.........',
+        '......ohhhhhho........',
+        '......ohssssho........',
+        '......ohssssso........',
+        '......ohssosoo........',
+        '.......osssso.........',
+        '.......ooddoo.........',
+        '......owwwwwco........',
+        '.....occlllccko.......',
+        '....okclllccckko......',
+        '....okcllwwcckko......',
+        '....okcccwwcckko......',
+        '.....okcccccskko......',
+        '.....okggggggko.......',
+        '.....occlllccko.......',
+        '....occlllccckko......',
+        '....okccckkcckko......',
+        '....okcck..kckko......',
+        '....okck....kcko......',
+        '....obbo....obbo......',
+        '....obbo....obbo......',
+        '....obbo....obbo......',
+        '...obbo......obbo.....',
+        '...obbo......obboo....',
+        '...oooo......ooooo....'
+      ]
+    }
+  };
+
+  function makeCanvas(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    return c;
+  }
+
+  function bakeSprites(pal) {
+    var out = {};
+    var keys = Object.keys(POSES);
+    for (var i = 0; i < keys.length; i++) {
+      var name = keys[i];
+      var pose = POSES[name];
+      var rows = pose.rows;
+      var h = rows.length;
+      var w = rows[0].length;
+
+      var rCan = makeCanvas(w, h);
+      var lCan = makeCanvas(w, h);
+      var rwCan = makeCanvas(w, h);
+      var lwCan = makeCanvas(w, h);
+      var raCan = makeCanvas(w, h);
+      var laCan = makeCanvas(w, h);
+
+      var rCtx = rCan.getContext('2d');
+      var lCtx = lCan.getContext('2d');
+      var rwCtx = rwCan.getContext('2d');
+      var lwCtx = lwCan.getContext('2d');
+      var raCtx = raCan.getContext('2d');
+      var laCtx = laCan.getContext('2d');
+
+      for (var y = 0; y < h; y++) {
+        var row = rows[y];
+        for (var x = 0; x < w; x++) {
+          var ch = row.charAt(x);
+          var col = pal[ch];
+          if (!col) continue;
+          var mx = w - 1 - x;
+
+          rCtx.fillStyle = col;
+          rCtx.fillRect(x, y, 1, 1);
+          lCtx.fillStyle = col;
+          lCtx.fillRect(mx, y, 1, 1);
+
+          rwCtx.fillStyle = '#fff9eb';
+          rwCtx.fillRect(x, y, 1, 1);
+          lwCtx.fillStyle = '#fff9eb';
+          lwCtx.fillRect(mx, y, 1, 1);
+
+          raCtx.fillStyle = pal.afterimage;
+          raCtx.fillRect(x, y, 1, 1);
+          laCtx.fillStyle = pal.afterimage;
+          laCtx.fillRect(mx, y, 1, 1);
+        }
+      }
+
+      out[name] = {
+        w: w,
+        h: h,
+        hand: pose.hand,
+        ribbon: pose.ribbon,
+        r: rCan,
+        l: lCan,
+        rFlash: rwCan,
+        lFlash: lwCan,
+        rGhost: raCan,
+        lGhost: laCan
+      };
+    }
+    return out;
+  }
+
+  function clamp(v, a, b) {
+    return v < a ? a : v > b ? b : v;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function easeOutCubic(t) {
+    var u = 1 - t;
+    return 1 - u * u * u;
+  }
+
+  function easeInOutQuad(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  function easeOutQuad(t) {
+    return 1 - (1 - t) * (1 - t);
+  }
+
+  function seededRand(seed) {
+    var s = seed | 0;
+    return function () {
+      s = (s * 16807) % 2147483647;
+      return (s - 1) / 2147483646;
+    };
+  }
+
+  // Pixel-perfect Bresenham plot helper
+  function plotLine(ctx, x0, y0, x1, y1, color) {
+    x0 = Math.round(x0);
+    y0 = Math.round(y0);
+    x1 = Math.round(x1);
+    y1 = Math.round(y1);
+    var dx = Math.abs(x1 - x0);
+    var dy = Math.abs(y1 - y0);
+    var sx = x0 < x1 ? 1 : -1;
+    var sy = y0 < y1 ? 1 : -1;
+    var err = dx - dy;
+    ctx.fillStyle = color;
+    while (true) {
+      ctx.fillRect(x0, y0, 1, 1);
+      if (x0 === x1 && y0 === y1) break;
+      var e2 = 2 * err;
+      if (e2 > -dy) {
+        err -= dy;
+        x0 += sx;
+      }
+      if (e2 < dx) {
+        err += dx;
+        y0 += sy;
+      }
+    }
+  }
+
+  function drawBambooLeafCluster(ctx, x, y, dir, sway, color) {
+    var bx = Math.round(x + sway);
+    var by = Math.round(y);
+    ctx.fillStyle = color;
+    // Three slender bamboo leaves fanning down-outward
+    plotLine(ctx, bx, by, bx + dir * 4, by + 2, color);
+    plotLine(ctx, bx + dir, by + 1, bx + dir * 3, by + 3, color);
+    plotLine(ctx, bx, by + 1, bx + dir * 2, by + 4, color);
+    plotLine(ctx, bx - dir, by + 1, bx - dir * 3, by + 3, color);
+  }
+
+  function createBackdropData() {
+    var rand = seededRand(4097);
+    var bg = makeCanvas(VIRTUAL_W, VIRTUAL_H);
+    var bctx = bg.getContext('2d');
+
+    // Rice-paper sky bands with gentle pixel dithering
+    var skyBands = [
+      { y: 0, h: 22, c1: '#efe8d3', c2: '#e9e3ce' },
+      { y: 22, h: 24, c1: '#e9e3ce', c2: '#e2e0cc' },
+      { y: 46, h: 28, c1: '#e2e0cc', c2: '#d9ddd0' },
+      { y: 74, h: 32, c1: '#d9ddd0', c2: '#ced7cb' },
+      { y: 106, h: 24, c1: '#ced7cb', c2: '#c5d1c6' }
+    ];
+    for (var b = 0; b < skyBands.length; b++) {
+      var band = skyBands[b];
+      bctx.fillStyle = band.c1;
+      bctx.fillRect(0, band.y, VIRTUAL_W, band.h);
+      // 2px checkerboard dither transition at bottom of band
+      bctx.fillStyle = band.c2;
+      for (var dx = 0; dx < VIRTUAL_W; dx += 2) {
+        bctx.fillRect(dx, band.y + band.h - 3, 1, 1);
+        bctx.fillRect(dx + 1, band.y + band.h - 2, 1, 1);
+      }
+    }
+
+    // Soft misty vermilion-gold sun disc in upper right-center
+    var sunX = 216;
+    var sunY = 34;
+    var sunR = 13;
+    for (var sy = -sunR; sy <= sunR; sy++) {
+      for (var sx = -sunR; sx <= sunR; sx++) {
+        var d2 = sx * sx + sy * sy;
+        if (d2 <= sunR * sunR) {
+          var py = sunY + sy;
+          if (py > 40 && ((sx + sy) & 1) === 0) continue; // mist veil on lower half
+          bctx.fillStyle = d2 <= 81 ? '#d97654' : '#e09d79';
+          bctx.fillRect(sunX + sx, py, 1, 1);
+        }
+      }
+    }
+
+    // Far misty mountain silhouettes (2 ridges)
+    var ridgeColors = ['#c1cbc0', '#a9b8ad'];
+    for (var r = 0; r < 2; r++) {
+      bctx.fillStyle = ridgeColors[r];
+      var base = r === 0 ? 64 : 76;
+      for (var x = 0; x < VIRTUAL_W; x++) {
+        var u = x / VIRTUAL_W;
+        var hgt = Math.round(
+          base +
+            Math.sin(u * 7.5 + r * 2.1) * 11 +
+            Math.sin(u * 19 + r * 0.7) * 4 +
+            Math.cos(u * 37) * 1.5
+        );
+        bctx.fillRect(x, hgt, 1, GROUND_Y - hgt + 4);
+      }
+    }
+
+    // Far static bamboo stalks faded in mist
+    for (var f = 0; f < 34; f++) {
+      var fx = Math.round(rand() * VIRTUAL_W);
+      var fTop = Math.round(10 + rand() * 34);
+      var tilt = (rand() - 0.5) * 4;
+      var col = rand() < 0.5 ? '#96a89b' : '#85998d';
+      var seg = Math.round(9 + rand() * 5);
+      for (var fy = GROUND_Y + 2; fy >= fTop; fy--) {
+        var prog = (GROUND_Y - fy) / (GROUND_Y - fTop);
+        var cx = Math.round(fx + tilt * prog);
+        if ((GROUND_Y - fy) % seg === 0) {
+          bctx.fillStyle = '#aebcae';
+          bctx.fillRect(cx, fy, 1, 1);
+        } else {
+          bctx.fillStyle = col;
+          bctx.fillRect(cx, fy, 1, 1);
+          if (rand() < 0.08 && fy < 75) {
+            drawBambooLeafCluster(bctx, cx, fy, rand() < 0.5 ? 1 : -1, 0, col);
+          }
+        }
+      }
+    }
+
+    // Ground misty terrace & mossy ink stone stage
+    bctx.fillStyle = '#4f665b';
+    bctx.fillRect(0, GROUND_Y, VIRTUAL_W, 2);
+    bctx.fillStyle = '#364d46';
+    bctx.fillRect(0, GROUND_Y + 2, VIRTUAL_W, 5);
+    bctx.fillStyle = '#243834';
+    bctx.fillRect(0, GROUND_Y + 7, VIRTUAL_W, 9);
+    bctx.fillStyle = '#182826';
+    bctx.fillRect(0, GROUND_Y + 16, VIRTUAL_W, VIRTUAL_H - (GROUND_Y + 16));
+
+    // Subtle stone tiles & moss dither on ground
+    for (var gx = 0; gx < VIRTUAL_W; gx += 4) {
+      if (rand() < 0.55) {
+        bctx.fillStyle = '#6c8274';
+        bctx.fillRect(gx, GROUND_Y, 2 + Math.floor(rand() * 2), 1);
+      }
+      if (rand() < 0.35) {
+        bctx.fillStyle = '#2b403a';
+        bctx.fillRect(gx, GROUND_Y + 3 + Math.floor(rand() * 3), 3, 1);
+      }
+      if (rand() < 0.25) {
+        // Ink grass tufts along back edge
+        var gy = GROUND_Y - 1;
+        bctx.fillStyle = '#2d453e';
+        bctx.fillRect(gx, gy - Math.floor(rand() * 2), 1, 2);
+      }
+    }
+
+    // Midground & foreground swaying bamboo definitions
+    var midStalks = [];
+    for (var m = 0; m < 18; m++) {
+      var mx = Math.round(6 + m * 17.5 + (rand() - 0.5) * 9);
+      // Leave center slightly sparser so fighters pop clearly
+      if (mx > 118 && mx < 202 && rand() < 0.65) continue;
+      midStalks.push({
+        x: mx,
+        top: Math.round(2 + rand() * 22),
+        w: rand() < 0.4 ? 2 : 1,
+        seg: Math.round(11 + rand() * 5),
+        tilt: (rand() - 0.5) * 5,
+        phase: rand() * Math.PI * 2,
+        amp: 1.0 + rand() * 1.1,
+        col: rand() < 0.5 ? '#5e786c' : '#4a6459',
+        nodeCol: '#7b9487',
+        branches: []
+      });
+      var st = midStalks[midStalks.length - 1];
+      for (var by = st.top + 8; by < 78; by += st.seg) {
+        if (rand() < 0.72) {
+          st.branches.push({ y: by, dir: rand() < 0.5 ? 1 : -1 });
+        }
+      }
+    }
+
+    // Foreground dark ink bamboo framing left & right edges
+    var fgStalks = [
+      { x: 11, top: 0, w: 3, seg: 14, tilt: 2, phase: 0.4, amp: 1.3 },
+      { x: 24, top: 0, w: 2, seg: 12, tilt: -3, phase: 1.8, amp: 1.6 },
+      { x: 35, top: 14, w: 2, seg: 13, tilt: 1.5, phase: 3.1, amp: 1.4 },
+      { x: 286, top: 10, w: 2, seg: 13, tilt: -2, phase: 0.9, amp: 1.4 },
+      { x: 298, top: 0, w: 2, seg: 12, tilt: 3, phase: 2.3, amp: 1.6 },
+      { x: 309, top: 0, w: 3, seg: 14, tilt: -2, phase: 4.1, amp: 1.2 }
+    ];
+    for (var fg = 0; fg < fgStalks.length; fg++) {
+      var fs = fgStalks[fg];
+      fs.col = '#1d312e';
+      fs.hi = '#344f49';
+      fs.nodeCol = '#47665e';
+      fs.branches = [];
+      for (var fby = fs.top + 10; fby < 82; fby += fs.seg) {
+        if (rand() < 0.8) {
+          fs.branches.push({ y: fby, dir: fs.x < 160 ? 1 : -1 });
+        }
+      }
+    }
+
+    // Drifting ambient bamboo leaves
+    var leaves = [];
+    for (var lf = 0; lf < 14; lf++) {
+      leaves.push({
+        x: rand() * VIRTUAL_W,
+        y: rand() * (GROUND_Y - 12),
+        vx: -14 - rand() * 14,
+        vy: 8 + rand() * 9,
+        phase: rand() * Math.PI * 2,
+        col: lf % 3 === 0 ? '#314c45' : lf % 3 === 1 ? '#577367' : '#738e7f'
+      });
+    }
+
+    return {
+      staticCanvas: bg,
+      midStalks: midStalks,
+      fgStalks: fgStalks,
+      leaves: leaves
+    };
+  }
+
+  function drawStalk(ctx, st, timeSec, baseY, isFg) {
+    var height = baseY - st.top;
+    var topSway = Math.sin(timeSec * 1.45 + st.phase) * st.amp;
+    var lastNodeY = baseY;
+
+    for (var y = baseY; y >= st.top; y--) {
+      var u = (baseY - y) / height;
+      var bend = u * u;
+      var cx = Math.round(st.x + st.tilt * u + topSway * bend);
+      var isNode = (lastNodeY - y) >= st.seg;
+      if (isNode) {
+        lastNodeY = y;
+        ctx.fillStyle = st.nodeCol;
+        ctx.fillRect(cx - 1, y, st.w + 1, 1);
+      } else {
+        ctx.fillStyle = st.col;
+        ctx.fillRect(cx, y, st.w, 1);
+        if (isFg && st.w >= 2) {
+          ctx.fillStyle = st.hi;
+          ctx.fillRect(cx, y, 1, 1);
+        }
+      }
+    }
+
+    for (var i = 0; i < st.branches.length; i++) {
+      var br = st.branches[i];
+      var bu = (baseY - br.y) / height;
+      var bSway = topSway * bu * bu;
+      var bx = Math.round(st.x + st.tilt * bu + bSway);
+      var twigLen = isFg ? 7 : 5;
+      plotLine(ctx, bx, br.y, bx + br.dir * twigLen, br.y - 4, st.col);
+      drawBambooLeafCluster(
+        ctx,
+        bx + br.dir * twigLen,
+        br.y - 4,
+        br.dir,
+        Math.sin(timeSec * 2.4 + st.phase + i) * 0.9,
+        st.col
+      );
+    }
+  }
+
+  function drawSword(ctx, hx, hy, dir, angleDeg, pal) {
+    var rad = (angleDeg * Math.PI) / 180;
+    var dx = Math.cos(rad) * dir;
+    var dy = Math.sin(rad);
+    // Perpendicular for crossguard & blade spine
+    var px = -dy;
+    var py = dx;
+
+    // Hilt (behind hand)
+    var hiltX = hx - dx * 3;
+    var hiltY = hy - dy * 3;
+    plotLine(ctx, hiltX, hiltY, hx, hy, pal.hilt);
+
+    // Crossguard
+    plotLine(ctx, hx - px * 2, hy - py * 2, hx + px * 2, hy + py * 2, pal.hilt);
+
+    // Blade spine & sharp edge
+    var len = 15;
+    var tipX = hx + dx * len;
+    var tipY = hy + dy * len;
+    plotLine(ctx, hx + dx * 1.5 + px * 0.9, hy + dy * 1.5 + py * 0.9, hx + dx * (len - 2) + px * 0.6, hy + dy * (len - 2) + py * 0.6, pal.bladeDark);
+    plotLine(ctx, hx + dx, hy + dy, tipX, tipY, pal.bladeLight);
+  }
+
+  function drawSlashArc(ctx, arc, now) {
+    var age = now - arc.start;
+    if (age < 0 || age > arc.dur) return;
+    var u = age / arc.dur;
+    var progress = easeOutCubic(clamp(u * 1.35, 0, 1));
+    var tailProgress = easeInOutQuad(clamp((u - 0.16) / 0.84, 0, 1));
+
+    var a0 = lerp(arc.aStart, arc.aEnd, tailProgress);
+    var a1 = lerp(arc.aStart, arc.aEnd, progress);
+    var steps = 28;
+    var alpha = 1 - Math.pow(u, 2.2);
+    if (alpha <= 0.02) return;
+
+    ctx.save();
+    for (var i = 0; i <= steps; i++) {
+      var s = i / steps;
+      var deg = lerp(a0, a1, s);
+      var rad = (deg * Math.PI) / 180;
+      var ux = Math.cos(rad) * arc.dir;
+      var uy = Math.sin(rad);
+      var thick = Math.sin(Math.pow(s, 0.75) * Math.PI) * arc.thick;
+      var rOuter = arc.r;
+      var rInner = Math.max(4, arc.r - thick);
+
+      for (var r = rInner; r <= rOuter; r += 0.9) {
+        var px = Math.round(arc.x + ux * r);
+        var py = Math.round(arc.y + uy * r);
+        var edgeDist = rOuter - r;
+        ctx.globalAlpha = alpha * (edgeDist < 1.6 ? 1 : 0.78);
+        if (edgeDist < 1.2 && s > 0.35) {
+          ctx.fillStyle = arc.pal.arcCore;
+        } else if (edgeDist < thick * 0.6) {
+          ctx.fillStyle = arc.pal.arcGlow;
+        } else {
+          ctx.fillStyle = arc.pal.arcEdge;
+        }
+        ctx.fillRect(px, py, 1, 1);
+      }
+    }
+    ctx.restore();
+  }
+
+  function updateRibbon(nodes, anchorX, anchorY, dir, dt, timeSec, phaseOffset) {
+    nodes[0].x = anchorX;
+    nodes[0].y = anchorY;
+    var segLen = 2.6;
+    var windX = -dir * 24 - 12;
+    for (var i = 1; i < nodes.length; i++) {
+      var prev = nodes[i - 1];
+      var cur = nodes[i];
+      var flutter = Math.sin(timeSec * 11 + i * 1.1 + phaseOffset) * 18;
+      cur.x += (windX + flutter * 0.3) * dt;
+      cur.y += (10 + flutter) * dt;
+
+      var dx = cur.x - prev.x;
+      var dy = cur.y - prev.y;
+      var dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+      if (dist > segLen) {
+        cur.x = prev.x + (dx / dist) * segLen;
+        cur.y = prev.y + (dy / dist) * segLen;
+      }
+    }
+  }
+
+  function drawRibbon(ctx, nodes, pal) {
+    for (var i = 0; i < nodes.length - 1; i++) {
+      var col = i < 3 ? pal.ribbonA : pal.ribbonB;
+      plotLine(ctx, nodes[i].x, nodes[i].y, nodes[i + 1].x, nodes[i + 1].y, col);
+    }
+  }
+
+  function drawHpBars(ctx, hpL, trailL, flashL, hpR, trailR, flashR) {
+    var barW = 100;
+    var barH = 4;
+    var y = 10;
+
+    // Left (Teal) emblem + bar (drains inward toward left emblem)
+    drawGem(ctx, 10, 8, PALETTES.teal.gem);
+    drawBarFrame(ctx, 20, y, barW, barH);
+    drawBarFill(ctx, 21, y + 1, barW - 2, barH - 2, hpL, trailL, flashL, PALETTES.teal, false);
+
+    // Right (Crimson) emblem + bar (drains inward toward right emblem)
+    drawGem(ctx, VIRTUAL_W - 17, 8, PALETTES.crimson.gem);
+    drawBarFrame(ctx, VIRTUAL_W - 20 - barW, y, barW, barH);
+    drawBarFill(ctx, VIRTUAL_W - 19 - barW, y + 1, barW - 2, barH - 2, hpR, trailR, flashR, PALETTES.crimson, true);
+  }
+
+  function drawGem(ctx, x, y, gemCol) {
+    ctx.fillStyle = '#172424';
+    ctx.fillRect(x + 1, y, 5, 7);
+    ctx.fillRect(x, y + 1, 7, 5);
+    ctx.fillStyle = '#d4b572';
+    ctx.fillRect(x + 2, y + 1, 3, 5);
+    ctx.fillRect(x + 1, y + 2, 5, 3);
+    ctx.fillStyle = gemCol;
+    ctx.fillRect(x + 2, y + 2, 3, 3);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 2, y + 2, 1, 1);
+  }
+
+  function drawBarFrame(ctx, x, y, w, h) {
+    ctx.fillStyle = '#172424';
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = '#c8b484';
+    ctx.fillRect(x, y, w, 1);
+    ctx.fillRect(x, y + h - 1, w, 1);
+    ctx.fillStyle = '#24302f';
+    ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
+  }
+
+  function drawBarFill(ctx, x, y, w, h, hp, trail, flash, pal, alignRight) {
+    var trailW = Math.round(w * clamp(trail, 0, 1));
+    var hpW = Math.round(w * clamp(hp, 0, 1));
+
+    if (trailW > hpW) {
+      ctx.fillStyle = '#f5e1b5';
+      var tx = alignRight ? x + (w - trailW) : x;
+      ctx.fillRect(tx, y, trailW, h);
+    }
+
+    if (hpW > 0) {
+      var fx = alignRight ? x + (w - hpW) : x;
+      if (flash) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(fx, y, hpW, h);
+      } else {
+        ctx.fillStyle = pal.barMain;
+        ctx.fillRect(fx, y, hpW, 1);
+        ctx.fillStyle = pal.barSub;
+        ctx.fillRect(fx, y + 1, hpW, h - 1);
+      }
+    }
+  }
+
+  function buildChoreography(win) {
+    // Keyframe helper: evaluates continuous track segments [{t0, t1, v0, v1, ease}]
+    var tracks = {
+      teal: {
+        x: [
+          [0, 450, 92, 92, null],
+          [450, 720, 92, 147, easeOutCubic],
+          [720, 860, 147, 147, null],
+          [860, 1200, 147, 114, easeOutQuad],
+          [1200, 1320, 114, 114, null],
+          [1320, 1520, 114, 178, easeOutCubic],
+          [1520, 1560, 178, 178, null],
+          [1560, 1850, 178, 132, easeInOutQuad],
+          [1850, 1960, 132, 132, null],
+          [1960, 2180, 132, 108, easeOutCubic],
+          [2180, 2320, 108, 108, null],
+          [2320, 2620, 108, 147, easeOutQuad],
+          [2620, 2920, 147, 110, easeOutQuad],
+          [2920, 3560, 110, 110, null],
+          win ? [3560, 3820, 110, 172, easeOutCubic] : [3560, 3740, 110, 162, easeOutCubic],
+          win ? [3820, 4100, 172, 166, easeOutQuad] : [3740, 4150, 162, 88, easeOutCubic],
+          win ? [4100, 5000, 166, 166, null] : [4150, 5000, 88, 88, null]
+        ],
+        arc: [
+          // [t0, t1, height, power]
+          [860, 1160, 5, 1],
+          [2320, 2920, 40, 1],
+          win ? [3560, 3800, 6, 1] : [3740, 4020, 7, 1]
+        ],
+        pose: [
+          [0, 280, 'idle'],
+          [280, 450, 'crouch'],
+          [450, 650, 'dash'],
+          [650, 860, 'slash'],
+          [860, 1080, 'parry'],
+          [1080, 1200, 'idle'],
+          [1200, 1320, 'crouch'],
+          [1320, 1450, 'dash'],
+          [1450, 1620, 'slash'],
+          [1620, 1850, 'dash'],
+          [1850, 1960, 'parry'],
+          [1960, 2180, 'hit'],
+          [2180, 2320, 'crouch'],
+          [2320, 2540, 'leap'],
+          [2540, 2720, 'slash'],
+          [2720, 2920, 'leap'],
+          [2920, 3080, 'crouch'],
+          [3080, 3300, 'idle'],
+          [3300, 3560, 'crouch'],
+          win ? [3560, 3700, 'dash'] : [3560, 3740, 'dash'],
+          win ? [3700, 4080, 'slash'] : [3740, 4020, 'hit'],
+          win ? [4080, 5000, 'victory'] : [4020, 5000, 'defeat']
+        ],
+        sword: [
+          [0, 280, -28, -28, null],
+          [280, 450, -28, 145, easeOutQuad],
+          [450, 650, 145, 140, null],
+          [650, 730, -110, 15, easeOutCubic],
+          [730, 860, 15, 18, null],
+          [860, 1080, -72, -72, null],
+          [1080, 1200, -72, -28, easeOutQuad],
+          [1200, 1320, -28, 145, easeOutQuad],
+          [1320, 1450, 145, 135, null],
+          [1450, 1560, -118, 28, easeOutCubic],
+          [1560, 1850, 28, -45, easeInOutQuad],
+          [1850, 1960, -68, -68, null],
+          [1960, 2180, -135, -155, easeOutQuad],
+          [2180, 2320, -35, 145, easeOutQuad],
+          [2320, 2540, 145, 125, null],
+          [2540, 2680, -120, 30, easeOutCubic],
+          [2680, 2920, 30, -30, easeOutQuad],
+          [2920, 3300, -30, -28, null],
+          [3300, 3560, -28, 150, easeOutQuad],
+          win ? [3560, 3700, 150, 145, null] : [3560, 3740, 150, -110, easeOutQuad],
+          win ? [3700, 3840, -135, 36, easeOutCubic] : [3740, 4020, -135, -165, easeOutQuad],
+          win ? [3840, 4120, 36, 138, easeInOutQuad] : [4020, 5000, 88, 88, null],
+          win ? [4120, 5000, 138, 142, null] : [4020, 5000, 88, 88, null]
+        ]
+      },
+      crimson: {
+        x: [
+          [0, 450, 228, 228, null],
+          [450, 720, 228, 173, easeOutCubic],
+          [720, 860, 173, 173, null],
+          [860, 1200, 173, 206, easeOutQuad],
+          [1200, 1480, 206, 206, null],
+          [1480, 1700, 206, 222, easeOutCubic],
+          [1700, 1820, 222, 222, null],
+          [1820, 2000, 222, 152, easeOutCubic],
+          [2000, 2040, 152, 152, null],
+          [2040, 2260, 152, 198, easeInOutQuad],
+          [2260, 2320, 198, 198, null],
+          [2320, 2620, 198, 173, easeOutQuad],
+          [2620, 2920, 173, 210, easeOutQuad],
+          [2920, 3560, 210, 210, null],
+          win ? [3560, 3740, 210, 158, easeOutCubic] : [3560, 3820, 210, 148, easeOutCubic],
+          win ? [3740, 4150, 158, 232, easeOutCubic] : [3820, 4100, 148, 154, easeOutQuad],
+          win ? [4150, 5000, 232, 232, null] : [4100, 5000, 154, 154, null]
+        ],
+        arc: [
+          [860, 1160, 5, 1],
+          [2320, 2920, 40, 1],
+          win ? [3740, 4020, 7, 1] : [3560, 3800, 6, 1]
+        ],
+        pose: [
+          [0, 280, 'idle'],
+          [280, 450, 'crouch'],
+          [450, 650, 'dash'],
+          [650, 860, 'parry'],
+          [860, 1080, 'parry'],
+          [1080, 1280, 'idle'],
+          [1280, 1480, 'parry'],
+          [1480, 1700, 'hit'],
+          [1700, 1820, 'crouch'],
+          [1820, 1930, 'dash'],
+          [1930, 2060, 'slash'],
+          [2060, 2260, 'dash'],
+          [2260, 2320, 'crouch'],
+          [2320, 2540, 'leap'],
+          [2540, 2720, 'slash'],
+          [2720, 2920, 'leap'],
+          [2920, 3080, 'crouch'],
+          [3080, 3300, 'idle'],
+          [3300, 3560, 'crouch'],
+          win ? [3560, 3740, 'dash'] : [3560, 3700, 'dash'],
+          win ? [3740, 4020, 'hit'] : [3700, 4080, 'slash'],
+          win ? [4020, 5000, 'defeat'] : [4080, 5000, 'victory']
+        ],
+        sword: [
+          [0, 280, -28, -28, null],
+          [280, 450, -28, 145, easeOutQuad],
+          [450, 650, 145, 140, null],
+          [650, 860, -75, -75, null],
+          [860, 1080, -75, -35, easeOutQuad],
+          [1080, 1280, -35, -28, null],
+          [1280, 1480, -65, -65, null],
+          [1480, 1700, -135, -155, easeOutQuad],
+          [1700, 1820, -40, 145, easeOutQuad],
+          [1820, 1930, 145, 138, null],
+          [1930, 2040, -120, 30, easeOutCubic],
+          [2040, 2260, 30, -32, easeInOutQuad],
+          [2260, 2320, -32, 145, easeOutQuad],
+          [2320, 2540, 145, 125, null],
+          [2540, 2680, -120, 30, easeOutCubic],
+          [2680, 2920, 30, -30, easeOutQuad],
+          [2920, 3300, -30, -28, null],
+          [3300, 3560, -28, 150, easeOutQuad],
+          win ? [3560, 3740, 150, -110, easeOutQuad] : [3560, 3700, 150, 145, null],
+          win ? [3740, 4020, -135, -165, easeOutQuad] : [3700, 3840, -135, 36, easeOutCubic],
+          win ? [4020, 5000, 88, 88, null] : [3840, 4120, 36, 138, easeInOutQuad],
+          win ? [4020, 5000, 88, 88, null] : [4120, 5000, 138, 142, null]
+        ]
+      }
+    };
+
+    var events = [
+      { t: 450, type: 'dust', side: 'both' },
+      { t: 650, type: 'slash', side: 'teal', a0: -115, a1: 20, r: 20, thick: 4.5, dur: 145 },
+      { t: 720, type: 'clash', x: 160, y: 86, shake: 2.2 },
+      { t: 1160, type: 'dust', side: 'both' },
+      { t: 1320, type: 'dust', side: 'teal' },
+      { t: 1450, type: 'slash', side: 'teal', a0: -120, a1: 32, r: 21, thick: 5, dur: 150 },
+      { t: 1480, type: 'hit', target: 'crimson', dmg: 0.34, dir: 1, shake: 2.5 },
+      { t: 1820, type: 'dust', side: 'crimson' },
+      { t: 1930, type: 'slash', side: 'crimson', a0: -122, a1: 32, r: 21, thick: 5, dur: 150 },
+      { t: 1960, type: 'hit', target: 'teal', dmg: 0.38, dir: -1, shake: 2.5 },
+      { t: 2320, type: 'dust', side: 'both' },
+      { t: 2540, type: 'slash', side: 'teal', a0: -122, a1: 30, r: 20, thick: 4.5, dur: 155 },
+      { t: 2540, type: 'slash', side: 'crimson', a0: -122, a1: 30, r: 20, thick: 4.5, dur: 155 },
+      { t: 2600, type: 'aerialClash', x: 160, y: 48, shake: 3.0 },
+      { t: 2920, type: 'dust', side: 'both' },
+      { t: 3560, type: 'dust', side: 'both' },
+      {
+        t: 3700,
+        type: 'slash',
+        side: win ? 'teal' : 'crimson',
+        a0: -135,
+        a1: 38,
+        r: 24,
+        thick: 6,
+        dur: 175
+      },
+      {
+        t: 3740,
+        type: 'finisher',
+        target: win ? 'crimson' : 'teal',
+        dir: win ? 1 : -1,
+        shake: 4.0
+      }
+    ];
+
+    return { tracks: tracks, events: events };
+  }
+
+  function evalNumTrack(segs, t) {
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (t <= s[1] || i === segs.length - 1) {
+        var span = s[1] - s[0];
+        if (span <= 0) return s[3];
+        var u = clamp((t - s[0]) / span, 0, 1);
+        if (s[4]) u = s[4](u);
+        return lerp(s[2], s[3], u);
+      }
+    }
+    return 0;
+  }
+
+  function evalArcTrack(arcs, t) {
+    for (var i = 0; i < arcs.length; i++) {
+      var a = arcs[i];
+      if (t >= a[0] && t <= a[1]) {
+        var u = (t - a[0]) / (a[1] - a[0]);
+        return Math.sin(u * Math.PI) * a[2];
+      }
+    }
+    return 0;
+  }
+
+  function evalPoseTrack(segs, t) {
+    for (var i = 0; i < segs.length; i++) {
+      var s = segs[i];
+      if (t <= s[1] || i === segs.length - 1) {
+        return s[2];
+      }
+    }
+    return 'idle';
+  }
+
+  window.duel = function duel(canvas, win, done) {
+    if (!canvas || typeof canvas.getContext !== 'function') {
+      if (typeof done === 'function') done();
+      return function () {};
+    }
+
+    // Cancel any existing duel running on the same canvas
+    if (typeof canvas.__duelCancel === 'function') {
+      canvas.__duelCancel();
+    }
+
+    canvas.width = CANVAS_W;
+    canvas.height = CANVAS_H;
+    if (!canvas.style.width) canvas.style.width = '100%';
+    if (!canvas.style.height) canvas.style.height = 'auto';
+    if (!canvas.style.aspectRatio) canvas.style.aspectRatio = '640 / 260';
+    if (!canvas.style.display) canvas.style.display = 'block';
+    canvas.style.imageRendering = 'pixelated';
+
+    var outCtx = canvas.getContext('2d');
+    var vCanvas = makeCanvas(VIRTUAL_W, VIRTUAL_H);
+    var vCtx = vCanvas.getContext('2d');
+    vCtx.imageSmoothingEnabled = false;
+    outCtx.imageSmoothingEnabled = false;
+
+    var playerWins = win === undefined ? true : Boolean(win);
+    var sprites = {
+      teal: bakeSprites(PALETTES.teal),
+      crimson: bakeSprites(PALETTES.crimson)
+    };
+    var backdrop = createBackdropData();
+    var choreo = buildChoreography(playerWins);
+
+    var state = {
+      teal: {
+        hp: 1,
+        trail: 1,
+        flashUntil: 0,
+        ribbon: [
+          { x: 92, y: 80 }, { x: 90, y: 80 }, { x: 88, y: 80 },
+          { x: 86, y: 81 }, { x: 84, y: 82 }, { x: 82, y: 83 }
+        ]
+      },
+      crimson: {
+        hp: 1,
+        trail: 1,
+        flashUntil: 0,
+        ribbon: [
+          { x: 228, y: 80 }, { x: 230, y: 80 }, { x: 232, y: 80 },
+          { x: 234, y: 81 }, { x: 236, y: 82 }, { x: 238, y: 83 }, { x: 240, y: 84 }
+        ]
+      },
+      sparks: [],
+      dust: [],
+      flashes: [],
+      arcs: [],
+      afterimages: [],
+      lastGhostTime: 0,
+      shakeMag: 0,
+      screenFlashUntil: 0,
+      nextEventIdx: 0,
+      lastQiEmit: 0
+    };
+
+    var startTime = null;
+    var lastTime = null;
+    var rafId = 0;
+    var cancelled = false;
+    var finished = false;
+
+    function spawnSparks(x, y, count, biasDir, intense) {
+      for (var i = 0; i < count; i++) {
+        var ang = biasDir === 0
+          ? (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4
+          : (biasDir > 0 ? 0 : Math.PI) + (Math.random() - 0.5) * 1.9;
+        var spd = (intense ? 90 : 62) + Math.random() * (intense ? 110 : 75);
+        var r = Math.random();
+        state.sparks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 24,
+          life: 0,
+          maxLife: 0.22 + Math.random() * 0.26,
+          col: r < 0.4 ? '#fffce6' : r < 0.78 ? '#ffd263' : '#ff8a3d'
+        });
+      }
+    }
+
+    function spawnDust(x, y, count) {
+      for (var i = 0; i < count; i++) {
+        state.dust.push({
+          x: x + (Math.random() - 0.5) * 8,
+          y: y - Math.random() * 2,
+          vx: (Math.random() - 0.5) * 28,
+          vy: -8 - Math.random() * 14,
+          life: 0,
+          maxLife: 0.28 + Math.random() * 0.22,
+          col: Math.random() < 0.5 ? '#dad3bd' : '#aeb5a2'
+        });
+      }
+    }
+
+    function triggerEvent(ev, elapsed, tealX, tealY, crimX, crimY) {
+      if (ev.type === 'dust') {
+        if (ev.side === 'teal' || ev.side === 'both') spawnDust(tealX, GROUND_Y, 5);
+        if (ev.side === 'crimson' || ev.side === 'both') spawnDust(crimX, GROUND_Y, 5);
+      } else if (ev.type === 'slash') {
+        var isTeal = ev.side === 'teal';
+        state.arcs.push({
+          x: isTeal ? tealX + 2 : crimX - 2,
+          y: (isTeal ? tealY : crimY) - 14,
+          dir: isTeal ? 1 : -1,
+          aStart: ev.a0,
+          aEnd: ev.a1,
+          r: ev.r,
+          thick: ev.thick,
+          start: elapsed,
+          dur: ev.dur,
+          pal: isTeal ? PALETTES.teal : PALETTES.crimson
+        });
+      } else if (ev.type === 'clash') {
+        spawnSparks(ev.x, ev.y, 18, 0, true);
+        state.flashes.push({ x: ev.x, y: ev.y, start: elapsed, dur: 110, size: 9 });
+        state.shakeMag = Math.max(state.shakeMag, ev.shake);
+      } else if (ev.type === 'aerialClash') {
+        spawnSparks(ev.x, ev.y, 22, 0, true);
+        state.flashes.push({ x: ev.x, y: ev.y, start: elapsed, dur: 130, size: 11 });
+        state.teal.hp = Math.max(0.42, state.teal.hp - 0.20);
+        state.crimson.hp = Math.max(0.44, state.crimson.hp - 0.22);
+        state.teal.flashUntil = elapsed + 80;
+        state.crimson.flashUntil = elapsed + 80;
+        state.shakeMag = Math.max(state.shakeMag, ev.shake);
+      } else if (ev.type === 'hit') {
+        var tSide = state[ev.target];
+        var hx = ev.target === 'crimson' ? crimX : tealX;
+        var hy = (ev.target === 'crimson' ? crimY : tealY) - 14;
+        tSide.hp = Math.max(0.15, tSide.hp - ev.dmg);
+        tSide.flashUntil = elapsed + 85;
+        spawnSparks(hx, hy, 16, ev.dir, false);
+        state.flashes.push({ x: hx, y: hy, start: elapsed, dur: 95, size: 7 });
+        state.shakeMag = Math.max(state.shakeMag, ev.shake);
+      } else if (ev.type === 'finisher') {
+        var loser = state[ev.target];
+        var lx = ev.target === 'crimson' ? crimX : tealX;
+        var ly = (ev.target === 'crimson' ? crimY : tealY) - 14;
+        loser.hp = 0;
+        loser.flashUntil = elapsed + 115;
+        spawnSparks(lx, ly, 28, ev.dir, true);
+        spawnSparks(lx, ly, 10, 0, true);
+        state.flashes.push({ x: lx, y: ly, start: elapsed, dur: 150, size: 13 });
+        state.shakeMag = Math.max(state.shakeMag, ev.shake);
+        state.screenFlashUntil = elapsed + 55;
+      }
+    }
+
+    function drawFighter(name, x, y, dir, poseKey, swordDeg, elapsed, isFlashing) {
+      var resolvedPose = poseKey;
+      if (poseKey === 'idle') {
+        resolvedPose = Math.floor(elapsed / 260) % 2 === 0 ? 'idleA' : 'idleB';
+      }
+      var sp = sprites[name][resolvedPose];
+      var pal = PALETTES[name];
+      var drawX = Math.round(x - sp.w / 2);
+      var drawY = Math.round(y - sp.h);
+
+      // Ground shadow (scales down with height above GROUND_Y)
+      var alt = Math.max(0, GROUND_Y - y);
+      var shadW = Math.max(5, Math.round(13 - alt * 0.18));
+      vCtx.save();
+      vCtx.globalAlpha = clamp(0.42 - alt * 0.007, 0.12, 0.42);
+      vCtx.fillStyle = '#13201e';
+      vCtx.fillRect(Math.round(x - shadW / 2), GROUND_Y, shadW, 2);
+      vCtx.restore();
+
+      // Trailing ribbon behind body
+      drawRibbon(vCtx, state[name].ribbon, pal);
+
+      // Sprite bitmap
+      var img = isFlashing
+        ? (dir === 1 ? sp.rFlash : sp.lFlash)
+        : (dir === 1 ? sp.r : sp.l);
+      vCtx.drawImage(img, drawX, drawY);
+
+      // Hand-attached sword
+      var hx = dir === 1 ? drawX + sp.hand.x : drawX + (sp.w - 1 - sp.hand.x);
+      var hy = drawY + sp.hand.y;
+      var idleBob = poseKey === 'idle' ? Math.sin(elapsed * 0.005) * 3 : 0;
+      drawSword(vCtx, hx, hy, dir, swordDeg + idleBob, pal);
+
+      return {
+        resolvedPose: resolvedPose,
+        ribbonAnchorX: dir === 1 ? drawX + sp.ribbon.x : drawX + (sp.w - 1 - sp.ribbon.x),
+        ribbonAnchorY: drawY + sp.ribbon.y
+      };
+    }
+
+    function step(now) {
+      if (cancelled) return;
+      if (startTime === null) {
+        startTime = now;
+        lastTime = now;
+      }
+
+      var rawDt = (now - lastTime) / 1000;
+      var dt = clamp(rawDt, 0.001, 0.05);
+      lastTime = now;
+
+      var elapsed = Math.min(now - startTime, DURATION);
+      var timeSec = elapsed / 1000;
+
+      // Evaluate fighter kinematics
+      var tealX = evalNumTrack(choreo.tracks.teal.x, elapsed);
+      var tealY = GROUND_Y - evalArcTrack(choreo.tracks.teal.arc, elapsed);
+      var tealPose = evalPoseTrack(choreo.tracks.teal.pose, elapsed);
+      var tealSword = evalNumTrack(choreo.tracks.teal.sword, elapsed);
+
+      var crimX = evalNumTrack(choreo.tracks.crimson.x, elapsed);
+      var crimY = GROUND_Y - evalArcTrack(choreo.tracks.crimson.arc, elapsed);
+      var crimPose = evalPoseTrack(choreo.tracks.crimson.pose, elapsed);
+      var crimSword = evalNumTrack(choreo.tracks.crimson.sword, elapsed);
+
+      // Trigger choreography events
+      while (state.nextEventIdx < choreo.events.length && elapsed >= choreo.events[state.nextEventIdx].t) {
+        triggerEvent(choreo.events[state.nextEventIdx], elapsed, tealX, tealY, crimX, crimY);
+        state.nextEventIdx++;
+      }
+
+      // Climax gather-qi glints (3300 - 3560ms)
+      if (elapsed >= 3300 && elapsed <= 3560 && elapsed - state.lastQiEmit > 42) {
+        state.lastQiEmit = elapsed;
+        var wx = playerWins ? tealX - 6 : crimX + 6;
+        var wy = (playerWins ? tealY : crimY) - 10;
+        state.sparks.push({
+          x: wx + (Math.random() - 0.5) * 10,
+          y: wy + (Math.random() - 0.5) * 6,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -18 - Math.random() * 14,
+          life: 0,
+          maxLife: 0.24,
+          col: playerWins ? '#72f7e4' : '#ff8a73'
+        });
+      }
+
+      // Afterimages during fast dashes, leaps & slashes
+      var tealFast = tealPose === 'dash' || tealPose === 'leap' || (elapsed >= 3560 && elapsed <= 3790 && playerWins);
+      var crimFast = crimPose === 'dash' || crimPose === 'leap' || (elapsed >= 3560 && elapsed <= 3790 && !playerWins);
+      if (elapsed - state.lastGhostTime >= 36) {
+        state.lastGhostTime = elapsed;
+        if (tealFast) {
+          state.afterimages.push({
+            name: 'teal',
+            x: tealX,
+            y: tealY,
+            dir: 1,
+            pose: tealPose,
+            start: elapsed,
+            dur: 210
+          });
+        }
+        if (crimFast) {
+          state.afterimages.push({
+            name: 'crimson',
+            x: crimX,
+            y: crimY,
+            dir: -1,
+            pose: crimPose,
+            start: elapsed,
+            dur: 210
+          });
+        }
+      }
+
+      // Update trailing HP bars
+      state.teal.trail += (state.teal.hp - state.teal.trail) * Math.min(1, dt * 4.5);
+      state.crimson.trail += (state.crimson.hp - state.crimson.trail) * Math.min(1, dt * 4.5);
+      if (Math.abs(state.teal.trail - state.teal.hp) < 0.004) state.teal.trail = state.teal.hp;
+      if (Math.abs(state.crimson.trail - state.crimson.hp) < 0.004) state.crimson.trail = state.crimson.hp;
+
+      // Update sparks
+      for (var si = state.sparks.length - 1; si >= 0; si--) {
+        var sp = state.sparks[si];
+        sp.life += dt;
+        if (sp.life >= sp.maxLife) {
+          state.sparks.splice(si, 1);
+          continue;
+        }
+        sp.vy += 240 * dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        if (sp.y >= GROUND_Y) {
+          sp.y = GROUND_Y;
+          sp.vy = -sp.vy * 0.4;
+          sp.vx *= 0.65;
+        }
+      }
+
+      // Update dust
+      for (var di = state.dust.length - 1; di >= 0; di--) {
+        var du = state.dust[di];
+        du.life += dt;
+        if (du.life >= du.maxLife) {
+          state.dust.splice(di, 1);
+          continue;
+        }
+        du.x += du.vx * dt;
+        du.y += du.vy * dt;
+      }
+
+      // Update falling bamboo leaves
+      for (var li = 0; li < backdrop.leaves.length; li++) {
+        var lf = backdrop.leaves[li];
+        lf.x += (lf.vx + Math.sin(timeSec * 2.2 + lf.phase) * 7) * dt;
+        lf.y += lf.vy * dt;
+        if (lf.y > GROUND_Y + 2 || lf.x < -8) {
+          lf.x = VIRTUAL_W + 4 - (lf.x < -8 ? 0 : Math.random() * 60);
+          lf.y = -4 + Math.random() * 20;
+        }
+      }
+
+      // Camera shake decay
+      var shakeX = 0;
+      var shakeY = 0;
+      if (state.shakeMag > 0.1) {
+        shakeX = Math.round((Math.random() - 0.5) * 2 * state.shakeMag);
+        shakeY = Math.round((Math.random() - 0.5) * 2 * state.shakeMag);
+        state.shakeMag *= Math.pow(0.001, dt);
+      } else {
+        state.shakeMag = 0;
+      }
+
+      // --- RENDER TO 320x130 VIRTUAL PIXEL CANVAS ---
+      vCtx.save();
+      vCtx.clearRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+      vCtx.translate(shakeX, shakeY);
+
+      // 1. Static sky, sun, far mountains, ground terrace
+      vCtx.drawImage(backdrop.staticCanvas, 0, 0);
+
+      // 2. Midground swaying bamboo + drifting mist veil
+      for (var ms = 0; ms < backdrop.midStalks.length; ms++) {
+        drawStalk(vCtx, backdrop.midStalks[ms], timeSec, GROUND_Y + 1, false);
+      }
+      vCtx.save();
+      vCtx.globalAlpha = 0.22;
+      vCtx.fillStyle = '#edf0e4';
+      var mistShift = Math.round(Math.sin(timeSec * 0.45) * 18);
+      vCtx.fillRect(0, 76, VIRTUAL_W, 12);
+      vCtx.globalAlpha = 0.15;
+      vCtx.fillRect(24 + mistShift, 64, 110, 8);
+      vCtx.fillRect(190 - mistShift, 70, 120, 7);
+      vCtx.restore();
+
+      // 3. Dust puffs behind fighters
+      for (var dIdx = 0; dIdx < state.dust.length; dIdx++) {
+        var dp = state.dust[dIdx];
+        vCtx.save();
+        vCtx.globalAlpha = 1 - dp.life / dp.maxLife;
+        vCtx.fillStyle = dp.col;
+        vCtx.fillRect(Math.round(dp.x), Math.round(dp.y), 1, 1);
+        vCtx.restore();
+      }
+
+      // 4. Afterimages
+      for (var ai = state.afterimages.length - 1; ai >= 0; ai--) {
+        var ag = state.afterimages[ai];
+        var aAge = elapsed - ag.start;
+        if (aAge >= ag.dur) {
+          state.afterimages.splice(ai, 1);
+          continue;
+        }
+        var gPose = ag.pose === 'idle' ? 'idleA' : ag.pose;
+        var gSp = sprites[ag.name][gPose];
+        vCtx.save();
+        vCtx.globalAlpha = (1 - aAge / ag.dur) * 0.42;
+        vCtx.drawImage(
+          ag.dir === 1 ? gSp.rGhost : gSp.lGhost,
+          Math.round(ag.x - gSp.w / 2),
+          Math.round(ag.y - gSp.h)
+        );
+        vCtx.restore();
+      }
+
+      // 5. Update ribbon anchors & draw fighters
+      var tPoseObj = sprites.teal[tealPose === 'idle' ? 'idleA' : tealPose];
+      var cPoseObj = sprites.crimson[crimPose === 'idle' ? 'idleA' : crimPose];
+      updateRibbon(
+        state.teal.ribbon,
+        Math.round(tealX - tPoseObj.w / 2) + tPoseObj.ribbon.x,
+        Math.round(tealY - tPoseObj.h) + tPoseObj.ribbon.y,
+        1,
+        dt,
+        timeSec,
+        0
+      );
+      updateRibbon(
+        state.crimson.ribbon,
+        Math.round(crimX - cPoseObj.w / 2) + (cPoseObj.w - 1 - cPoseObj.ribbon.x),
+        Math.round(crimY - cPoseObj.h) + cPoseObj.ribbon.y,
+        -1,
+        dt,
+        timeSec,
+        2.1
+      );
+
+      drawFighter('teal', tealX, tealY, 1, tealPose, tealSword, elapsed, elapsed < state.teal.flashUntil);
+      drawFighter('crimson', crimX, crimY, -1, crimPose, crimSword, elapsed, elapsed < state.crimson.flashUntil);
+
+      // 6. Sword slash crescent arcs
+      for (var arcIdx = state.arcs.length - 1; arcIdx >= 0; arcIdx--) {
+        var arc = state.arcs[arcIdx];
+        if (elapsed - arc.start > arc.dur) {
+          state.arcs.splice(arcIdx, 1);
+          continue;
+        }
+        drawSlashArc(vCtx, arc, elapsed);
+      }
+
+      // 7. Impact star flashes
+      for (var flIdx = state.flashes.length - 1; flIdx >= 0; flIdx--) {
+        var fl = state.flashes[flIdx];
+        var flAge = elapsed - fl.start;
+        if (flAge >= fl.dur) {
+          state.flashes.splice(flIdx, 1);
+          continue;
+        }
+        var fu = flAge / fl.dur;
+        var rad = Math.round(fl.size * Math.sin(fu * Math.PI));
+        var fx = Math.round(fl.x);
+        var fy = Math.round(fl.y);
+        if (rad > 0) {
+          plotLine(vCtx, fx - rad, fy, fx + rad, fy, '#fffef2');
+          plotLine(vCtx, fx, fy - rad, fx, fy + rad, '#fffef2');
+          var dRad = Math.max(1, Math.round(rad * 0.55));
+          plotLine(vCtx, fx - dRad, fy - dRad, fx + dRad, fy + dRad, '#ffd56b');
+          plotLine(vCtx, fx - dRad, fy + dRad, fx + dRad, fy - dRad, '#ffd56b');
+        }
+      }
+
+      // 8. Hit sparks
+      for (var sIdx = 0; sIdx < state.sparks.length; sIdx++) {
+        var spk = state.sparks[sIdx];
+        vCtx.save();
+        vCtx.globalAlpha = clamp(1 - spk.life / spk.maxLife, 0, 1);
+        plotLine(
+          vCtx,
+          spk.x,
+          spk.y,
+          spk.x - spk.vx * 0.018,
+          spk.y - spk.vy * 0.018,
+          spk.col
+        );
+        vCtx.restore();
+      }
+
+      // 9. Foreground dark ink bamboo stalks + drifting leaves
+      for (var fsIdx = 0; fsIdx < backdrop.fgStalks.length; fsIdx++) {
+        drawStalk(vCtx, backdrop.fgStalks[fsIdx], timeSec, GROUND_Y + 12, true);
+      }
+      for (var lfIdx = 0; lfIdx < backdrop.leaves.length; lfIdx++) {
+        var leaf = backdrop.leaves[lfIdx];
+        var lx = Math.round(leaf.x);
+        var ly = Math.round(leaf.y);
+        vCtx.fillStyle = leaf.col;
+        vCtx.fillRect(lx, ly, 2, 1);
+        vCtx.fillRect(lx - 1, ly + 1, 1, 1);
+      }
+
+      // Subtle finisher impact ink-flash
+      if (elapsed < state.screenFlashUntil) {
+        vCtx.fillStyle = 'rgba(255, 250, 232, 0.24)';
+        vCtx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+      }
+
+      vCtx.restore();
+
+      // 10. Animated HP bars (unshaken HUD overlay, no text)
+      drawHpBars(
+        vCtx,
+        state.teal.hp,
+        state.teal.trail,
+        elapsed < state.teal.flashUntil,
+        state.crimson.hp,
+        state.crimson.trail,
+        elapsed < state.crimson.flashUntil
+      );
+
+      // Blit 320x130 crisp pixel art onto 640x260 output canvas
+      outCtx.imageSmoothingEnabled = false;
+      outCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      outCtx.drawImage(vCanvas, 0, 0, CANVAS_W, CANVAS_H);
+
+      if (elapsed >= DURATION) {
+        finished = true;
+        rafId = 0;
+        if (canvas.__duelCancel === cancel) {
+          delete canvas.__duelCancel;
+        }
+        if (typeof done === 'function') {
+          done();
+        }
+        return;
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function cancel() {
+      if (cancelled || finished) return;
+      cancelled = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (canvas.__duelCancel === cancel) {
+        delete canvas.__duelCancel;
+      }
+    }
+
+    canvas.__duelCancel = cancel;
+    rafId = requestAnimationFrame(step);
+    return cancel;
+  };
+})();
+
+
+</script><script>
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],art=q('article'),cv=q('canvas'),ctx=cv.getContext('2d')
+let dark=false
+function theme(value){
+ dark=value
+ art.classList.toggle('dark',dark)
+ q('#theme').textContent=dark?'☀ 라이트':'☾ 다크'
+ q('#theme').setAttribute('aria-pressed',String(dark))
+ draw()
+}
+q('#theme').onclick=()=>{theme(!dark);try{localStorage.setItem('gangho.theme',dark?'dark':'light')}catch{}}
+
+function draw(){
+let w=cv.clientWidth,h=cv.clientHeight;if(!w)return
+cv.width=w*2;cv.height=h*2;ctx.scale(2,2)
+let seed=521,rand=()=> (seed=seed*16807%2147483647)/2147483647,night=dark
+function line(x,y,a,b,c,t=1){ctx.strokeStyle=c;ctx.lineWidth=t;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+let x=w*.71,y=h*.29
+ctx.fillStyle=night?'#f6e0ab':'#c7553b';ctx.beginPath();ctx.arc(x,y,Math.min(w*.07,h*.134),0,7);ctx.fill()
+let colors=night?['#446368','#375459','#26474c','#10292e','#061e24']:['#c2c9ba','#a5b6ab','#77958c','#446960','#1c423e']
+for(let j=0;j<5;j++){
+let n=0,ys=[]
+for(let i=0;i<=w;i++){
+let u=i/w;n=n*.93+(rand()-.5)*2.6
+let ridge=.22+.38*Math.sin(11*u+j*1.9)+.14*Math.sin(28*u+j)+.06*Math.cos(54*u)
+let base=.48+j*.128-.29*ridge+(u<.37?(.37-u)*.68:0)
+let v=base*h+n+rand()*1.8;ys.push(v)
+line(i,v,i,h,colors[j],1.8)
+if(rand()<.6)line(i,v,i,v+rand()*55,'#122c3020')
+}
+if(j==3){
+let px=Math.round(w*.86),py=ys[px]+5,c=colors[4],s=Math.min(1,h/145,w/280)
+ctx.save();ctx.translate(px,py);ctx.scale(s,s);ctx.fillStyle=c
+for(let k=0;k<4;k++){let a=15-k*2,b=-12*k;ctx.fillRect(-a*.51,b-12,a,14);ctx.beginPath();ctx.moveTo(-a,b-13);ctx.quadraticCurveTo(0,b-10,0,b-22);ctx.quadraticCurveTo(4,b-10,a,b-13);ctx.lineTo(a-3,b-9);ctx.lineTo(-a+3,b-9);ctx.fill();for(let m=-1;m<2;m++)line(m*4,b-8,m*4,b-5,night?'#ffd489':'#beb694',1.6)}
+line(0,-51,0,-66,c);ctx.restore()}
+if(j>1)for(let k=0;k<w*.3;k++){let a=Math.floor(rand()*w),b=ys[a]+2,t=rand()*(j==4?36:14)+3;line(a,b,a,b-t,colors[j]);for(let m=0;m<9;m++){let d=m*t*.09;line(a,b-t+d,a+(rand()-.5)*d,b-t+d+3,colors[j])}}
+if(j<4){let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,night?'#b4cccc00':'#fffae700');g.addColorStop(.58+j*.095,night?'#b4cccc26':'#fffae798');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+}
+for(let k=0;k<5;k++){let a=x-w*.12-rand()*w*.12,b=h*(.12+rand()*.22);line(a,b,a-4,b-2,colors[4]);line(a,b,a+3,b-3,colors[4])}
+}
+new ResizeObserver(draw).observe(cv)
+const origins=[
+['호북성 · 한수','약초꾼','빠듯함','아버지가 산에서 첫 쑥을 캐 온 날, 한수 강가의 작은 집에서 태어났습니다.'],
+['섬서성 · 화음','농부','가난함','밤새 내린 봄비가 메마른 밭을 적시던 새벽, 첫 울음을 터뜨렸습니다.'],
+['절강성 · 항주','뱃사공','보통','서호에 물안개가 걷힐 무렵, 나루터 끝 작은 집에서 태어났습니다.'],
+['사천성 · 성도','대장장이','넉넉함','당신의 울음소리를 듣고 아버지는 한낮에 대장간 문을 닫았습니다.'],
+['하남성 · 낙양','표사','보통','긴 표행을 마친 아버지가 대문을 열 때, 안방에서 당신의 울음소리가 들렸습니다.']]
+let training=1,selected=1;let scores=[],origin,randomName,randomSex,health,lifeName
+const pick=a=>a[Math.floor(Math.random()*a.length)]
+function identity(){
+lifeName=q('#custom').value.trim()||randomName
+q('#person').textContent=lifeName
+q('#sex').textContent='0세　·　'+((q('#gender').value||randomSex)=='남'?'사내아이':'여자아이')
+q('#setting').textContent=q('#custom').value.trim()||q('#gender').value?'직접 설정':'무작위'
+}
+function roll(){
+ training=1;selected=1;
+scores=Array.from({length:8},()=>20+Math.floor(Math.random()*80));origin=pick(origins.filter(o=>o!==origin))
+randomName=pick([...'유정백진한서강임윤천'])+pick(['서하','운','설','하진','연','소월','이현','도윤','무영','청','유진','하림'])
+randomSex=pick(['남','여']);identity()
+q('#story').textContent=origin[3]
+q('#home').innerHTML=['출생지','부모의 생업','살림살이'].map((a,i)=>'<div class="row"><small>'+a+'</small>'+origin[i]+'</div>').join('')
+q('#traits').innerHTML=['건강','지능','외모'].map((a,i)=>{let v=20+Math.floor(Math.random()*80);scores[i]=v;if(!i)health=v;return '<div class="row"><small>'+a+'</small><div class="meter"><span style="width:'+v+'%"></span></div><span class="num">'+v+'</span></div>'}).join('')
+}
+function birth(){pause();art.classList.remove('infant');art.classList.add('born');q('#date').textContent='천하력 310년 · 3월';q('#place small').textContent='誕 生　·　봄';q('#place h2').textContent='첫 숨';roll()}
+q('#custom').oninput=q('#gender').onchange=identity;q('#roll').onclick=roll
+const arts=[
+['무당심법','심법','心',4,'고른 숨을 따라 기운을 단전에 모은다. 오래 수련할수록 흐트러진 호흡을 빠르게 가다듬는다.','내공 회복','새벽마다 무당심법으로 한 바퀴 운기했다. 처음으로 숨이 끊기지 않았다.'],
+['태극검법','검법','劍',3,'검 끝으로 원을 그려 상대의 힘을 흘린다. 검을 맞대는 순간, 상대가 먼저 내디딘 발을 살핀다.','받아넘기기','태극검법으로 사형의 검을 흘려냈다. 처음으로 열 합을 버텼다.'],
+['팔괘보','보법','步',2,'여덟 방위를 따라 발을 옮겨 상대의 옆을 잡는다. 좁은 곳에서도 몸을 돌릴 틈을 찾는다.','근접 회피','팔괘보를 익히려고 뜰에 돌을 놓았다. 저녁에는 눈을 감고도 길을 찾았다.'],
+['제운종','경공','雲',1,'발끝에 기를 모아 몸을 가볍게 띄운다. 높이 뛰기보다 착지할 때 숨을 고르는 일이 먼저다.','도약과 추격','제운종을 연습하다가 처음으로 돌담 위에 소리 없이 내려섰다.']]
+
+const AX={brave:['대담','신중'],kind:['다정','냉정'],honest:['우직','영악'],curious:['호기심','차분']}
+const AXDESC={대담:'겁 없이 먼저 뛰어드는 아이',신중:'돌다리도 두드려 보고 건너는 아이',다정:'남의 눈물을 그냥 지나치지 못하는 아이',냉정:'제 몫을 먼저 챙길 줄 아는 아이',우직:'거짓말을 할 줄 모르는 아이',영악:'꾀가 많아 어른도 곧잘 속이는 아이',호기심:'무엇이든 왜냐고 묻는 아이',차분:'한자리에 진득하게 앉아 있는 아이'}
+function traits(){let p=s.persona||{};let r=Object.entries(AX).map(([k,[a,b]])=>[p[k]||0,a,b]).filter(([v])=>Math.abs(v)>=3).sort((x,y)=>Math.abs(y[0])-Math.abs(x[0])).map(([v,a,b])=>v>0?a:b);return r.length?r:['무던함']}
+function ok(n){if(!n)return true;return Object.entries(n).every(([k,v])=>AX[k]?(v>0?(s.persona?.[k]||0)>=v:(s.persona?.[k]||0)<=v):k==='int'?s.stats[1]>=v:(s[k]||0)>=v)}
+function tag(n){if(!n)return '';let [k,v]=Object.entries(n)[0];return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물'}[k]||k}
+function fxText(e){let r=[];for(let [k,v] of Object.entries(e||{})){if(k==='p'){for(let [a,n] of Object.entries(v))if(n)r.push(AX[a][n>0?0:1]+(Math.abs(n)>=3?' ▲▲':' ▲'));continue}
+let label={money:'재물',family:'가족 친밀',health:'건강',skill:'무학',qi:'내공',fame:'명성',evil:'악명',knowledge:'학식',heart:'마음',honor:'사문 공헌',pills:'환약'}[k];if(label&&typeof v==='number'&&v)r.push(label+' '+(v>0?'+':'')+fmt(v));if(k==='pet')r.push(v+'와 함께하게 되었다');if(k==='sect')r.push(v+' 입문')}
+return r.join(' · ')}
+
+const stories=[
+[1,2,'돌잡이','첫 돌. 마당에 멍석을 깔고 돌상을 차렸다. 이웃들이 모여들어 웃음소리가 담을 넘는다.\n상 위에는 실타래, 붓, 엽전 꾸러미, 나무 검, 그리고 할머니가 몰래 올려 둔 약초 한 줌이 놓여 있다.\n어머니가 나를 상 앞에 앉히자 모두가 숨을 죽인다. 작은 손이 허공을 휘젓는다.',[
+ ['실타래를 쥔다','“오래 살겠구나!” 할머니가 손뼉을 쳤다. 실타래를 입에 넣으려다 어머니에게 빼앗겨 한참을 울었다.',{health:4,family:2}],
+ ['붓을 쥔다','붓을 쥐고 멍석에 먹물을 찍어 댔다. 아버지가 “우리 집에서 글쟁이가 나겠다”며 껄껄 웃었다.',{knowledge:3,p:{curious:1}}],
+ ['엽전 꾸러미를 쥔다','엽전을 쥐고 놓지 않았다. 억지로 빼려 하자 울음을 터뜨렸다. “이 녀석, 부자 되겠네!” 이웃들이 배를 잡고 웃었다.',{money:100,p:{kind:-1}}],
+ ['나무 검을 쥔다','나무 검을 쥐고 상을 탁 내리쳤다. 떡이 튀어 올랐다. 이웃 노인이 “장차 칼 찬 사람 되겠구먼” 하며 혀를 찼다.',{flag:'dolsword',p:{brave:1}}],
+ ['아무것도 안 쥐고 어머니에게 안긴다','상 위의 물건은 거들떠보지도 않고 어머니 품으로 기어갔다. 어머니가 나를 꼭 안았다. “그래, 엄마가 제일 좋지.”',{family:5,p:{kind:1}}]]],
+[2,4,'첫 장날','어머니 등에 업혀 처음으로 장터에 나왔다.\n엿장수의 가위 소리, 생선 비린내, 처음 보는 얼굴들이 사방에서 밀려온다. 저편에서는 붉은 조끼를 입은 원숭이가 접시를 돌리고, 사람들이 와 하고 웃음을 터뜨린다.\n어머니가 흥정을 하느라 잠시 나를 땅에 내려놓았다.',[
+ ['원숭이에게 아장아장 걸어간다','사람들 다리 사이를 헤치고 맨 앞에 섰다. 원숭이가 내 머리에 접시를 얹자 구경꾼들이 박수를 쳤다. 한참을 찾아 헤맨 어머니가 나를 낚아채 엉덩이를 두드렸다.',{p:{brave:2,curious:1}}],
+ ['어머니 치맛자락을 꼭 붙든다','낯선 소리가 날 때마다 치맛자락에 얼굴을 묻었다. 어머니는 흥정을 마치고 웃으며 나를 다시 업었다. 돌아오는 길, 등에서 잠이 들었다.',{p:{brave:-2},family:2}],
+ ['울고 있는 또래에게 엿을 내민다','손에 쥐고 있던 엿가락을 길 잃은 아이에게 내밀었다. 아이는 울음을 그쳤고, 곧 그 아이의 어머니가 달려왔다. 그 집 아낙은 어머니에게 몇 번이고 고개를 숙였다.',{p:{kind:2},heart:2}],
+ ['엿장수 가위 장단을 흉내 낸다','엿장수 곁에 쪼그리고 앉아 쩔걱쩔걱 장단을 따라 했다. 재미있다며 엿장수가 부러진 엿 조각을 쥐여 주었다. 그날 밤 꿈에서도 가위 소리가 들렸다.',{p:{curious:2}}]]],
+[3,5,'깨진 사발','쨍그랑.\n아버지가 할아버지께 물려받았다며 아끼던 청자 사발이 마루 끝에서 떨어져 세 조각이 났다. 손을 뻗어 만져 보려던 것뿐이었다.\n부엌에서 어머니가 “무슨 소리냐?” 하고 묻는다. 마당 끝에서는 이웃집 고양이가 하품을 하고 있다.',[
+ ['“제가 깼어요.” 하고 말한다','울먹이며 사실대로 말했다. 저녁에 돌아온 아버지는 한참 조각을 내려다보다가 내 머리를 쓰다듬었다. “사발은 다시 구하면 된다. 거짓말은 다시 주워 담을 수가 없지.”',{p:{honest:3},family:3}],
+ ['고양이가 그랬다고 한다','고양이는 그날 저녁 빗자루에 쫓겨 담을 넘었다. 아무도 나를 의심하지 않았다. 다만 그 뒤로 고양이를 볼 때마다 가슴 한구석이 따끔했다.',{p:{honest:-3}}],
+ ['조각을 장독 뒤에 숨긴다','조각을 장독 뒤에 숨기고 시치미를 뗐다. 사흘 뒤 어머니가 장을 푸다 조각을 찾아냈다. 매는 맞지 않았지만 어머니의 한숨이 더 아팠다.',{p:{honest:-1,brave:-1},family:-2}],
+ ['밥풀로 조각을 붙여 본다','몰래 밥풀을 짓이겨 조각을 맞췄다. 금이 간 사발은 물을 붓자마자 다시 벌어졌다. 그 꼴을 본 아버지가 웃음을 참지 못했다. “손재주는 누굴 닮았누.”',{p:{curious:2,honest:1}}]]],
+[3,7,'대문 앞의 누렁이','밤새 비가 내렸다. 아침에 대문을 열자, 흙탕물에 젖은 누렁이 한 마리가 문지방 밑에 웅크리고 있었다.\n왼쪽 앞발을 땅에 딛지 못하고, 갈비뼈가 앙상하게 드러나 있다. 눈이 마주치자 꼬리를 한 번 흔들더니 다시 고개를 떨군다.\n부엌에서 어머니가 “밥 먹어라” 하고 부른다.',[
+ ['누렁이를 집 안으로 데려온다','어머니는 “네가 거둔 목숨이니 네가 돌보거라” 하고 허락했다. 누렁이는 그날부터 내 짚신 위에서 잠을 잤다.',{pet:'누렁이',petAge:4,p:{kind:2,brave:1}}],
+ ['내 밥을 덜어 몰래 가져다준다','밥 반 공기를 들고 나가자 누렁이는 허겁지겁 먹고 내 손등을 핥았다. 해가 중천에 뜰 무렵, 누렁이는 절뚝이며 골목 끝으로 사라졌다.',{p:{kind:1},heart:2}],
+ ['다친 발을 헝겊으로 감싸 준다','어머니 몰래 행주를 찢어 앞발을 묶어 주었다. 누렁이는 낑낑거리면서도 물지 않았다. 사흘 뒤 누렁이가 네 발로 마당을 뛰어다녔다. 그날부터 우리 집 개가 되었다.',{pet:'누렁이',petAge:4,p:{kind:3},heart:3},{kind:2}],
+ ['돌을 던져 쫓아낸다','돌멩이가 옆구리에 맞자 누렁이는 깨갱 소리를 내며 달아났다. 마당이 조용해졌다. 어쩐지 그날 밥은 맛이 없었다.',{p:{kind:-3}}],
+ ['멀찍이 앉아 한참 지켜본다','누렁이가 어디서 왔는지, 왜 발을 저는지 궁금했다. 해 질 녘까지 지켜보니 누렁이는 옆집 담 밑에 묻어 둔 뼈다귀를 파내 갔다. 영리한 녀석이었다.',{p:{curious:2,kind:-1}}]]],
+[4,8,'장터의 만두','장터 모퉁이, 만두 찜통에서 하얀 김이 피어오른다. 심부름 값으로 받은 동전 네 닢을 손에 쥐고 만두 두 개를 샀다.\n돌아서는데, 맨발의 아이 하나가 찜통 옆에 서서 침을 삼키고 있다. 나보다 한 뼘은 작은 아이다. 발등이 얼어서 붉게 터져 있다.\n아이는 내 손에 든 만두에서 눈을 떼지 못한다.',[
+ ['한 개를 나눠 준다','아이는 만두를 두 손으로 받아 들고 한참 냄새만 맡았다. “나중에 꼭 갚을게.” 우리는 새끼손가락을 걸었다. 아이의 손가락은 얼음처럼 차가웠다.',{flag:'bun',p:{kind:2},heart:4}],
+ ['둘 다 아이에게 준다','아이는 놀란 눈으로 나를 보더니 만두 하나를 품에 넣었다. “동생 줄 거야.” 빈손으로 집에 돌아왔지만 발걸음이 가벼웠다. 우리는 새끼손가락을 걸었다.',{flag:'bun',p:{kind:3},heart:5},{kind:2}],
+ ['집에 가져가 식구와 나눈다','따끈한 만두를 식구들과 반씩 나눠 먹었다. 아버지가 “이 녀석이 사 왔어” 하며 자랑했다. 장터의 아이 얼굴은 금세 잊혔다.',{family:4}],
+ ['못 본 척 지나간다','만두를 품에 숨기고 걸음을 재촉했다. 골목을 돌기 전 한 번 뒤를 돌아보았다. 아이는 여전히 찜통 옆에 서 있었다.',{p:{kind:-2}}],
+ ['찜통 주인에게 아이의 일거리를 부탁한다','“이 애가 찜통 불을 봐 드리면 만두 하나 주실래요?” 주인은 껄껄 웃더니 아이에게 부채를 쥐여 주었다. 아이는 그날 만두 세 개를 벌었다. 우리는 새끼손가락을 걸었다.',{flag:'bun',p:{kind:1,curious:1},heart:3},{int:55}]]],
+[4,9,'불어난 개울','사흘 내린 비에 개울물이 허리춤까지 불었다. 징검다리 돌은 절반이 물에 잠겨 꼭대기만 겨우 보인다.\n“저쪽 둑에 산딸기 엄청 많대!” 동네 대장인 석이가 먼저 첫 돌에 올라섰다. 아이들이 하나둘 뒤를 따른다.\n석이가 돌아보며 소리친다. “너도 올 거지? 겁쟁이 아니면.”',[
+ ['맨 앞에서 건넌다','석이를 앞질러 돌을 뛰어넘었다. 마지막 돌에서 미끄러져 무릎이 까졌지만, 둑에 먼저 닿은 건 나였다. 그날부터 아이들이 나를 다르게 보았다.',{p:{brave:3},health:-3}],
+ ['“난 안 갈래.” 하고 돌아선다','“겁쟁이!” 놀림이 등에 꽂혔다. 그날 저녁, 막내 돌쇠가 개울에 휩쓸려 떠내려가다 겨우 건져졌다는 소식을 들었다.',{p:{brave:-2,honest:1}}],
+ ['아이들을 말리며 어른을 부른다','“물살이 세단 말이야!” 아이들을 붙잡고 소리쳤다. 빨래하던 아낙들이 달려와 아이들을 둑으로 끌어냈다. 석이는 나를 노려봤지만, 석이 어머니는 내게 떡을 주었다.',{p:{kind:2,brave:1}}],
+ ['물살과 돌을 한참 살펴본다','물살이 약한 쪽 돌만 골라 세어 보았다. 하류 쪽으로 돌 다섯 개를 건너뛰면 물이 얕은 곳이 있었다. 아이들은 내가 찾은 길로 무사히 건넜다.',{p:{curious:2},knowledge:2},{curious:2}]]],
+[5,10,'담 너머의 글','서당 담장 너머로 아이들의 글 읽는 소리가 흘러나온다. “하늘 천, 따 지, 검을 현, 누를 황…….”\n우리 집 형편으로는 서당에 다닐 수 없다. 그래도 나무 그늘에 쪼그려 앉아 그 소리를 따라 입을 달싹이는 것이 요즘의 낙이다.\n오늘은 담장 위로 훈장 어른의 수염 난 얼굴이 불쑥 나타났다. “거기 누구냐?”',[
+ ['일어나 공손히 절한다','“글이 너무 듣기 좋아서요.” 훈장은 한참 나를 내려다보더니 “마당 청소를 하면 귀퉁이 자리를 내주마” 하였다. 내가 처음 배운 글자는 마음 심(心)이었다.',{knowledge:8,p:{honest:2}}],
+ ['줄행랑을 친다','뒤도 안 보고 달아났다. 그 뒤로 서당 앞을 지날 때면 고개를 숙였다. 그래도 하늘 천 따 지는 잊히지 않았다.',{p:{brave:-2},knowledge:1}],
+ ['들은 글을 그 자리에서 외워 보인다','“하늘 천, 따 지, 검을 현, 누를 황, 집 우, 집 주…….” 훈장의 눈이 동그래졌다. 그날 저녁 훈장이 우리 집을 찾아와 아버지와 오래 이야기를 나누었다. 이튿날부터 나는 서당에 다녔다.',{knowledge:14,p:{curious:2},fame:1},{int:60}],
+ ['글값 대신 물을 길어 드리겠다고 한다','“글값 대신 물을 길어 드릴게요.” 훈장은 웃으며 물지게를 맡겼다. 매일 아침 물을 길으며 엿들은 글이 쌓였다. 철마다 훈장은 동전 꾸러미도 쥐여 주었다.',{money:310,knowledge:4,p:{kind:1}}]]],
+[5,11,'참외밭','한여름 땡볕. 동무 칠복이가 담장 너머를 가리키며 속삭인다.\n“저 집 참외 봐라. 노랗게 다 익었어. 주인 영감은 낮잠 잔다더라.”\n담장 틈새로 보니 줄기마다 손바닥만 한 참외가 주렁주렁 달렸다. 목이 바짝 탄다.',[
+ ['담을 넘어 참외를 딴다','참외 세 개를 품에 안고 담을 넘었다. 개울가에서 칠복이와 나눠 먹은 참외는 꿀처럼 달았다. 밭고랑에 짚신 자국이 남은 줄은 몰랐다.',{flag:'melon',p:{honest:-2,brave:2},evil:1}],
+ ['망만 봐 준다','칠복이가 참외를 따는 동안 길목에 서서 망을 봤다. 손에는 아무것도 묻히지 않았지만, 칠복이가 건네준 참외 반쪽은 받아 먹었다.',{p:{honest:-1,brave:-1}}],
+ ['칠복이를 말린다','“걸리면 너희 아버지한테 경치는 거 알지?” 칠복이는 투덜대며 돌아섰다. 그날 저녁, 다른 아이들이 참외 서리를 하다 붙잡혔다는 소문이 돌았다.',{p:{honest:2}}],
+ ['주인 영감을 깨워 일손을 청한다','“참외 따는 거 도와드리면 하나만 주실래요?” 영감은 눈을 비비더니 바구니를 던져 주었다. 해 질 녘까지 참외를 따고, 품삯에 참외 두 개를 얻었다.',{money:180,p:{honest:2,brave:1}},{brave:1}]]],
+[6,16,'흙 묻은 짚신','참외밭 주인 영감이 우리 집 마당에 들어섰다. 손에는 흙 묻은 짚신 한 짝이 들려 있다. 여름 내내 찾던 내 짚신이다.\n“이 집 아이 것이 맞지요?”\n아버지의 얼굴이 굳어 간다. 영감은 나를 똑바로 바라본다.',[
+ ['무릎 꿇고 사과한다','“제가 땄어요. 잘못했어요.” 영감은 혀를 차더니 “올여름 밭일로 갚아라” 하였다. 여름 내내 밭을 매며, 참외 한 개를 키우는 데 얼마나 많은 땀이 드는지 알았다.',{fame:2,p:{honest:3}}],
+ ['칠복이가 시켰다고 한다','반은 사실이었다. 칠복이네 집에서 밤새 회초리 소리가 났다. 이튿날부터 칠복이는 나와 눈을 마주치지 않았다.',{p:{honest:-1,kind:-2},heart:-3}],
+ ['끝까지 잡아뗀다','“제 것이 아니에요.” 영감은 말없이 짚신을 내려놓고 돌아갔다. 아버지가 영감을 따라가 참외 값을 치렀다. 그날 밤 아버지는 아무 말도 하지 않았다.',{family:-7,p:{honest:-3}}],
+ ['모아 둔 돈으로 갚겠다고 한다','동전 주머니를 통째로 내밀었다. 영감은 주머니를 열어 보지도 않고 돌려주었다. “그 마음이면 됐다. 내년에는 먼저 물어보고 따거라.”',{p:{honest:2,kind:1},fame:1}]],()=>s.flags.includes('melon')],
+[6,10,'어머니의 열병','한밤중, 끙끙 앓는 소리에 잠이 깼다. 어머니의 이마가 불덩이 같다. 아버지는 장삿길에 나서 사흘째 돌아오지 않았다.\n의원 댁은 고개 너머 십 리. 달도 없는 밤이고, 고갯길에는 늑대가 나온다는 말이 있다.\n어머니가 잠꼬대처럼 내 이름을 부른다.',[
+ ['횃불을 들고 고개를 넘는다','숨이 턱까지 차도록 달렸다. 덤불 속에서 무언가 번뜩였지만 멈추지 않았다. 새벽녘 의원과 함께 돌아왔을 때, 어머니는 내 얼굴을 보고 울었다.',{p:{brave:3,kind:1},family:6,health:-2}],
+ ['밤새 물수건을 갈아 드린다','우물물을 길어 와 밤새 수건을 갈았다. 닭이 울 무렵 열이 조금 내렸다. 어머니는 오래도록 그 밤 이야기를 했다.',{p:{kind:3},family:5}],
+ ['옆집 아저씨를 깨운다','옆집 문을 두드려 아저씨를 깨웠다. 아저씨가 나귀를 타고 의원을 데려왔다. 혼자서 해내지 못한 것이 조금 분했지만, 어머니는 무사했다.',{p:{brave:-1,honest:1},family:3}],
+ ['할머니가 쓰던 버드나무 껍질을 달인다','언젠가 할머니가 열 내리는 데 쓰던 버드나무 껍질이 생각났다. 쓴 물을 끓여 어머니 입에 흘려 넣었다. 아침에 온 의원이 “누가 이걸 알려 줬느냐”고 물었다.',{p:{curious:2,kind:1},family:5,knowledge:3},{curious:2}]]],
+[6,11,'서당 뒷마당','서당 뒷마당. 덩치 큰 만석이가 코흘리개 순돌이의 붓을 빼앗아 두 동강을 냈다.\n“천한 집 놈이 무슨 글이냐.”\n순돌이는 입술을 깨물고 울음을 참는다. 아이들은 모두 못 본 척 먼 산만 바라본다. 만석이 아버지는 이 고을 좌수다.',[
+ ['만석이 앞을 막아선다','“붓 물어내.” 만석이의 주먹이 날아왔다. 코피가 터졌지만 물러서지 않았다. 결국 만석이가 먼저 침을 뱉고 돌아섰다. 순돌이는 그날부터 내 그림자처럼 따라다녔다.',{p:{brave:3,kind:1},health:-3,heart:3}],
+ ['훈장 어른께 알린다','훈장은 만석이에게 회초리를 들었다. 하지만 그날 하굣길, 만석이 패거리가 골목에서 나를 기다리고 있었다.',{p:{honest:2,brave:-1},health:-2}],
+ ['나중에 순돌이에게 내 붓을 준다','아이들이 다 돌아간 뒤, 내 붓을 순돌이 손에 쥐여 주었다. “난 또 있어.” 사실 하나뿐인 붓이었다.',{p:{kind:2,brave:-1}}],
+ ['만석이 편에 서서 웃는다','다른 아이들을 따라 웃었다. 만석이가 내 어깨를 툭 치며 “너 제법이다” 했다. 그 뒤로 만석이네 집에서 떡을 얻어먹는 일이 잦았다.',{p:{kind:-3,honest:-1},money:50}],
+ ['만석이 비단신을 몰래 우물에 빠뜨린다','아무도 모르게 만석이의 비단신 한 짝을 우물에 던졌다. 만석이는 맨발로 집에 가며 엉엉 울었다. 순돌이만 나를 보며 몰래 웃었다.',{p:{honest:-2,brave:1,kind:1}},{honest:-2}]]],
+[7,11,'떠돌이 이야기꾼','주막 앞 평상에 떠돌이 이야기꾼이 자리를 폈다. 부채를 탁 펼치자 동네 아이들이 우르르 몰려든다.\n“천하제일검이 화산 꼭대기에서 마교 교주와 마주 섰으니, 칼끝에서 매화가 피어올라…….”\n해가 서산에 걸렸다. 저녁 짓는 연기가 오르고, 어머니가 기다릴 시간이다.',[
+ ['끝까지 듣는다','이야기는 별이 뜰 때까지 이어졌다. 어머니께 혼쭐이 났지만, 그날 밤 꿈속에서 나는 매화를 피우는 검객이었다.',{p:{curious:2,honest:-1},family:-2,flag:'tale'}],
+ ['아쉽지만 집으로 달려간다','중간에 일어서며 몇 번이고 돌아보았다. 저녁상 앞에서 아버지가 “오늘은 웬일로 일찍 왔느냐” 하며 반찬을 밀어 주었다.',{p:{honest:1,curious:-1},family:3}],
+ ['“정말이에요?” 하고 묻는다','이야기꾼은 부채를 접고 나를 빤히 보았다. “반은 거짓이고 반은 참이지. 어느 반이 참인지는 네가 직접 가서 보거라.” 그 말이 오래 귓가에 남았다.',{p:{curious:3,brave:1},flag:'tale'}],
+ ['나뭇가지로 검법을 흉내 낸다','이야기에 맞춰 나뭇가지를 휘둘렀다. 아이들이 깔깔 웃었고, 이야기꾼이 “제법 자세가 나오는구나” 하였다. 그날부터 나뭇가지는 내 검이 되었다.',{p:{brave:2},flag:'tale'}]]],
+[7,11,'첫 품삯','장터 포목점에서 하루 종일 비단 두루마리를 날랐다. 해 질 녘, 주인이 손바닥에 동전 서른 닢을 떨어뜨렸다.\n태어나 처음 번 돈이다. 손바닥이 묵직하다.\n엿장수의 가위 소리가 들리고, 저 앞에서는 늘 빈손으로 다니는 동무 덕구가 쭈뼛거린다.',[
+ ['어머니께 몽땅 드린다','어머니는 동전을 세다 말고 앞치마로 눈가를 훔쳤다. 그날 저녁상에 고깃국이 올라왔다.',{p:{kind:2},family:5}],
+ ['엿을 실컷 사 먹는다','입 안 가득 엿을 물고 집에 갔다. 이가 욱신거렸지만 세상을 다 가진 것 같았다.',{health:-1,heart:3}],
+ ['항아리에 모아 둔다','부엌 뒤 빈 항아리에 동전을 넣고 뚜껑을 덮었다. 그해 겨울, 항아리는 제법 묵직해졌다.',{money:200,p:{curious:-1}}],
+ ['덕구와 반씩 나눈다','“너 반 가져.” 덕구는 한참 망설이다 받았다. 이튿날 덕구는 자기 어머니가 쑨 묵을 한 사발 들고 왔다.',{p:{kind:2},heart:4}],
+ ['몇 닢 빼고 적게 받았다고 한다','“스무 닢밖에 안 주시던데요.” 어머니는 의심하지 않았다. 열 닢이 든 주머니가 허리춤에서 쩔렁거렸다.',{p:{honest:-3},money:10}]]],
+[8,13,'떠나는 사범','뒷산 오두막에 사는 외팔이 노인은 매일 새벽 소나무 아래서 이상한 춤을 춘다. 마을 사람들은 미친 노인이라 했지만, 나는 그 춤이 검의 궤적이라는 걸 안다.\n오늘 아침 오두막에 가 보니 노인이 짐을 꾸리고 있었다.\n“오늘 밤 산을 떠난다. 네가 매일 숨어서 보던 건 알고 있었다.”',[
+ ['무릎 꿇고 가르침을 청한다','노인은 오래 나를 내려다보더니 한숨을 쉬었다. “하룻밤뿐이다.” 달빛 아래서 첫 구결을 외웠다. 새벽이 오기 전, 노인은 사라졌다.',{skill:4,master:true,p:{brave:1}}],
+ ['“다음에 꼭 다시 뵈어요.”','노인은 껄껄 웃으며 지팡이로 내 이마를 톡 쳤다. “인연이 있으면 다시 보겠지.” 그 소리가 오래도록 귓가에 맴돌았다.',{flag:'wait',p:{honest:1}}],
+ ['떠나지 말라고 매달린다','노인의 소매를 붙잡고 울었다. 노인은 떠나는 날을 사흘 늦추었다. 그 사흘 동안 숨 쉬는 법을 배웠다.',{qi:2,flag:'wait',p:{kind:1,brave:-1}}],
+ ['왜 팔을 잃었는지 묻는다','노인은 잠시 말이 없었다. “욕심이 많았지. 한 칼만 더 빠르면 된다고 생각했어.” 그날 들은 이야기는 어떤 구결보다 오래 남았다.',{p:{curious:2},flag:'wait',heart:3},{curious:2}],
+ ['짐을 고개까지 들어 드린다','말없이 노인의 봇짐을 메고 고개까지 따라갔다. 헤어지며 노인이 낡은 책 한 권을 내 품에 넣었다. “글을 깨치면 읽어 보거라.”',{knowledge:5,flag:'wait',p:{kind:2}},{kind:3}]]],
+[10,19,'깊은 산의 약초','나무를 하러 깊은 산에 들었다가 길을 잃었다. 해가 기울 무렵, 햇살도 닿지 않는 바위틈에서 이상한 열매를 발견했다.\n손톱만 한 열매가 핏방울처럼 붉고, 주변 풀들이 모두 그쪽으로 고개를 숙이고 있다. 열매에서 은은한 온기가 느껴진다.\n멀리서 짐승 울음소리가 들린다.',[
+ ['그 자리에서 삼킨다','열매가 혀에 닿자마자 녹아내렸다. 배 속에서 불덩이가 치솟아 밤새 바위를 끌어안고 뒹굴었다. 새벽, 몸이 깃털처럼 가벼웠다.',{qi:5,health:-4,p:{brave:1}}],
+ ['약방에 가져가 판다','의원은 열매를 보자마자 손을 떨었다. “이걸 어디서……. 백 년에 한 번 맺힌다는 혈영과다.” 의원은 은자 두 냥을 내주었다.',{money:2000}],
+ ['부모님께 드린다','열매를 달인 물을 아버지께 드렸다. 이듬해 봄, 아버지는 몇 해 만에 지팡이 없이 산에 올랐다.',{family:8,p:{kind:2}}],
+ ['그대로 두고 표식을 남긴다','열매는 그대로 두고 나무마다 칼자국을 냈다. 이듬해 다시 찾았을 때 바위틈은 비어 있었다. 대신 눈처럼 흰 털 몇 가닥이 남아 있었다.',{p:{curious:2,brave:-1},flag:'redfruit'}]]],
+[16,32,'오래된 약속','객잔에서 국수를 먹는데 어깨가 떡 벌어진 표사 하나가 맞은편에 앉았다. 허리에 찬 칼이 예사롭지 않다.\n그가 말없이 보자기를 풀었다. 김이 오르는 만두 하나.\n“나중에 꼭 갚는다고 했잖아.” 장터 찜통 옆에서 발을 동동 구르던 그 아이였다.',[
+ ['그를 따라 표국으로 간다','그는 이제 표국의 부표두였다. “내 칼은 다 네 만두 덕이다.” 그날부터 석 달간 표국의 검을 배웠다.',{skill:7,fame:2}],
+ ['식구에게 소개한다','어머니는 그를 알아보지 못했지만, 그가 큰절을 올리자 눈시울을 붉혔다. 두 집안은 명절마다 오가는 사이가 되었다.',{family:7}],
+ ['만두를 반으로 나눈다','만두를 반으로 갈라 그에게 내밀었다. 그가 크게 웃었다. 밤새 술잔을 기울이며 지난 세월을 이야기했다.',{heart:6,p:{kind:1}}],
+ ['표국 일거리를 부탁한다','“마침 사람이 필요했어.” 그는 품삯이 두둑한 호송 일을 맡겨 주었다.',{money:1500,fame:1}]],()=>s.flags.includes('bun')],
+[14,30,'다시 찾은 사범','비 오는 장날, 처마 밑에서 비를 긋고 있는데 낯익은 지팡이 소리가 들렸다. 탁, 탁, 탁. 세 번 짚고 한 번 쉬는 소리.\n고개를 들자 외팔이 노인이 서 있었다. 수염이 더 하얘졌지만 눈빛은 그대로다.\n“그새 많이 컸구나. 아직 내 춤을 기억하느냐?”',[
+ ['그를 따라 산에 오른다','노인은 무당산 아래 작은 도관으로 나를 데려갔다. 늦은 입문이었지만 사형들이 반갑게 맞았다.',{sect:'무당파'}],
+ ['차를 올리며 옛이야기를 청한다','객잔 방에서 밤새 차를 끓였다. 노인은 젊은 날의 강호를 이야기했고, 나는 그 이야기를 가슴에 새겼다.',{heart:5,knowledge:3}],
+ ['기억하는 동작을 펼쳐 보인다','빗속에서 어린 날 훔쳐본 동작을 펼쳐 보였다. 노인의 눈이 가늘어졌다. “틀린 데가 여섯 군데. 고쳐 주마.”',{skill:5,master:true},{brave:2}],
+ ['이미 늦었다며 고개를 젓는다','노인은 고개를 끄덕였다. “그것도 길이지.” 그는 빗속으로 사라졌다. 그날 밤 조금 후회했다.',{p:{brave:-1}}]],()=>s.flags.includes('wait')&&!s.sect],
+[13,65,'칼자국','수련을 마치고 돌아오니 사부가 툇마루에 앉아 검을 닦고 있었다. 검신 한가운데 깊은 흠이 패여 있다. 어제까지는 없던 것이다.\n사부의 옷소매에 마른 피가 묻어 있다. 사부는 아무 말도 하지 않는다.',[
+ ['검을 대장간에 맡긴다','모아 둔 돈을 털어 검을 고쳤다. 다음 날, 사부가 그 검을 내게 건넸다. “이제 네 것이다. 나는 더 들 일이 없다.”',{money:-800,weapon:1}],
+ ['까닭을 묻는다','사부는 한참 만에 입을 열었다. “옛 원수를 만났다. 졌다.” 그날 처음으로 지는 법을 배웠다. 지고도 사는 법을.',{skill:3,p:{curious:1}}],
+ ['피 냄새를 따라가 본다','사부 몰래 핏자국을 따라갔다. 숲속 공터에 낯선 검객이 쓰러져 있었다. 사부는 지지 않았던 것이다.',{fame:2,p:{brave:2}},{brave:3}],
+ ['조용히 약을 달여 드린다','묻지 않고 약을 달였다. 사부는 약사발을 받아 들고 오래 김만 바라보았다. “넌 좋은 제자다.”',{honor:3,p:{kind:2}}]],()=>s.master],
+[13,70,'금지된 서고','자정. 사형 하나가 경장각 뒷문에서 나오다 나와 눈이 마주쳤다. 그의 품이 불룩하다.\n“쉿. 금서다. 장문인만 보는 거래.” 그가 꺼낸 낡은 비급에서 쇠비린내 같은 피 냄새가 난다. 표지에는 ‘역혈’ 두 글자.\n“같이 볼래? 둘이면 덜 무섭잖아.”',[
+ ['함께 읽는다','첫 장을 넘기자 글자가 뱀처럼 꿈틀거렸다. 구결을 따라 운기하자 기운이 거꾸로 치솟았다. 겨우 다스렸지만, 무언가 몸 안에 남았다.',{qi:9,health:-7,flag:'secret',p:{curious:2}}],
+ ['사부에게 알린다','사형은 사문에서 쫓겨났다. 장문인은 나를 불러 “경계를 아는 자”라 칭찬했지만, 사형들의 눈빛이 달라졌다.',{honor:5,p:{honest:2,kind:-1}}],
+ ['사형을 설득해 돌려놓게 한다','“들키면 파문이에요.” 밤새 설득했다. 새벽녘 사형은 비급을 제자리에 꽂고 내게 고개를 숙였다.',{honor:2,heart:3,p:{kind:2}},{kind:2}],
+ ['몰래 몇 장만 베껴 둔다','사형이 잠든 사이 첫 세 장을 베꼈다. 위험한 줄 알지만, 언젠가 쓸모가 있으리라.',{qi:3,flag:'secret',p:{honest:-2}},{honest:-2}]],()=>s.sect],
+[17,80,'심마','그날 밤 읽은 구결이 자꾸 거꾸로 떠오른다. 운기할 때마다 단전이 뒤틀리고, 눈을 감으면 피 냄새가 난다.\n어젯밤에는 꿈속에서 누군가 속삭였다. “조금만 더 가면 된다. 조금만.”\n아침에 일어나 보니 손톱 밑에 피가 맺혀 있었다.',[
+ ['운기를 멈추고 기운을 흩는다','석 달 동안 운기를 끊었다. 쌓아 둔 내공이 빠져나갔지만 피 냄새는 사라졌다.',{qi:-4}],
+ ['의원을 찾는다','늙은 의원은 맥을 짚더니 혀를 찼다. 침을 마흔아홉 대 맞고, 한 달간 쓴 약을 마셨다.',{money:-1100,health:6}],
+ ['속삭임을 따라 끝까지 간다','눈을 감고 그 목소리를 따랐다. 단전이 찢어지는 듯하더니, 갑자기 고요해졌다. 몸 안에 낯선 힘이 똬리를 틀었다.',{qi:12,health:-15,evil:3,p:{brave:2}},{brave:4}],
+ ['사부에게 모든 것을 털어놓는다','사부는 노했지만 사흘 밤낮 내 등에 손을 얹고 기운을 바로잡아 주었다.',{health:4,honor:-2,p:{honest:2}},{honest:2}]],()=>s.flags.includes('secret')],
+[14,95,'대숲의 결투','바람이 멎었다. 대숲 사이로 난 오솔길 한가운데 검은 옷의 검객이 서 있다. 삿갓 아래로 얼굴은 보이지 않고, 칼자루를 쥔 손가락에 굳은살이 두껍다.\n“네 걸음걸이에서 검 냄새가 나는군. 한 수 겨뤄 보자.”\n대나무 잎이 하나 떨어진다. 그가 노리는 건 비무인가, 목숨인가.',[
+ ['검을 뽑는다','칼집에서 검이 미끄러져 나왔다. 대숲이 숨을 죽였다.',{fight:28}],
+ ['길을 돌아간다','등 뒤에서 낮은 웃음소리가 들렸다. 먼 길을 돌아 해가 지고서야 마을에 닿았다.',{health:-2}],
+ ['이름을 묻는다','“이름은 이긴 자만 묻는 법이다.” 그가 칼자루에서 손을 뗐다. “다음에 보자.” 그는 대숲으로 사라졌다.',{p:{curious:1}},{curious:2}],
+ ['가진 돈을 내놓는다','검객은 돈주머니를 보지도 않았다. “겁쟁이의 돈은 필요 없다.” 그가 지나간 자리에 대나무 하나가 비스듬히 잘려 있었다.',{p:{brave:-2}}],
+ ['검을 뽑지 않고 기세로 맞선다','그의 눈을 똑바로 마주 보았다. 한참 뒤 그가 먼저 칼을 내렸다. “재미있는 놈이군.”',{fame:3,p:{brave:2}},{qi:20}]]],
+[18,48,'비가 그친 저녁','소나기가 그친 저녁, 젖은 돌담길을 둘이서 걸었다. 어릴 적부터 알던 사이다. 물웅덩이마다 노을이 비친다.\n갈림길에서 그가 걸음을 멈췄다. 한참 땅만 보다가 입을 연다.\n“남은 길도…… 같이 걸을래?”',[
+ ['손을 잡는다','작은 마당에서 절을 올렸다. 동네 아낙들이 국수를 삶고, 아이들이 잔칫상 밑을 맴돌았다.',{married:true,family:14}],
+ ['벗으로 남자고 한다','그는 웃으며 고개를 끄덕였다. 눈가가 젖은 건 빗물 때문이었을 것이다. 서로의 앞날을 빌어 주었다.',{heart:3}],
+ ['삼 년만 기다려 달라 한다','“아직 이룰 것이 있어. 삼 년만 기다려 줘.” 그는 대답 대신 손수건을 내 손에 쥐여 주었다.',{flag:'promise',p:{brave:1},heart:2}],
+ ['대답 없이 뒤돌아선다','등 뒤로 웅덩이를 밟는 소리가 멀어졌다. 그 뒤로 그를 다시 보지 못했다.',{p:{kind:-2},heart:-4}]],()=>!s.married],
+[19,90,'봄날의 나들이','배우자가 오랜만에 먼 산을 보고 싶다고 한다. 진달래가 한창이라는 소문이 들려온다.\n하지만 이번 달에는 밀린 일이 산더미다. 이틀만 자리를 비워도 손해가 크다.\n“괜찮아, 다음에 가면 되지.” 배우자가 웃지만, 그 웃음이 조금 쓸쓸하다.',[
+ ['함께 떠난다','진달래 꽃잎을 따서 책갈피에 눌러 두었다. 몇십 년이 지나도 그 책을 펼치면 분홍빛이 묻어났다.',{family:10,money:-300}],
+ ['일을 택한다','밤늦게 돌아오니 배우자는 먼저 잠들어 있었다. 머리맡에 진달래 한 가지가 꽂혀 있었다.',{money:800,family:-4}],
+ ['뒷산이라도 함께 오른다','먼 산은 못 갔지만, 뒷산 바위에 앉아 도시락을 나눠 먹었다. “여기도 좋네.”',{family:6,p:{kind:1}}],
+ ['밤을 새워 일을 끝내고 따라간다','이틀 밤을 새워 일을 끝냈다. 산길에서 꾸벅꾸벅 졸았지만, 배우자는 내 어깨에 기대 웃었다.',{family:8,health:-3}]],()=>s.married],
+[25,100,'작은 손','아이가 나무 검을 질질 끌고 와 내 앞에 섰다. 손바닥에 물집이 잡혀 있다. 몰래 마당에서 혼자 휘두른 모양이다.\n“나도 배울 수 있어요?”\n아이의 눈이 반짝인다. 내가 처음 검을 잡던 날이 떠오른다.',[
+ ['직접 가르친다','첫 자세부터 다시 익혔다. 아이를 가르치며 내가 놓쳤던 것들이 보였다.',{skill:6,family:5}],
+ ['서당에 보낸다','“검보다 붓이 먼저다.” 아이는 입을 삐죽였지만, 몇 해 뒤 반듯한 글씨로 편지를 보내왔다.',{money:-500,family:4}],
+ ['물집부터 치료해 준다','아이 손에 약을 발라 주며 말했다. “아픈 걸 참는 게 강한 게 아니다.” 아이는 그 말을 오래 기억했다.',{family:6,p:{kind:1}}],
+ ['검의 무게를 먼저 알려 준다','아이에게 진검을 쥐여 주었다. 아이는 들지도 못하고 주저앉았다. “이 무게를 견딜 자신이 생기면 오너라.”',{family:2,p:{kind:-1}},{skill:30}]],()=>s.child],
+[42,130,'빈 의자','오래된 벗의 부고가 왔다. 지난봄 “다음 판에는 꼭 이긴다”며 웃던 얼굴이 아직 선하다.\n그의 집 사랑방에는 바둑판이 그대로 놓여 있다고 한다. 백이 세 집 앞선 채로 멈춘 판.\n상가는 사흘 길이다.',[
+ ['사흘 길을 달려 상을 치른다','유족의 손을 잡고 밤새 빈소를 지켰다. 그의 아들이 “아버지가 늘 당신 이야기를 했다”며 울었다.',{fame:5,money:-500}],
+ ['홀로 추모한다','마당에 바둑판을 펴고 그가 둘 자리에 흑돌 하나를 놓았다. 대국은 영원히 미완으로 남았다.',{heart:5}],
+ ['그 판을 끝까지 둔다','빈소에서 그 바둑판을 마주했다. 그의 수를 헤아려 흑과 백을 번갈아 두었다. 결국 반 집 차이로 그가 이겼다. 웃음이 났다.',{heart:6,knowledge:2},{int:60}],
+ ['유족에게 부의를 넉넉히 보낸다','가지는 못했지만 은자를 넉넉히 보냈다. 몇 해 뒤, 그의 손자가 서당을 마쳤다는 편지가 왔다.',{money:-1500,fame:3,p:{kind:1}},{money:1500}]]],
+[55,145,'새로운 제자','비 오는 날에도 그 아이는 우리 집 마당을 쓸고 있었다. 벌써 한 달째다. 아무도 시키지 않았다.\n오늘은 빗자루를 세워 두고 마당 한가운데 무릎을 꿇었다. 빗물이 아이의 어깨를 적신다.\n“제자로 받아 주십시오.”',[
+ ['제자로 받는다','처음 배운 초식부터 물려주었다. 내 사부가 내게 했던 말을 그대로 했다.',{student:true,fame:8}],
+ ['다른 사부를 소개한다','“나보다 나은 스승이 있다.” 소개장을 써 주었다. 아이는 세 번 절하고 떠났다.',{heart:2}],
+ ['사흘 더 비를 맞게 한다','사흘 밤낮을 지켜보았다. 아이는 쓰러지기 직전까지 버텼다. 나흘째 아침, 문을 열어 주었다.',{student:true,fame:5,p:{kind:-1}}],
+ ['따뜻한 국부터 먹인다','아이를 방으로 들여 국을 먹였다. 아이는 국그릇을 붙잡고 울었다. 무공보다 밥이 먼저였다.',{student:true,fame:6,p:{kind:2}},{kind:3}]],()=>s.skill>30],
+[65,145,'오래된 무릎','계단이 부쩍 길게 느껴진다. 아침마다 무릎에서 마른 나뭇가지 부러지는 소리가 난다.\n젊을 때는 단숨에 오르던 뒷산이 이제는 하루 일이다. 거울 속 얼굴이 아버지를 닮아 간다.',[
+ ['온천에서 요양한다','온천에서 겨울을 보냈다. 김 서린 물속에서 젊은 날을 생각했다.',{money:-1500,health:12}],
+ ['지팡이를 깎는다','뒷산 대추나무 가지로 지팡이를 깎았다. 나무 향이 은은했다.',{heart:6}],
+ ['그래도 매일 걷는다','매일 아침 뒷산을 올랐다. 무릎은 아팠지만 다리는 단단해졌다.',{health:5,p:{brave:1}}],
+ ['기운을 무릎으로 돌린다','단전의 기운을 무릎으로 보냈다. 묵은 통증이 실처럼 풀려 나갔다.',{health:9},{qi:30}]]]
+]
+// [제목, 장면, 돕기, 돕기 결과, 악행, 악행 결과, 성품 선택지, 결과, 조건, 재회 제목, 재회 장면, 성품 선택지 추가 효과]
+const matters=[
+['부러진 수레바퀴','비탈길에서 상단의 수레가 기울었다. 바퀴살이 부러져 짐칸이 옆으로 쏠렸고, 소금 자루가 하나둘 진흙탕에 떨어진다.\n수레를 몰던 소녀가 혼자 자루를 끌어올리려 애쓰지만 역부족이다. 빗줄기가 굵어지고 있다. 소금이 녹기 전에 옮겨야 한다.','수레를 함께 밀어 준다','어깨로 짐칸을 받치고 소녀와 함께 비탈을 올랐다. 소녀는 젖은 장부를 펼쳐 내 이름을 또박또박 적었다.','마른 소금 자루를 빼돌린다','소녀가 바퀴를 고치는 사이 마른 자루 둘을 짊어지고 숲으로 들어갔다. 장터에서 제값을 받았다.','부러진 바퀴살을 나무로 덧댄다','참나무 가지를 쳐서 바퀴살에 덧대고 칡넝쿨로 묶었다. 소녀가 눈을 동그랗게 떴다. “이런 건 어디서 배웠어요?”',{curious:2},'상단의 초청','상단의 깃발을 단 마차가 집 앞에 섰다. 마차에서 내린 여인이 웃었다. “그때 비탈에서 수레를 밀어 주셨죠.” 소녀는 이제 상단의 행수가 되어 있었다.',{}],
+['잃어버린 인장','나루터 진흙 속에서 반짝이는 것을 주웠다. 손바닥만 한 옥인(玉印)이다. 밑면에 고을 이름과 관직이 새겨져 있다.\n나루의 뱃사공이 힐끗 보더니 속삭인다. “요새 그거 찾는다고 관아가 발칵 뒤집혔다던데. 암시장에 가져가면 집 한 채 값은 받을걸.”','관아에 돌려준다','아전이 옥인을 받아 들고 두 손을 모아 절했다. “이게 없었으면 내 목이 날아갔을 거요.” 그의 손이 떨리고 있었다.','암시장에 판다','골목 깊은 곳 전당포 주인이 옥인을 등불에 비춰 보더니 값을 불렀다. 묵직한 돈주머니를 받았다.','주인을 직접 찾아가 사정을 듣는다','수소문 끝에 옥인을 잃은 늙은 아전을 찾았다. 그는 누명을 쓰고 옥에 갇히기 직전이었다. 옥인을 내밀자 그는 말없이 내 손을 오래 잡았다.',{kind:2},'옥인의 주인','늙은 아전이 지팡이를 짚고 찾아왔다. 은퇴하는 날이라 했다. “그때 그 옥인이 없었으면 나는 억울하게 죽었을 거요. 이제야 그 이야기를 하는구려.”',{}],
+['서리 맞은 약밭','이른 서리가 내린 아침, 고을 의원의 약밭이 하얗게 얼어붙었다. 십 년을 키운 인삼과 당귀가 축 늘어져 있다.\n의원은 밭두렁에 주저앉아 넋을 놓고 있다. “올겨울 고을에 돌림병이 돌면 이제 무엇으로…….”\n아직 뿌리까지는 얼지 않은 것 같다.','밤새 뿌리를 옮겨 심는다','횃불을 밝히고 밤새 흙을 헤집어 뿌리를 볏짚 덮은 움막으로 옮겼다. 손톱 밑이 까매졌다. 새벽녘 의원이 따끈한 생강차를 내왔다.','멀쩡한 뿌리를 몰래 챙긴다','의원이 넋을 놓은 사이 멀쩡한 인삼 뿌리를 골라 품에 넣었다. 약재상은 좋은 값을 쳐주었다.','왕겨를 태워 연기를 피운다','어디선가 들은 이야기가 떠올랐다. 밭 둘레에 왕겨를 쌓아 불을 붙이자 연기가 이불처럼 밭을 덮었다. 이튿날 서리는 내리지 않았다.',{curious:3},'세 해 묵은 뿌리','의원의 심부름꾼이 약단 하나를 들고 왔다. “그해 살려 주신 뿌리가 꽃을 피웠습니다. 첫 수확한 약으로 지은 환약입니다.” 약단에서 깊은 향이 났다.',{knowledge:3}],
+['쓸쓸한 장례','마을 끝 빈집에 작은 관 하나가 놓여 있다. 홀로 살던 노인이 죽었다고 한다. 상주도, 곡하는 이도 없다.\n관 옆 소반에는 노인이 모아 둔 듯한 엽전 꾸러미가 놓여 있다. 장례 비용으로 쓰라는 뜻이었을 것이다.\n해가 지고 있다. 밤새 관을 지킬 사람이 필요하다.','향을 피우고 밤을 지킨다','촛불을 켜고 향을 갈며 밤을 지켰다. 새벽이 되어서야 먼 친척이라는 사내가 도착했다. 그는 내게 몇 번이고 고개를 숙였다.','엽전 꾸러미를 챙긴다','꾸러미를 소매에 넣고 돌아서는데, 문밖에서 마른기침 소리가 들렸다. 돌아보니 아무도 없었다.','마을 사람들을 모아 장례를 치른다','집집마다 문을 두드렸다. 처음엔 귀찮아하던 사람들이 하나둘 모여 상여를 멨다. 노인은 마을 사람들의 배웅 속에 묻혔다.',{brave:2},'향 냄새','객잔에서 누군가 내 어깨를 두드렸다. “그날 밤 숙부의 관을 지켜 주신 분이지요?” 그 친척은 이제 이름난 상인이 되어 있었다.',{fame:2}],
+['불타는 서고','한밤중 “불이야!” 하는 소리에 뛰쳐나갔다. 고을 서원의 서고가 불길에 휩싸여 있다.\n이 층 창문에 서생 둘이 매달려 살려 달라고 소리친다. 불길은 계단을 이미 삼켰다. 마당에는 불길을 피해 던져진 책들이 흩어져 있다.','사다리를 세운다','헛간에서 사다리를 끌어와 창문에 걸쳤다. 연기에 눈이 매웠지만 서생 둘을 차례로 업고 내려왔다.','흩어진 책을 주워 판다','모두 불길에 정신이 팔린 사이 마당의 책을 자루에 담았다. 서책상이 값을 쳐주었지만, 책마다 찍힌 서원 인장이 마음에 걸렸다.','젖은 이불을 쓰고 계단으로 뛰어든다','젖은 이불을 뒤집어쓰고 불타는 계단을 뛰어올랐다. 서생 둘을 끌어내리는 순간 계단이 무너졌다. 소매가 다 탔다.',{brave:3},'남은 한 권','그날 구한 서생이 낡은 책 한 권을 들고 찾아왔다. “불타다 남은 무경을 삼 년 걸려 복원했습니다. 은인께 드리고 싶었습니다.”',{health:-5,fame:2}],
+['새벽의 탈주','새벽 안개 속에서 쇠사슬 끄는 소리가 들렸다. 발목에 족쇄를 찬 사내가 덤불에서 기어 나와 무릎을 꿇는다.\n“억울합니다. 저는 아무것도 훔치지 않았어요.” 사내가 피 묻은 편지를 내민다. “이걸 강 건너 어머니께만 전해 주십시오.”\n멀리서 포졸들의 횃불이 다가온다. 탈옥수를 신고하면 포상금이 있다.','편지를 전한다','강을 건너 오두막을 찾았다. 편지를 읽은 늙은 어머니가 숨죽여 울었다. 편지에는 진범의 이름이 적혀 있었다.','포졸에게 밀고한다','손을 들어 포졸을 불렀다. 사내는 끌려가며 나를 돌아보았다. 포졸 우두머리가 포상금을 건네며 입을 다물라 했다.','족쇄를 끊고 헛간에 숨겨 준다','돌로 족쇄를 내리쳐 끊고 사내를 헛간 짚더미에 숨겼다. 포졸들이 헛간 앞을 지나갔다. 심장이 터질 것 같았다.',{brave:3},'풀려난 사내','먼 길을 걸어온 사내가 대문 앞에 섰다. 발목에 족쇄 자국이 남아 있었다. “편지 속 증언 덕에 누명을 벗었습니다. 은혜를 갚으러 왔습니다.”',{crime:2}],
+['귀향길의 비','장마로 돌다리가 물에 잠겼다. 다리 건너편에서 서당을 마친 아이들 다섯이 발을 동동 구른다. 날이 저물고 비는 그칠 기미가 없다.\n나루터 뱃사공은 배를 매어 두고 낮잠을 잔다. “뱃삯은 평소 세 배요.”','아이들을 업고 건넌다','허리까지 차오른 물살을 다섯 번 오갔다. 마지막 아이를 내려놓았을 때 다리가 후들거렸다. 아이들이 내 젖은 소매를 꼭 잡았다.','뱃사공과 짜고 뱃삯을 나눈다','배를 저어 아이들을 건네주고 세 배 뱃삯을 받아 뱃사공과 나눴다. 동전이 묵직했다.','밧줄을 걸어 안전선을 만든다','양쪽 나무에 밧줄을 걸어 팽팽히 당겼다. 아이들은 밧줄을 잡고 한 명씩 무사히 건넜다. 마을 사람들은 그 밧줄을 장마 내내 그대로 두었다.',{curious:2},'새 다리','아이들의 아버지들이 돈을 모아 돌다리를 높이 새로 놓았다. 다리 첫 돌에 내 이름이 새겨져 있었다. 개통하는 날 나를 맨 앞에 세웠다.',{}],
+['빈 쌀독','이웃집 아낙이 해 질 녘에 찾아왔다. 문간에서 한참 머뭇거리다 겨우 입을 연다.\n“쌀 한 되만 꾸어 줄 수 있을까요. 애들이 사흘째 멀건 죽만 먹어서…….”\n우리 쌀독도 바닥이 보인다. 추수까지는 아직 한 달이 남았다.','우리 몫을 나눈다','쌀독을 긁어 한 되를 담아 주었다. 그날부터 우리 집 죽도 묽어졌다. 하지만 담 너머로 아이들 웃음소리가 들렸다.','집문서를 담보로 잡는다','“담보가 있어야지요.” 아낙은 고개를 숙이고 집문서를 가져왔다. 쌀 한 되에 집 한 채가 묶였다.','함께 산에 가 도토리를 줍자고 한다','이튿날 새벽, 두 집 식구가 산에 올라 도토리를 주웠다. 도토리묵으로 한 달을 버텼다. 쌀은 한 톨도 빌려주지 않았지만 아낙은 오래 고마워했다.',{curious:1},'첫 수확','추수가 끝난 날, 이웃이 소달구지에 햅쌀을 가득 싣고 왔다. “한 되 빌려 가서 한 섬으로 갚습니다. 그해 겨울을 잊지 않았어요.”',{family:3}],
+['먼 길의 편지','산길에서 역졸 하나가 쓰러져 있다. 등에 화살이 꽂혀 있고 숨이 가쁘다.\n“이 서신…… 사흘 안에 현청에 닿아야 하오. 국경의…… 급보요.” 그가 피 묻은 통을 내 손에 쥐여 준다.\n숲 저편에서 말발굽 소리가 들린다. 서신을 노리는 자들일지도 모른다.','대신 배달한다','서신 통을 품에 넣고 사흘 밤낮을 달렸다. 현청 문지기가 통을 받아 들고 놀라 뛰어 들어갔다. 쓰러진 역졸의 동료들이 내 얼굴을 기억했다.','쫓아온 자들에게 서신을 판다','말을 탄 사내들에게 통을 내밀자 은자를 던져 주었다. 그날 밤 낯선 발소리가 집 주위를 맴돌았다.','역졸을 업고 의원에게 달린다','서신보다 사람이 먼저였다. 역졸을 업고 의원에게 달렸다. 정신을 차린 역졸은 서신을 직접 들고 절뚝이며 길을 떠났다.',{kind:3},'역참의 등불','깊은 산에서 길을 잃은 밤, 멀리 등불 하나가 흔들렸다. 등불을 든 사람은 그때의 역졸이었다. “이번엔 내가 길을 밝힐 차례요.”',{}],
+['빚 문서','단골 주막의 주인이 종업원 아이를 마당에 세워 두고 호통을 친다. 석 달 치 품삯을 주지 않겠다는 것이다.\n“네가 깬 사발 값이 얼만데!” 아이는 사발을 깬 적이 없다. 주인이 깨는 것을 나는 똑똑히 보았다.\n주인이 내게 눈짓을 한다. 오늘 술값은 받지 않겠다는 뜻이다.','증인이 된다','“사발은 주인장이 깨지 않았소.” 주막이 조용해졌다. 다른 손님들도 하나둘 고개를 끄덕였다. 밀린 품삯이 아이에게 돌아갔다.','눈감아 주고 대가를 받는다','못 본 척 술잔을 비웠다. 주인이 공짜 술을 계속 따라 주었다. 아이가 짐을 싸서 나가는 뒷모습이 보였다.','사발 값을 대신 치른다','“사발 값은 내가 내리다.” 주인 손에 돈을 쥐여 주고 아이 품삯을 받아 냈다. 주인은 머쓱해했고, 아이는 내게 큰절을 했다.',{money:1000},'새 주인','그때의 종업원 아이가 번듯한 주막을 차렸다. 내 자리는 늘 창가였고, 술값은 한 번도 받지 않았다.',{money:-500}],
+['오래된 칼집','강가에 백발의 무사가 서 있다. 허리에는 빈 칼집만 덜렁거린다.\n“사십 년 들고 다닌 칼이오. 나룻배가 기울 때 강에 빠뜨렸지.” 그는 강물만 바라본다. “저 칼이 없으면 죽어서 사부님 얼굴을 볼 낯이 없소.”\n강물은 흐리고 차갑다.','함께 강바닥을 뒤진다','해 질 녘까지 강에 들어가 바닥을 더듬었다. 손끝에 차가운 쇠붙이가 걸렸다. 녹슨 칼을 받아 든 무사는 칼을 품에 안고 한참을 울었다.','비슷한 칼로 속여 판다','대장간에서 녹슨 칼 하나를 사 강물에 담갔다 꺼내 무사에게 팔았다. 무사는 칼을 한참 쓰다듬더니 아무 말 없이 값을 치렀다.','내공을 퍼뜨려 쇠의 기척을 찾는다','눈을 감고 내공을 물속으로 퍼뜨렸다. 단번에 칼이 있는 곳을 짚어 냈다. 무사가 놀란 눈으로 나를 보았다.',{qi:15},'검객의 유서','무사의 제자라는 청년이 봉투 하나를 들고 왔다. “스승님께서 돌아가시며 이것을 당신께 전하라 하셨습니다.” 봉투 안에는 그의 마지막 검결이 적혀 있었다.',{skill:2}],
+['등불 축제','등불 축제의 밤. 거리 한복판에서 줄을 타던 어린 곡예사가 떨어졌다. 발목이 꺾였다.\n곡예단 단장이 발을 구른다. “오늘 공연을 못 하면 이번 달 끼니가 없는데…….” 구경꾼들은 웅성거리며 흩어지려 한다. 그들의 허리춤에 돈주머니가 묵직하다.','서툴게나마 공연을 대신한다','접시돌리기를 하다 접시를 세 개나 깼다. 그 꼴에 아이들이 배를 잡고 웃었고, 구경꾼들이 동전을 던졌다. 단장이 내 등을 두드렸다.','구경꾼의 주머니를 턴다','어수선한 틈에 돈주머니 몇 개를 슬쩍했다. 골목을 빠져나갈 때 누군가 뒤에서 “도둑이야!” 하고 소리쳤다.','줄 위에 올라 공연을 이어 간다','줄 위에 올라섰다. 경공의 요령으로 중심을 잡고 줄 끝까지 걸었다. 거리가 환호로 떠나갈 듯했다.',{skill:15},'다시 만난 곡예단','읍내에 곡예단이 들어왔다. 단장은 그때 다친 그 아이였다. “그날 이후 발을 아끼는 법을 연구했지요.” 그가 비전의 발놀림을 보여 주었다.',{fame:3}]]
+matters.forEach(([t,b,yes,y,no,n,alt,ar,need,again,msg,extra],i)=>{
+stories.push([12+i,95,t,b,[[yes,y,{flag:t,heart:2,fame:1,p:{kind:1}}],[no,n,{money:850,evil:4,crime:i%2?0:4,p:{honest:-2,kind:-1}}],[alt,ar,{flag:t,heart:3,fame:2,...extra},need],['발길을 돌린다','못 본 척 다음 고개를 넘었다. 한참을 걷고도 그 장면이 자꾸 떠올랐다.',{p:{kind:-1}}]]])
+stories.push([16+i,125,again,msg,[['인연을 이어 간다','밤늦도록 지난 세월을 이야기했다. 헤어질 때 그가 정성껏 싼 보따리를 내밀었다. 안에는 오래된 수련 비망록이 들어 있었다.',{skill:3,qi:2,fame:2}],['가족에게 소식을 전한다','집에 돌아와 그 이야기를 하자 식구들이 웃으며 귀를 기울였다. 그가 보낸 약상자는 부엌 선반 맨 위에 올려 두었다.',{family:5,pills:1}],['보답을 사양한다','“그때 할 일을 했을 뿐이오.” 끝내 아무것도 받지 않았다. 그 이야기가 고을에 퍼졌다.',{fame:4,p:{honest:1}}],['그의 사정을 물어 돕는다','그에게도 요즘 어려운 일이 있었다. 이번엔 내가 힘을 보탰다. 인연이 한 번 더 이어졌다.',{heart:5,money:-300,p:{kind:1}},{kind:2}]],()=>s.flags.includes(t)])
+})
+
+const regions=['호북성','섬서성','절강성','사천성','하남성','강소성','안휘성','신강'],sects=['무당파','화산파','청월문','사천당가','소림사','개방','남궁세가','천마신교'],styles=['태극검법','매화검법','취월십삼검','비침술','나한권','타구봉법','창궁검법','천마도법'],jobs=['농사','약초꾼','표사','의원','대장장이','상인'],realms=['삼류','이류','일류','절정','초절정','화경','현경','생사경','자연경'],plans=['수련','가족','탐색','생업','자유']
+let s,book=[],running=false,speed=1,interval,panel='',cancel,selectedArt=0
+const key='gangho.life.1',age=()=>Math.floor(s.m/12),date=()=>age()+'세 · '+((s.m+2)%12+1)+'월',chance=p=>Math.random()<p,clamp=v=>Math.min(100,Math.max(0,v)),num=v=>Math.floor(v),escapeHtml=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=v=>num(v).toLocaleString('ko-KR'),power=()=>num(s.skill+s.qi/2+s.weapon*5+s.suit*3+s.health/8),realm=()=>s.skill<1?'일반인':realms[Math.min(8,num(Math.sqrt(s.skill/7)))]+' '+['초입','중기','후기','극'][num(Math.sqrt(s.skill/7)*4)%4],nick=()=>s.evil>=30?'혈수':s.fame>60?'검성':s.fame>25?'청풍검객':s.family>85?'효심 깊은 이':'무명',tech=()=>[s.sect?s.sect+' 심법':'토납법',s.custom||s.legacyArt||styles[sects.indexOf(s.sect)]||'기초검법','팔괘보','제운종']
+function log(t){s.logs.push([date(),t])}
+function save(){try{localStorage.setItem(key,JSON.stringify({s,book}))}catch{q('#date').title='저장 공간 부족'}}
+function create(){
+let r=regions.indexOf(origin[0].split(' · ')[0])
+let traces=book.filter(x=>x.sect||x.tech);let past=traces.length?pick(traces):null;return {legacy:past&&{name:past.name,sect:past.sect,tech:past.tech},m:0,name:lifeName,sex:q('#gender').value||randomSex,origin,stats:scores,health,money:[0,2200,4800,9000][['가난함','빠듯함','보통','넉넉함'].indexOf(origin[2])]+1800,region:r,plan:4,level:q('#difficulty').selectedIndex,freq:q('#freq').selectedIndex,
+skill:0,qi:0,fame:0,evil:0,crime:0,family:55,heart:50,knowledge:0,sect:'',job:0,side:-1,debt:0,weapon:0,suit:0,pills:0,uses:0,focus:1,exp:[0,0,0,0],logs:[],news:[],seen:[],flags:[],auto:false,wins:0,trait:'무던함',persona:{brave:0,kind:0,honest:0,curious:0},body:chance(.05)?'천생무골':chance(.12)?'병약한 몸':'보통 체질',limit:60+num(Math.random()*26),next:13,discovered:[r],honor:0,trip:null,pet:'',married:false,child:false}
+}
+function die(cause){
+if(s.dead)return
+s.dead=cause;s.event=null;s.fight=null
+log(cause+' · '+s.name+'의 이야기가 여기서 끝났다.')
+s.epitaph=s.custom?'그가 남긴 검로는 다음 세대의 손끝에서 다시 피었다.':s.child?'대문이 삐걱일 때마다 아이들은 그리운 발걸음을 떠올렸다.':s.skill>140?'검끝으로 천하를 누볐으나 세월만은 베지 못했다.':age()<12?'머문 계절은 짧았고 그리움은 길었다.':s.evil>30?'그 이름을 낮게 부르는 이들이 오래도록 남았다.':'한 사람의 발자국이 사라진 길에 다시 들꽃이 피었다.'
+book.unshift({name:s.name,age:age(),realm:realm(),ep:s.epitaph,sect:s.founded?s.sect:'',tech:s.custom,seen:s.seen,logs:s.logs});book=book.slice(0,30)
+}
+function effect(obj){
+for(let [k,v] of Object.entries(obj)){
+if(k==='risk'){let margin=v-Math.random()*100;let j=margin>42?0:margin>0?1:margin>-12?2:margin>-40?3:4;log(['대성공 · 비급과 영약을 손에 넣었다.','성공 · 영약을 발견했다.','부분 성공 · 손을 다쳤지만 약초를 건졌다.','실패 · 빈손으로 돌아왔다.','대실패 · 몸을 다쳤다.'][j]);effect([{skill:9,pills:2},{pills:1},{pills:1,health:-6},{health:-2},{health:-19,injury:true}][j]);continue}
+if(k==='p'){s.persona??={};for(let [a,n] of Object.entries(v))s.persona[a]=(s.persona[a]||0)+n;s.trait=traits()[0];continue}
+if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()-v)/65))),enemy:v};continue}
+if(k==='flag'){s.flags.push(v);s.moments??={};s.moments[v]=date()}
+else if(k==='sect'){s.sect=v;s.skill+=4;s.qi+=2;s.master=true}
+else if(k==='death')die(v)
+else if(typeof v==='number')s[k]=(s[k]||0)+v
+else s[k]=v
+}
+for(let k of ['health','family','heart'])s[k]=clamp(s[k])
+if(s.money<0){s.debt-=s.money;s.money=0}
+if(s.health<=0)die(s.injury?'내상 악화':'병사')
+}
+function event(title,body,...opts){s.event={title,body,opts}}
+function choose(i){
+let a=s.event.opts[i];if(!a||!ok(a[3]))return
+let title=s.event.title;s.event=null;log(a[0]+' · '+a[1]);let n=s.logs.length;effect(a[2]||{})
+if(!s.dead&&!s.event&&!s.fight)s.after={title,pick:a[0],text:[a[1],...s.logs.slice(n).map(x=>x[1])].join('\n'),fx:fxText(a[2])}
+}
+function outcome(){
+let f=s.fight;s.fight=null
+if(!f.win&&s.weapon&&chance(.2)){s.weapon--;log('칼날이 상했다. 장비 단계가 떨어졌다.')}if(f.win){log('승리 · 검을 거두자 상대가 고개를 숙였다.');effect({skill:3,fame:4,wins:1,money:500})}
+else{log('패배 · 어깨에 깊은 상처가 남았다.');s.injury=true;if(chance(.18))die('전사');else effect({health:-22})}
+}
+function tick(){
+if(s.dead||s.event||s.fight)return
+s.m++
+let a=age(),p=s.plan===4?num(Math.random()*4):s.plan
+if(s.m===192&&s.legacy&&!s.flags.includes('legacy')){
+let b=s.legacy;s.flags.push('legacy')
+return event('먼 시대의 흔적','소나기를 피해 들어간 무너진 사당. 거미줄 걷힌 제단 아래에 이끼 낀 석판이 묻혀 있었다.\n손으로 흙을 털어 내자 낯선 이름이 드러났다. '+b.name+'. 그 곁에 '+(b.tech?'‘'+b.tech+'’의 검로가 새겨져 있다.':b.sect+'을 세운 내력이 적혀 있다.')+'\n처음 보는 이름인데, 어쩐지 손끝이 저릿하다. 오래전 내가 이 길을 걸었던 것만 같다.',...(b.sect&&!s.sect?[['후인을 찾는다','석판에 적힌 길을 따라 산을 넘었다. '+b.sect+'의 늙은 문지기가 내 얼굴을 한참 바라보더니 문을 열어 주었다.',{sect:b.sect}]]:[]),...(b.tech?[['남겨진 초식을 익힌다','석판 앞에서 사흘 밤낮 검로를 따라 그렸다. 처음 보는 초식인데 몸이 먼저 길을 알았다.',{skill:3,legacyArt:b.tech}]]:[]),['석판을 탁본해 간다','한지에 먹을 묻혀 석판을 떴다. 밤마다 그 이름을 손끝으로 더듬었다.',{knowledge:3,p:{curious:1}}],['묵념한다','들꽃 한 줌을 석판 위에 올렸다. 빗소리가 그칠 때까지 그 자리에 앉아 있었다.',{heart:2}])}
+if(a===12&&s.m%12===0&&!s.flags.includes('persona')){s.flags.push('persona');let t=traits(),known=t.filter(x=>AXDESC[x]);return event('열두 살의 봄','열두 번째 봄이 왔다. 저녁상을 물린 뒤, 아버지가 등잔불 아래서 나를 오래 바라보았다.\n“'+(known.length?'너는 '+known.slice(0,2).map(x=>AXDESC[x]).join('이었고, ')+'였지.':'너는 이렇다 할 말썽 없이 무던하게 자랐구나.')+' 이제 너도 집안일을 거들 나이다.”\n아버지가 곰방대를 내려놓는다. “너는 어떤 사람이 되고 싶으냐?”\n어린 시절이 남긴 성품 · '+t.join(' · '),['“강한 사람이 되겠습니다.”','아버지는 말없이 내 어깨를 두드렸다. 그 손이 생각보다 무거웠다.',{p:{brave:1}}],['“남을 돕는 사람이 되겠습니다.”','어머니가 부엌에서 웃는 소리가 들렸다. “누굴 닮아 저런다니.”',{p:{kind:1},family:2}],['“부끄럽지 않은 사람이 되겠습니다.”','아버지가 고개를 끄덕였다. “그거면 됐다. 나머지는 따라온다.”',{p:{honest:1}}],['“넓은 세상을 보고 싶어요.”','아버지는 한참 창밖을 보다가 말했다. “나도 그랬다.” 처음 듣는 이야기였다.',{p:{curious:1}}],['“아직 모르겠어요.”','“모르는 게 당연하지.” 아버지가 웃으며 등잔 심지를 낮췄다.',{heart:2}])}
+if(s.trip&&!--s.trip.left){s.region=s.trip.to;s.trip=null;s.discovered.push(s.region);log(regions[s.region]+'에 도착했다.')}
+if(a===12&&s.m%12===0&&s.skill===0&&chance(.3)){log('무관에서 무료로 기본 자세를 배웠다.');s.skill=1}
+if(a>=12){
+s.money+=num((s.job*23+112)*(p===3?2:1)+(s.side>=0?75:0)+(s.shop?145:0)-(s.sect?50:105)-(s.child?40:0))
+if(s.money<0){s.money=0;s.health-=.8}
+if(p===1)s.family=clamp(s.family+.55)
+if(s.skill>0){
+let b=(p===0?.21:.064)*(1+s.stats[5]/110)*(s.body==='천생무골'?1.5:1)*(s.injury?.4:1)
+s.skill+=b;s.qi+=b*(s.focus===0?.75:.36);s.exp[s.focus]+=b
+}
+}
+if(s.injury&&chance(.08)){s.injury=false;log('상처가 아물어 다시 수련할 수 있게 되었다.')}
+s.health=clamp(s.health+(a>60?-.11:.13)-(s.body==='병약한 몸'?.085:0))
+if(s.health<=0)return die('병사')
+if(a>=Math.min(150,s.limit+num(Math.sqrt(s.skill)*2.5))){
+if(!s.last){s.last=true;return event('마지막 봄','창밖에 매화가 피었다. 몇 번째 보는 매화인지 이제 세지 않는다.\n손끝이 차갑다. 숨이 길게 나갔다가 짧게 돌아온다. 기운이 서서히 흩어지는 것이 느껴진다.\n'+(s.married||s.child?'문밖에서 식구들의 낮은 말소리가 들린다. ':'방 안이 고요하다. ')+'마지막으로 무엇을 남길까?',['가족을 부른다','식구들이 머리맡에 둘러앉았다. 따스한 손을 잡고, 한 사람 한 사람의 이름을 불렀다. 마지막 이름을 부르고 눈을 감았다.',{death:'노환'}],['일생을 기록으로 남긴다','떨리는 손으로 붓을 들었다. 태어나던 날부터 오늘까지. 마지막 획을 긋고 붓을 내려놓았다.',{death:'노환'}],...(s.skill>20?[['마지막 초식을 펼친다','지팡이를 짚고 마당에 섰다. 평생 익힌 검로를 천천히 그렸다. 매화 꽃잎이 검 끝을 따라 흩날렸다.',{death:'노환'}]]:[]),['홀로 뒷산에 오른다','아무에게도 알리지 않고 뒷산에 올랐다. 어린 날 뛰놀던 마을이 한눈에 내려다보였다. 바위에 기대 앉아 해 지는 것을 보았다.',{death:'노환'}])}}
+if(chance(.00013))return die('갑작스러운 사고')
+if(s.m%12===0){
+if(a===1&&book.length&&chance(.4)){log('꿈속에서 낯익은 손이 붓 잡는 법을 알려주었다.');s.stats[1]=clamp(s.stats[1]+1)}
+if(a===12)log('집안 살림을 돕기 시작했다. 생업과 수련 방침을 정할 수 있다.')
+if(s.sect)s.honor+=2;if(s.pet==='백령초'&&chance(.32)){s.pills++;log('백령초가 물어 온 풀뿌리에서 향기가 났다.')}
+if(a%3===0){let loc=pick(regions);s.news.unshift([date(),pick([loc+'에 장마가 길어져 약재 값이 올랐다.',pick(sects)+'의 장문인이 후계자를 찾는다.',loc+'의 장터에 이름 모를 검객이 나타났다.',nick()+' '+s.name+' 이야기가 주막까지 퍼졌다.'])]);s.expensive=loc}
+if(s.married&&!s.child&&a<48&&chance(.23)){s.child=true;log('작은 손이 내 손가락을 꼭 쥐었다. 아이가 태어났다.')}
+if(s.pet&&a>s.petAge+14){log('늙은 '+s.pet+'를 양지바른 곳에 묻었다.');s.pet=''}
+if(s.crime>0)s.crime--
+log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.','문밖에 핀 매화를 바라보았다.','처음으로 혼자 심부름을 했다.','나뭇가지로 흙바닥에 글씨를 썼다.'][a]:a<12?pick(['마을 아이들과 개울가를 달렸다.','서당 너머 글 읽는 소리를 들었다.','우물가에서 강호의 소문을 들었다.']):[s.skill?tech()[s.focus]+'에 매진했다. '+realm()+' · 내공 '+num(s.qi)+'년':'마당에서 기초 체력을 길렀다.','가족과 계절 음식을 나누었다.','산길을 걸으며 낯선 발자국을 쫓았다.',jobs[s.job]+' 일에 힘썼다. 잔고 '+fmt(s.money)+'문.'][p])
+}
+if(s.m<s.next)return
+s.next=s.m+(a<12?[16,11,8][s.freq]+num(Math.random()*4):[38,24,14][s.freq]+num(Math.random()*8))
+let pool=stories.filter(t=>a>=t[0]&&a<=t[1]&&!s.seen.includes(t[2])&&(!t[5]||t[5]()))
+if(a>=10&&!s.flags.includes('decline')&&!s.sect&&!s.skill&&a<35&&chance(p===2?.85:.53))return offer()
+if(a>=10&&p===2&&chance(.25)){
+let rate=clamp(15+s.stats[4]*.3+s.skill*.25+(s.pet?12:0))
+return event('절벽 아래의 빛','산길을 걷다 이상한 것을 보았다. 깎아지른 절벽 아래, 이끼 낀 바위틈에서 한 줄기 빛이 새어 나온다. 짐승의 눈빛도, 반딧불도 아니다.\n절벽은 열 길이 넘는다. 바위마다 이슬이 맺혀 미끄럽고, 아래쪽에서 물 흐르는 소리가 들린다.\n'+(s.level===0?'성공 가능성 약 '+num(rate)+'%':s.level===1?(rate<50?'발을 헛디디기 쉬워 보인다.':'발 디딜 틈이 군데군데 보인다.'):'골짜기에서 바람이 거세게 올라온다.'),['칡넝쿨을 잡고 내려간다','넝쿨을 손목에 감고 한 발씩 바위를 더듬어 내려갔다.',{risk:rate,p:{brave:1}}],['길을 재촉한다','빛을 등지고 걸음을 서둘렀다. 해 지기 전 마을에 닿았지만, 그날 밤 꿈에 그 빛이 나왔다.',{p:{brave:-1}}],['표식을 남기고 사람을 데려온다','바위에 칼로 표식을 새기고 마을로 내려가 밧줄과 사람을 구했다. 이튿날 돌아왔을 때 빛은 사라졌지만, 바위틈에서 오래된 약함을 건졌다.',{pills:1,p:{brave:-1,curious:1}}],...(s.qi>=20?[['경공으로 단숨에 뛰어내린다','숨을 들이쉬고 몸을 던졌다. 바위 세 개를 디딘 끝에 소리 없이 내려섰다. 빛의 정체는 백골이 품은 낡은 검보였다.',{skill:6}]]:[]))}
+if(!s.pet&&a>=8&&chance(.055)){return event('눈처럼 흰 담비','산길 옆 바위틈에서 낑낑대는 소리가 난다. 들여다보니 눈처럼 흰 담비 한 마리가 웅크리고 있다.\n뒷발에 사냥꾼의 쇠덫이 물려 있고, 하얀 털이 피로 물들었다. 담비는 이를 드러내며 으르렁거리지만 눈빛은 겁에 질려 있다.\n이런 털빛은 처음 본다. 장터에 가져가면 꽤 값이 나갈 것이다.',['덫을 풀고 상처를 치료한다','손등을 두 번 물렸다. 그래도 덫을 벌려 발을 빼내고 약초를 짓이겨 발라 주었다. 담비는 도망가지 않고 내 뒤를 따라왔다.',{pet:'백령초',petAge:a,p:{kind:2}}],['먹을 것을 두고 물러난다','말린 고기를 바위 위에 놓고 멀찍이 물러났다. 한참 뒤 돌아보니 고기도 담비도 사라지고 없었다. 덫만 벌어져 있었다.',{heart:2,p:{kind:1}}],['잡아서 장터에 판다','보자기로 담비를 감싸 장터로 갔다. 모피상이 눈을 반짝이며 은자를 세었다.',{money:1500,p:{kind:-2},evil:1}],['지나간다','못 들은 척 걸음을 옮겼다. 해가 저물었다.',{}])}
+if(s.crime>=3&&chance(.4))return event('관아의 추적','객잔에서 국밥을 먹는데 문이 거칠게 열렸다. 붉은 띠를 두른 포쾌 셋이 들어선다. 맨 앞의 사내가 방문(榜文)을 펼쳐 들고 내 얼굴과 번갈아 본다.\n“이 자다. 목격자가 셋이야.”\n손님들이 슬금슬금 자리를 뜬다. 뒷문 쪽 창문이 반쯤 열려 있다.',['벌금을 낸다','은자 두 냥을 내밀었다. 포쾌는 돈을 세어 보더니 방문을 찢었다.',{money:-2000,crime:-s.crime}],['맞선다','젓가락을 내려놓고 일어섰다. 포쾌들이 일제히 칼을 뽑았다.',{fight:65,evil:4,p:{brave:1}}],['창문으로 도망친다','의자를 걷어차고 창밖으로 뛰어내렸다. 지붕을 세 개 넘고서야 호각 소리가 멀어졌다. 발목을 접질렸다.',{health:-5,p:{brave:1,honest:-1}}],['순순히 죄를 자백한다','두 손을 내밀었다. 옥에서 석 달을 보냈다. 나오던 날, 옥졸이 “당신 같은 사람은 처음 봤소” 하였다.',{crime:-s.crime,health:-6,evil:-3,p:{honest:2}}],['다른 이에게 누명을 씌운다','“저 사람이오. 내가 다 봤소.” 구석의 떠돌이를 가리켰다. 포쾌가 떠돌이를 끌고 나갔다.',{crime:-s.crime,evil:8,p:{honest:-3,kind:-2}},{honest:-3}])
+if(pool.length){let focused=pool.filter(t=>t[5]);let t=pick(focused.length&&chance(.75)?focused:pool);s.seen.push(t[2]);let past=matters.find(m=>m[9]===t[2]);let memo=past&&s.moments?.[past[0]];return event(t[2],(memo?'〈'+memo+' · '+past[0]+'의 인연〉\n':'')+t[3],...t[4])}
+if(a<12)return
+let difficulty=10+num(Math.random()*100)
+if(a>=50&&chance(.52)){let who=pick(['옛 벗','이웃집 노인','마을 어른']);return event(pick(['오후의 찻자리','바둑 한 판','오랜 나들이']),'볕 좋은 오후, '+who+'이 술병 하나를 들고 찾아왔다. 머리가 희끗한 얼굴에 웃음 주름이 깊다.\n“자네 젊을 때 기억나나? 그때 참 대단했지.” 그가 툇마루에 걸터앉는다.\n먼 산에 아지랑이가 핀다.',['옛이야기를 나눈다','해가 질 때까지 웃었다. 잊었던 이름들이 하나씩 되살아났다.',{heart:4,family:2}],['함께 뒷산을 걷는다','느린 걸음으로 뒷산을 올랐다. 오랜만에 마음이 맑아졌다.',{health:3}],['젊은이들에게 들려줄 이야기를 정리한다','그와 함께 지난 일을 하나하나 짚어 가며 적었다. 손주들이 그 기록을 돌려 읽었다.',{knowledge:2,fame:2,family:2}],['바둑판을 꺼낸다','“이번엔 안 봐준다.” 저녁 먹는 것도 잊고 세 판을 내리 두었다.',{heart:5}])}if(s.skill&&chance(.5))return event('외나무다리','계곡 위 외나무다리. 반쯤 건넜을 때 맞은편에서 칼을 찬 낭인이 올라섰다. 한 사람이 겨우 지날 만한 폭이다.\n“비켜라.” 낭인이 턱짓한다. '+(power()<difficulty?'손등의 흉터와 무게중심이 예사롭지 않다. 쉽지 않은 상대다.':'어깨에 힘이 들어가 있고 발이 들떠 있다. 빈틈이 보인다.')+'\n발아래로 계곡물이 하얗게 부서진다.',['검을 든다','검을 뽑자 낭인의 눈빛이 달라졌다. 다리가 출렁였다.',{fight:difficulty,p:{brave:1}}],['길을 비킨다','뒷걸음으로 다리를 되돌아 나왔다. 낭인이 코웃음을 치며 지나갔다.',{p:{brave:-1}}],['“같이 건넙시다.” 하고 웃는다','먼저 몸을 옆으로 돌려 어깨를 내주었다. 낭인이 잠시 멈칫하더니 피식 웃었다. 둘이 어깨를 스치며 지나갔다.',{heart:2,p:{kind:1}},{kind:2}],['다리 밧줄을 흔들어 균형을 무너뜨린다','밧줄을 발로 힘껏 차자 다리가 크게 출렁였다. 낭인이 허우적대다 난간에 매달렸다. 그 옆을 유유히 지나갔다.',{fame:1,p:{honest:-2}},{honest:-2}])
+event('약장수의 봇짐','길가 느티나무 아래 늙은 약장수가 주저앉아 있다. 봇짐 끈이 끊어져 약병들이 흙바닥에 굴러다닌다.\n“허리가…… 허리가 나가서…….” 노인이 신음한다. 봇짐 옆에는 묵직한 돈주머니가 아무렇게나 놓여 있다.\n오가는 사람은 없다.',['봇짐을 고쳐 메고 마을까지 업어 드린다','노인을 업고 십 리를 걸었다. 마을 어귀에서 노인이 약병 하나를 내 손에 쥐여 주었다. “귀한 거라네.”',{pills:1,fame:1,p:{kind:1}}],['돈주머니를 슬쩍한다','허리를 굽혀 약병을 주워 주는 척하며 돈주머니를 소매에 넣었다. 동전 소리에 노인이 고개를 들었다.',{money:1300,evil:6,crime:4,p:{honest:-2}}],['약을 넉넉히 사 드린다','“장사 공쳤으니 제가 몇 병 사지요.” 노인이 눈물을 글썽이며 약을 싸 주었다.',{money:-300,pills:1,p:{kind:1}}],['약초 이야기를 청해 듣는다','노인을 그늘에 앉히고 허리를 주물러 드렸다. 노인은 고마워하며 약초 보는 법을 한참 들려주었다.',{knowledge:4,p:{curious:1}},{curious:2}])
+}
+function offer(){let name=sects[s.region];event('사문의 초대','마을 공터에서 '+(s.flags.includes('tale')?'이야기꾼에게 들은 검법을 흉내 내고':'나뭇가지를 휘두르며 놀고')+' 있는데, 지나가던 사내가 발을 멈췄다. 청색 무복에 '+name+'의 문양이 수놓여 있다.\n그가 한참 내 손목과 발놀림을 지켜보더니 다가와 어깨를 짚었다. 단단한 손이다.\n“뼈대가 나쁘지 않구나. 내게 한 수 배워 보겠느냐? '+name+'은 아무나 받지 않는다.”',['무릎 꿇고 입문한다','그 자리에서 세 번 절했다. 이튿날 새벽, 짐 보따리를 메고 '+name+'의 산문을 넘었다. 어머니는 대문 밖까지 따라 나와 오래 손을 흔들었다.',{sect:name,p:{brave:1}}],['부모님 허락부터 받겠다고 한다','“집에 가서 여쭙고 오겠습니다.” 사범이 웃었다. “효심이 있구나.” 부모님은 밤새 의논한 끝에 보따리를 싸 주셨다.',{sect:name,family:3,p:{honest:1}}],['혼자 익히겠다고 한다','“제 길은 제가 찾겠습니다.” 사범은 어깨를 으쓱하고 기본 자세 하나만 일러 주고 떠났다. 그날부터 나무 검으로 그 자세를 수천 번 반복했다.',{skill:1,p:{brave:1}}],['집에 남는다','“집안일을 거들어야 해서요.” 사범은 아쉬운 얼굴로 돌아섰다. 그날 저녁, 가족과 둘러앉은 밥상이 유난히 따뜻했다.',{family:5,flag:'decline'}],['어떤 무공을 가르치는지 캐묻는다','“검입니까, 권입니까? 내공은 언제 배웁니까?” 질문이 끝없이 이어지자 사범이 껄껄 웃었다. “그 호기심이면 됐다. 따라오너라.”',{sect:name,knowledge:2,p:{curious:1}},{curious:3}])}
+
+let clock=0,backRun=false,ctxMusic,melody
+function pause(){running=false}
+function add(parent,tag,t,cls=''){let el=document.createElement(tag);el.className=cls;el.textContent=t;parent.append(el);return el}
+function button(parent,t,fn,cls=''){let b=add(parent,'button',t,cls);b.onclick=fn;return b}
+const side=q('#panel'),arena=q('#arena'),original=q('.who svg').outerHTML
+function paint(){
+if(!s||panel||cancel)return
+if(s.dead){pause();openPanel('일생');return}
+if(s.fight){battle();return}
+art.classList.remove('born','sub');side.hidden=true
+q('#date').textContent='천하력 '+(310+num((s.m+2)/12))+'년 · '+((s.m+2)%12+1)+'월'
+q('#place small').textContent=['겨울','봄','여름','가을','겨울'][num(((s.m+2)%12+1)/3)]+'　·　'+(s.sect||'무소속')
+q('#place h2').textContent=s.trip?regions[s.trip.to]+' 가는 길':regions[s.region]
+q('#inspect strong').textContent=s.name
+q('.who small').textContent=age()+'세 · '+realm()
+if(q('.who svg').dataset.young!==String(age()<12)){q('.who svg').outerHTML=age()<12?q('#baby').outerHTML.replace('id="baby"',''):original;q('.who svg').dataset.young=age()<12}
+all('.bar').forEach((el,i)=>{el.firstChild.textContent=i?'내공　'+num(s.qi)+'년':'건강　'+num(s.health);el.querySelector('span').style.width=(i?Math.min(100,s.qi):s.health)+'%'})
+q('#age').textContent=fmt(s.money)+'문 · '+nick()
+let list=q('#log');list.replaceChildren()
+for(let [d,t] of s.logs.slice(-7)){let e=add(list,'div','','entry');add(e,'time',d);add(e,'p',t)}
+list.scrollTop=list.scrollHeight
+let box=q('#choices');box.replaceChildren()
+if(s.event){add(box,'h3',s.event.title);add(box,'small',date()+' · '+(s.trip?'길 위':regions[s.region]),'meta');String(s.event.body).split('\n').forEach(t=>add(box,'p',t))
+s.event.opts.forEach(([t,,,need],i)=>{let tg=tag(need),can=ok(need);let b=button(box,(tg?'〔'+tg+(can?'':' 부족')+'〕 ':'')+t,()=>{choose(i);save();paint()});if(!can){b.disabled=true;b.title=tg+' 성품이나 능력이 더 필요합니다.'}})}
+else if(s.after){let f=s.after;add(box,'h3',f.title);add(box,'small','▸ '+f.pick,'meta');f.text.split('\n').forEach(t=>add(box,'p',t));if(f.fx)add(box,'small',f.fx,'fx');button(box,'계속 ▸',()=>{s.after=null;running=true;save();paint()},'next')}
+q('#news').textContent='강호풍문록　'+(s.news[0]?.[1]||'먼 산에 연기가 오르고 나루에 첫 배가 닿았다.')
+q('#planHint').textContent=plans[s.plan]+' · '+['무공 연마','인연 돌보기','비경 찾기','수입 증가','스스로 결정'][s.plan];q('#state').textContent=((s.event||s.after)&&!s.auto?'선택 대기':running?'진행 중':'일시정지')+' · '+plans[s.plan]
+q('#play').textContent=running?'Ⅱ 정지':'▶ 진행'
+q('#watch').textContent=s.auto?'관전 켬':'관전 끔'
+q('#watch').classList.toggle('on',s.auto)
+all('#ways button').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===s.plan));b.style.background=i===s.plan?'var(--line)':''})
+all('#rates button').forEach(b=>b.classList.toggle('on',parseInt(b.textContent)===speed))
+}
+function battle(){
+art.classList.add('sub');arena.hidden=false;arena.replaceChildren();add(arena,'h3',s.name+'　대련장　·　'+realm())
+let c=add(arena,'canvas','');c.width=640;c.height=260
+function done(){if(!s.fight)return;cancel?.();cancel=null;arena.hidden=true;art.classList.remove('sub');outcome();save();paint()}
+button(arena,'건너뛰기',done);cancel=window.duel(c,s.fight.win,done)
+}
+function autoChoice(){
+let o=s.event.opts,av=o.map((x,i)=>i).filter(i=>ok(o[i][3]));if(!av.length)av=[0]
+let sc=av.map(i=>Object.entries(o[i][2]?.p||{}).reduce((t,[k,v])=>t+v*Math.sign(s.persona?.[k]||0),0)+(o[i][3]?1.5:0)+Math.random()*2.5)
+choose(chance(.7)?av[sc.indexOf(Math.max(...sc))]:pick(av))
+}
+setInterval(()=>{
+if(!s||!running||panel||cancel||s.dead)return
+clock+=100*speed
+if(clock<1667)return
+clock%=1667
+if(s.event){if(!s.auto)return;autoChoice()}
+else if(s.after){if(!s.auto)return;s.after=null}
+else for(let k=0;k<Math.max(1,num(speed/16));k++){tick();if(s.event||s.dead||s.fight)break}
+save();paint()
+},100)
+const menus=['인물','무공','장비','인연','문파','지도','생업','연표']
+function closePanel(){
+panel='';side.hidden=true;art.classList.remove('sub')
+if(s){running=backRun;paint()}
+}
+function line(a,b=''){let row=add(side,'div','','rowline');add(row,'span',a);if(b!=='')add(row,'b',b);return row}
+function act(t,fn,disabled=false){let b=button(side,t,()=>{fn();save();if(s.event||s.fight||s.dead)closePanel();else openPanel(panel)},'cta');b.disabled=disabled;return b}
+function openPanel(name){
+if(cancel)return
+if(!panel)backRun=running
+panel=name;pause();art.classList.add('sub');side.hidden=false;side.replaceChildren()
+if(!s?.dead)button(side,s?'일생으로':'탄생으로',closePanel,'cta')
+if(s&&!s.dead&&name!=='윤회록'){
+let g=add(side,'div','','grid');menus.forEach(n=>button(g,n,()=>openPanel(n),n===name?'on':''))
+add(side,'small',s.name+' · '+date()+' · '+fmt(s.money)+'문')
+}
+let title=t=>add(side,'h3',t),txt=t=>add(side,'p',t)
+title(name)
+if(name==='윤회록'||name==='일생'){
+if(s?.dead){title(s.name+' · 향년 '+age()+'세 · '+s.dead);txt('“'+s.epitaph+'”');line(realm(),nick());line('승리 '+s.wins+'회 · 방문 '+new Set(s.discovered).size+'곳','명성 '+s.fame+' · 악명 '+s.evil);txt('성품 '+traits().join(' · ')+' · '+s.body+' · '+s.stats.map((v,i)=>['건강','지능','외모','정신력','근골','오성','단전','검재'][i]+' '+v).join(' / '));txt(s.child?'아이는 해마다 당신이 좋아하던 꽃을 들고 산을 올랐다.':s.student?'남겨진 제자가 사문의 문을 다시 열었다.':'함께 걷던 사람들은 당신의 이야기를 오래 기억했다.');button(side,'새로운 삶',newLife,'cta')}
+if(s&&!s.dead)button(side,'현재 삶 포기',()=>{side.replaceChildren();title('현재 삶을 포기하시겠습니까?');txt('현재 진행 기록은 사라지며 사망 통계에 포함되지 않습니다.');button(side,'계속 살기',closePanel);button(side,'포기하고 다시 태어나기',newLife,'cta')})
+title('강호견문록 · 최근 '+book.length+'생')
+txt('경험한 사건 '+new Set(book.flatMap(b=>b.seen)).size+'종 · 이 브라우저에 자동 저장')
+book.forEach(b=>{let d=add(side,'details','');add(d,'summary',b.name+' · '+b.age+'세 · '+b.realm);add(d,'p',b.ep);let l=add(d,'div','','scroll');b.logs.forEach(a=>add(l,'p',a.join('　')))})
+return}
+if(name==='인물'){
+let tabs=add(side,'div','','grid'),info=add(side,'div','')
+function view(i){
+info.replaceChildren()
+Array.from(tabs.children).forEach((el,j)=>el.classList.toggle('on',i===j))
+if(i===0)s.stats.forEach((v,j)=>{let known=s.level===0||j<3||s.skill>0&&j!==6||s.qi>=5
+let el=add(info,'details','');add(el,'summary',['건강','지능','외모','정신력','근골','오성','단전','검재'][j]+'　'+(!known?'미발견':s.level===2?(v>65?'뛰어남':'보통'):v+' / 100'));add(el,'p',known?['타고난 건강','학습과 사고','첫인상','위기 대처','육체의 잠재력','수련 효율','내공 잠재력','검술 적성'][j]:'무공 입문과 운기를 통해 알아보세요.')})
+else if(i===1){add(info,'p',age()<12?'어린 시절의 선택이 성품을 빚는 중입니다. 열두 살 봄에 성품이 자리를 잡습니다.':'성품 · '+traits().join(' · ')+'\n성품에 따라 열리는 선택지가 달라지고, 관전 중 캐릭터의 선택에도 반영됩니다.');Object.entries(AX).forEach(([k,[a,b]])=>{let v=s.persona?.[k]||0,r=add(info,'div','','rowline persona');add(r,'span',b);let m=add(r,'div','','pmeter');add(m,'i','').style.left=(50+Math.max(-10,Math.min(10,v))*4.5)+'%';add(r,'span',a);add(r,'b',v?(v>0?a:b)+' '+Math.abs(v):'중간')})}
+else add(info,'p',[null,null,s.level===0||age()>12?s.body:'아직 발견하지 못했습니다.','현재 건강 '+num(s.health)+' · '+(s.health<40?'요양이 필요합니다.':'기력이 남아 있습니다.'),s.injury?'내상으로 수련 효율이 떨어졌습니다. 약방을 찾아가세요.':'현재 확인된 부상이 없습니다.'][i])
+}
+;['능력치','성격','체질','건강','부상·질병'].forEach((t,i)=>button(tabs,t,()=>view(i)));view(0)
+line('정보 공개',['쉬움','보통','어려움'][s.level]);line('선택 빈도',['적게','보통','자주'][s.freq]);act('빈도 변경',()=>s.freq=(s.freq+1)%3)
+}
+if(s.event&&['무공','장비','지도','문파','생업','인연'].includes(name)){txt('현재 갈림길의 선택을 먼저 마쳐 주세요.');return}
+if(name==='무공'){
+line(realm(),'내공 '+num(s.qi)+'년')
+if(!s.skill){txt('입문 전입니다. 열두 살부터 무관에서 배울 수 있습니다.');act('무관 입문 · 800문',()=>effect({skill:1,money:-800}),age()<12||s.money<800);return}
+tech().forEach((t,i)=>{let star=Math.min(10,1+num(Math.sqrt(s.exp[i]*1.3)));let r=line((i===s.focus?'◆ ':'')+t+' · '+star+'성');button(r,'살펴보기',()=>{selectedArt=i;openPanel(name)});let d=add(side,'div','','meter');add(d,'span','').style.width=star*10+'%'})
+title(tech()[selectedArt]);txt(selectedArt===1&&tech()[1]!=='태극검법'?'발끝부터 기운을 끌어올려 상대가 중심을 잃는 순간을 노린다.':arts[selectedArt][4]);act('주력 수련 지정',()=>{s.focus=selectedArt;s.plan=0})
+act('무공 창안 · 무학 60 이상',()=>{s.custom=pick(['월하','청풍','비연'])+pick(['구검','십삼검','쾌검']);log(s.custom+'을 창안하였다.')},s.skill<60||!!s.custom)
+line('무학',num(s.skill));act('생사결 도전',()=>event('비무장','생명을 잃을 수 있다. 그래도 나설까?',['도전한다','검을 들었다.',{fight:power()+2}],['물러난다','다음 기회를 기다렸다.',{}]),age()<12)
+}
+if(name==='장비'){
+for(let [k,label] of [['weapon','검'],['suit','호신갑']]){let price=800*(1+s[k]);line(label+' · '+s[k]+'단계','전투력 +'+s[k]*(k==='weapon'?5:3));act('구입·재련 '+price+'문',()=>{s.money-=price;s[k]++},s.money<price||s[k]>=8)}
+line('환약',s.pills+'개');let cost=s.expensive===regions[s.region]?900:450
+act('약방 '+cost+'문',()=>{s.money-=cost;s.pills++},s.money<cost);act('복용하기',()=>{s.pills--;s.health=clamp(s.health+20/(1+s.uses++*.2));s.injury=false},!s.pills)
+}
+if(name==='인연'){
+if(age()>=12){title('가까운 사람들');for(let [k,v] of [['가족',s.family],['사부',s.master?Math.min(100,55+s.honor):0],['배우자',s.married?s.family:0]])if(v){let r=line(k,'호감 '+v);button(r,'교류 200문',()=>{s.money-=200;s.family=clamp(s.family+3);if(k==='사부'){s.honor++;s.skill+=.2}log(k+'와 함께 차를 마셨다.');save();openPanel(name)}).disabled=s.money<200}}
+
+line('가족','친밀 '+s.family);line('부모의 생업',s.origin[1]);if(s.master)line('사부',s.sect||'떠돌이 무인');if(s.married)line('배우자','백년가약');if(s.child)line('자녀','한 명');if(s.pet)line('동행',s.pet)
+act('혼례를 올린다 · 2냥',()=>{s.married=true;s.money-=2000;log('평생을 함께하기로 했다.')},age()<18||s.married||s.money<2000)
+act('유기견을 돌본다',()=>{s.pet='누렁이';s.petAge=age();log('누렁이가 집에 왔다.')},!!s.pet||age()<5)
+}
+if(name==='문파'){
+line(s.sect||'무소속',s.founded?'문주':'공헌 '+s.honor)
+if(!s.sect){act(sects[s.region]+' 입문 신청',()=>offer(),age()<10);act('문파 창설 · 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(s.sect+'을 세웠다.')},s.money<20000||age()<18)}
+else{line('직위',s.founded||s.honor>=100?(s.sect==='천마신교'?'천마':s.sect==='개방'?'방주':'문주'):s.honor>=55?'장로':s.honor>=20?'내문제자':'외문제자');act('사문을 떠난다',()=>{log(s.sect+'을 떠났다.');s.sect='';s.honor=0;s.founded=false})}
+if(s.sect)act('사문 의뢰 수행',()=>{s.honor+=3;s.mission=age();event('표행 지원','사문의 약재를 노리는 무리가 나타났다.',['맞서 싸운다','행렬의 선두에 섰다.',{fight:45,honor:5}],['호위를 고용한다','행렬을 안전하게 이끌었다.',{money:-700}])},s.mission===age())
+line('명성 '+s.fame,'악명 '+s.evil);line('수배',s.crime>0?s.crime+'년':'없음')
+}
+if(name==='지도'){
+txt(s.trip?'이동 중 · '+s.trip.left+'개월 남음':'12세부터 지역을 선택해 이동합니다. 여비 300문')
+let points=[[150,113],[88,69],[245,167],[45,133],[177,67],[257,95],[202,132],[40,26]]
+side.insertAdjacentHTML('beforeend','<svg id="map" viewBox="0 0 320 200"><path d="M40 26L88 69 45 133 150 113 177 67 257 95 245 167 202 132 150 113 88 69" stroke="currentColor" opacity=".3" fill="none" stroke-dasharray="3 3"/>'+points.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')" tabindex="0" role="button"><circle r="'+(i===s.region?7:3)+'"/><text text-anchor="middle" y="20">'+regions[i]+'</text></g>').join('')+'</svg>')
+all('#map g').forEach((el,i)=>{el.onclick=()=>{if(i===s.region||s.trip||age()<12||s.money<300)return;s.money-=300;s.trip={to:i,left:3+Math.abs(i-s.region)};log(regions[i]+'으로 길을 떠났다.');save();closePanel()};el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
+regions.forEach((x,i)=>line(x,sects[i]))
+}
+if(name==='생업'){
+line('주업',jobs[s.job]);line('부업',jobs[s.side]||'없음');line('빚',fmt(s.debt)+'문')
+if(age()<12)txt('열두 살부터 일할 수 있습니다.')
+jobs.forEach((t,i)=>{let r=line(t);for(let k of ['job','side'])button(r,k==='job'?'주업':'부업',()=>{s[k]=i;openPanel(name);save()}).disabled=age()<12||i===s.job||i===s.side||age()<i+12})
+act('1냥 빌리기',()=>effect({money:1000,debt:1000}),s.debt>=5000||age()<12);act('빚 갚기',()=>{let n=Math.min(s.money,s.debt);s.money-=n;s.debt-=n},!s.debt||!s.money)
+act('객잔 매입 · 10냥',()=>{s.money-=10000;s.shop=true},s.shop||s.money<10000||age()<18);if(s.shop)txt('객잔이 매달 145문을 벌어들입니다.')
+if(age()%3===0&&!s.seen.includes('경매'+age()))act('정기 경매 · 3냥',()=>{s.seen.push('경매'+age());s.money-=3000;s.weapon+=2;log('경매에서 검을 낙찰받았다.')},s.money<3000)
+else txt('정기 경매는 세 해마다 열립니다.')
+}
+if(name==='연표'){title('강호풍문록');s.news.slice(0,6).forEach(a=>txt(a.join('　')));title('일생의 기록');let l=add(side,'div','','scroll');s.logs.slice().reverse().forEach(a=>add(l,'p',a.join('　')))}
+}
+
+function newLife(){s=null;panel='';art.classList.remove('sub');side.hidden=true;save();birth()}
+q('#begin').onclick=()=>{s=create();log(origin[3]);art.classList.remove('born');running=true;clock=0;save();paint()}
+q('#archive').onclick=()=>openPanel('윤회록')
+q('#inspect').onclick=()=>openPanel('인물')
+q('#play').onclick=()=>{running=!running;paint()}
+q('#watch').onclick=()=>{s.auto=!s.auto;if(s.auto)running=true;save();paint()}
+all('#rates button').forEach(b=>b.onclick=()=>{speed=parseInt(b.textContent);running=true;paint()})
+menus.forEach(n=>button(q('#menu'),n,()=>openPanel(n)))
+;['⚔️','🏠','🧭','🪙','🍃'].forEach((t,i)=>{let b=button(q('#ways'),t,()=>{s.plan=i;save();paint()});b.title=plans[i]+' · '+['무공 연마','가족과 교류','강호 유랑','생업 집중','자유로운 생활'][i];b.setAttribute('aria-label',b.title);b.onmouseenter=b.onfocus=()=>q('#planHint').textContent=b.title;b.onmouseleave=b.onblur=()=>q('#planHint').textContent=plans[s.plan]+' 중심'})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel&&!s?.dead)closePanel()})
+q('#sound').onclick=()=>{
+if(melody){clearInterval(melody);melody=null;q('#sound').textContent='♫ 끔';return}
+ctxMusic??=new AudioContext();ctxMusic.resume();q('#sound').textContent='♫ 켬'
+function note(){let o=ctxMusic.createOscillator(),g=ctxMusic.createGain(),t=ctxMusic.currentTime;o.frequency.value=pick(cancel?[147,165,196,294]:[293.66,329.63,392,440,587.33]);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.045,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+2);o.connect(g).connect(ctxMusic.destination);o.start();o.stop(t+2)}
+note();melody=setInterval(note,1100)}
+try{theme(localStorage.getItem('gangho.theme')==='dark');let data=JSON.parse(localStorage.getItem(key));if(data){s=data.s;book=data.book}}catch{}
+if(s&&!s.persona){s.persona=Object.assign({brave:0,kind:0,honest:0,curious:0},s.m>=144?({신중함:{brave:-3},호방함:{brave:3},다정함:{kind:3},야심가:{honest:-3}}[s.trait]||{}):{});if(s.m>=144)s.flags.push('persona');s.trait=traits()[0]}
+if(s){art.classList.remove('born');paint()}else birth()
+
+</script></html>
