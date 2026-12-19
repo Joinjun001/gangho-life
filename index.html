@@ -2168,7 +2168,7 @@ return true
 function create(){
 let r=regions.indexOf(origin[0].split(' · ')[0])
 let traces=book.filter(x=>x.sect||x.tech);let past=traces.length?pick(traces):null;return prepareLife({legacy:past&&{name:past.name,sect:past.sect,tech:past.tech},m:0,name:lifeName,sex:q('#gender').value||randomSex,origin,stats:scores.map(t=>Math.max(1,Math.round(t*.08))),talent:scores.slice(),drill:Array(8).fill(0),innate:innate.slice(),known:[],orphan:origin[1].startsWith('고아'),guard:origin[1].includes('산사')?'노스님':origin[1].startsWith('고아')?'주막 할멈':'',health,money:[0,2200,4800,9000][['가난함','빠듯함','보통','넉넉함'].indexOf(origin[2])]+1800,region:r,plan:4,level:q('#difficulty').selectedIndex,freq:q('#freq').selectedIndex,
-skill:0,qi:0,fame:0,evil:0,crime:0,family:origin[1].startsWith('고아')?30:55,heart:50,knowledge:0,sect:'',job:0,side:-1,debt:0,weapon:0,suit:0,pills:0,uses:0,focus:1,exp:[0,0,0,0],logs:[],news:[],seen:[],flags:[],auto:false,wins:0,trait:'무던함',persona:{brave:0,kind:0,honest:0,curious:0},body:chance(.05)?'천생무골':chance(.12)?'병약한 몸':'보통 체질',limit:55+num(Math.random()*33),next:13,discovered:[r],honor:0,trip:null,pet:'',married:false,child:false})
+skill:0,qi:0,fame:0,evil:0,crime:0,family:origin[1].startsWith('고아')?30:55,heart:50,knowledge:0,sect:'',job:0,side:-1,debt:0,weapon:0,suit:0,pills:0,uses:0,focus:1,exp:[0,0,0,0],logs:[],news:[],seen:[],flags:[],auto:false,wins:0,trait:'무던함',persona:{brave:0,kind:0,honest:0,curious:0},body:chance(.05)?'천생무골':chance(.12)?'병약한 몸':'보통 체질',limit:52+num(Math.random()*33),next:13,discovered:[r],honor:0,trip:null,pet:'',married:false,child:false})
 }
 function die(cause){
 if(s.dead)return
@@ -2286,7 +2286,7 @@ function findSite(guide){
 let places=Object.keys(hiddenPlaces).filter(n=>!s.sites?.[n]&&(guide||n!=='백설동'))
 if(!places.length)return false
 let n=guide&&places.includes('백설동')?'백설동':pick(places)
-let body=guide?'사흘 전 숲으로 사라졌던 흰 담비가 길목에 앉아 있다. 뒷발에 둥글게 남은 쇠덫 자국. 백령초다. 소매를 문 녀석이 자꾸만 고개를 돌린다.':'사냥꾼의 표식이 끊긴 자리에서 좁은 샛길 하나를 찾았다.'
+let again=s.cnt?.[guide?'흰 담비와의 재회':'지도에 없는 길'],body=guide?(again?'백령초가 또 길목에 앉아 있다. 이번에도 소매를 물고 산 쪽으로 고개를 돌린다. 녀석이 아는 길이 아직 남은 모양이다.':'사흘 전 숲으로 사라졌던 흰 담비가 길목에 앉아 있다. 뒷발에 둥글게 남은 쇠덫 자국. 백령초다. 소매를 문 녀석이 자꾸만 고개를 돌린다.'):(again?'지난번 샛길을 찾은 뒤로 산길이 달리 보인다. 오늘은 개울을 거슬러 오르다 이끼 덮인 돌계단 하나를 찾았다.':'사냥꾼의 표식이 끊긴 자리에서 좁은 샛길 하나를 찾았다.')
 event(guide?'흰 담비와의 재회':'지도에 없는 길',body+'\n'+hiddenPlaces[n][0],[guide?'백령초를 따라간다':'샛길을 더듬어 간다','비경 발견 · '+jo(n,'을를')+' 찾아 '+regions[s.region]+' 지도에 길을 그려 넣었다.',{discoverSite:n,...(guide?{martenGuide:true}:{})}],['다음에 다시 온다',guide?'백령초를 품에 안고 산을 내려왔다.':'부러진 가지를 세워 길목에 꽂았다.',{heart:1}])
 return true}
 const workBook=[
@@ -2631,7 +2631,7 @@ if(f.win){
 log('승리 · 검을 거두자 상대가 고개를 숙였다.');effect({skill:3,fame:4,wins:1,money:500});if(f.onWin)effect(hookFx(f.onWin))
 if(f.escort){s.honor+=10;log('약재를 한 궤짝도 잃지 않았다. 사문 공헌이 10 올랐다.');spread('호표객','약재를 실은 표차를 지켰다','홀로 산채 셋을 쑥대밭으로 만들었다')}
 else if(s.wins===1||s.wins%5===0)spread(s.wins===1?'일검객':'백전객','대결에서 승리를 거뒀다','맨손으로 장정 서른을 쓰러뜨렸다')}
-else{log('패배 · 어깨에 깊은 상처가 남았다.');s.injury=true;if(f.onLose){effect(hookFx(f.onLose));if(!s.dead)effect({health:-18})}else if(chance(.18))die('전사');else effect({health:-22+mastery(2)})}
+else{log('패배 · 어깨에 깊은 상처가 남았다.');s.injury=true;if(f.onLose){effect(hookFx(f.onLose));if(!s.dead)effect({health:-18})}else if(chance(s.skill<100?.1:.18))die('전사');else effect({health:-22+mastery(2)})}
 }
 function tick(){
 if(s.dead||s.event||s.fight)return
@@ -2655,7 +2655,7 @@ practice(p,a)
 if(s.injury&&chance(.05+s.stats[3]/1500)){s.injury=false;log('상처가 아물어 다시 수련할 수 있게 되었다.')}
 s.health=clamp(s.health+(a>60?-.11:.13)-(s.body==='병약한 몸'?.085:0)+(s.talent?(s.stats[0]-45)/2500:0))
 if(s.health<=0)return die('병사')
-if(a>=Math.min(realmIndex()===8?150:129,s.limit+num(Math.sqrt(s.skill)*1.02)+num(((s.talent?.[0]??55)-55)/6)-(s.innate?.includes('구음절맥')&&!s.flags.includes('yinheal')?25:0))){
+if(a>=Math.min(realmIndex()===8?150:129,s.limit+num(Math.sqrt(s.skill)*.6)+num(Math.max(0,s.family-60)/8)+num(Math.min(4,s.money/25000))+num(((s.talent?.[0]??55)-55)/6)-(s.innate?.includes('구음절맥')&&!s.flags.includes('yinheal')?25:0))){
 if(!s.last){s.last=true;let young=a<60,DL=young?(s.innate?.includes('구음절맥')&&!s.flags.includes('yinheal')?'구음절맥':'병사'):'노환';return event('마지막 봄',(young?(DL==='구음절맥'?'볕이 드는 한낮인데 손끝에 성에가 앉았다. 어릴 적 들은 경고가 떠올랐다. 마흔을 넘기기 어렵다던 그 말.\n':'아직 늙었다 하기엔 이른 나이다. 그런데 몸이 먼저 알았다. 이번 봄이 마지막이라는 것을.\n'):'창밖에 매화가 피었다. 몇 번째 보는 매화인지 이제 세지 않는다.\n')+'손끝이 차갑다. 숨이 길게 나갔다가 짧게 돌아온다. 기운이 서서히 흩어지는 것이 느껴진다.\n'+(s.married||s.child?'문밖에서 식구들의 낮은 말소리가 들린다. ':'방 안이 고요하다. ')+'마지막으로 무엇을 남길까?',['가족을 부른다','식구들이 머리맡에 둘러앉았다. 따스한 손을 잡고, 한 사람 한 사람의 이름을 불렀다. 마지막 이름을 부르고 눈을 감았다.',{death:DL}],['일생을 기록으로 남긴다','떨리는 손으로 붓을 들었다. 태어나던 날부터 오늘까지. 마지막 획을 긋고 붓을 내려놓았다.',{death:DL}],...(s.skill>20?[['마지막 초식을 펼친다',''+(young?'':'지팡이를 짚고 ')+'마당에 섰다. 평생 익힌 검로를 천천히 그렸다. 매화 꽃잎이 검 끝을 따라 흩날렸다.',{death:DL}]]:[]),['홀로 뒷산에 오른다','아무에게도 알리지 않고 뒷산에 올랐다. 어린 날 뛰놀던 마을이 한눈에 내려다보였다. 바위에 기대 앉아 해 지는 것을 보았다.',{death:DL}])}}
 if(chance(a<12?.00015:.00013)){let [c,t]=a<12?pick([['돌림병','마을에 돌림병이 돌았다. 온몸에 붉은 열꽃이 피어 사흘 밤낮을 앓았다. 어머니의 손이 끝까지 이마를 떠나지 않았다.'],['열병','한겨울 밤, 갑자기 열이 끓어올랐다. 아버지가 의원을 업고 고개를 넘어왔을 때는 숨이 이미 가늘었다.']]):pick([['낙마','고갯길에서 말이 뱀을 보고 놀라 뒷발로 섰다. 떨어지며 머리를 바위에 부딪쳤다.'],['실족','비에 젖은 산길에서 발을 헛디뎠다. 붙잡을 나뭇가지 하나 없는 벼랑이었다.'],['산사태','장마 끝에 뒷산이 무너져 내렸다. 피할 틈이 없었다.']]);log(kin(t));return die(c)}
 if(s.m%12===0){if(s.talent){s.prevStats=s.stats.slice();growStats();innateYear(a)}
@@ -2667,7 +2667,8 @@ if(s.married&&!s.child&&a<48&&chance(.23*(s.talent?.7+s.stats[2]/160:1))){s.chil
 if(s.pet&&a>s.petAge+14){log('늙은 '+jo(s.pet,'을를')+' 양지바른 곳에 묻었다.');s.pet=''}
 if(s.crime>0)s.crime--
 recordRealm()
-if(a<12)log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.','문밖에 핀 매화를 바라보았다.','처음으로 혼자 심부름을 했다.','나뭇가지로 흙바닥에 글씨를 썼다.'][a]:pick(['마을 아이들과 개울가를 달렸다.','서당 너머 글 읽는 소리를 들었다.','우물가에서 강호의 소문을 들었다.']))
+if(a===2&&s.origin?.[1]==='낙타 대상')log('대상 일을 접은 아버지가 하미 오아시스 마을에 흙집을 지었다. 천막 대신 지붕 아래서 자라게 되었다.')
+else if(a<12)log(a<6?['','첫 걸음을 떼었다.','내 이름을 소리 내어 불렀다.','문밖에 핀 매화를 바라보았다.','처음으로 혼자 심부름을 했다.','나뭇가지로 흙바닥에 글씨를 썼다.'][a]:pick(['마을 아이들과 개울가를 달렸다.','서당 너머 글 읽는 소리를 들었다.','우물가에서 강호의 소문을 들었다.']))
 else season()
 }
 if(s.m%12)recordRealm()
@@ -2692,7 +2693,7 @@ if(a>=10&&!s.flags.includes('parentsDead')&&!s.flags.includes('decline')&&!s.sec
 if(a>=12&&available('불에 녹지 않는 쇠')&&!s.items?.includes('한철 조각')&&chance(s.job===4?.07:.018))return event('불에 녹지 않는 쇠','풀무질을 멈춘 대장장이가 잿더미를 뒤적인다. 불길 속에서도 서리가 맺힌 쇳조각 하나가 집게 끝에 물려 나왔다.\n“이걸 쪼개려면 망치 잡을 손이 하나 더 있어야겠소.”',['함께 쇠를 두드린다','해 질 무렵에야 쇠가 갈라졌다. 대장장이가 작은 쪽을 내 손에 쥐여 주었다.',{health:-2,scroll:'한철 조각'}],['풀무를 밟고 품삯을 받는다','풀무에서 손을 떼자 땀에 젖은 엽전 꾸러미가 손에 들렸다.',{money:240}])
 if(a>=10&&p===2&&available('절벽 아래의 빛')&&chance(.25)){
 let rate=clamp(15+mastery(3)+s.stats[4]*.3+s.skill*.25+(s.pet?12:0))
-return event('절벽 아래의 빛','산길을 걷다 이상한 것을 보았다. 깎아지른 절벽 아래, 이끼 낀 바위틈에서 한 줄기 빛이 새어 나온다. 짐승의 눈빛도, 반딧불도 아니다.\n절벽은 열 길이 넘는다. 바위마다 이슬이 맺혀 미끄럽고, 아래쪽에서 물 흐르는 소리가 들린다.\n'+(s.level===0?'성공 가능성 약 '+num(rate)+'%':s.level===1?(rate<50?'발을 헛디디기 쉬워 보인다.':'발 디딜 틈이 군데군데 보인다.'):'골짜기에서 바람이 거세게 올라온다.'),['칡넝쿨을 잡고 내려간다','넝쿨을 손목에 감고 한 발씩 바위를 더듬어 내려갔다.',{risk:rate,p:{brave:1}}],['길을 재촉한다','빛을 등지고 걸음을 서둘렀다. 해 지기 전 마을에 닿았지만, 그날 밤 꿈에 그 빛이 나왔다.',{p:{brave:-1}}],['표식을 남기고 사람을 데려온다','바위에 칼로 표식을 새기고 마을로 내려가 밧줄과 사람을 구했다. 이튿날 돌아왔을 때 빛은 사라졌지만, 바위틈에서 이끼 낀 옻칠 약함을 건졌다. 안에는 밀랍으로 봉한 환약 한 알. 겉에 ‘대환단(大還丹) 반 알’이라는 글씨가 희미했다.',{pills:1,p:{brave:-1,curious:1}}],...(s.qi>=20?[['경공으로 단숨에 뛰어내린다','숨을 들이쉬고 몸을 던졌다. 바위 세 개를 디딘 끝에 소리 없이 내려섰다. 빛의 정체는 백골의 허리춤에서 반짝이던 청동 검패였다. 그 품에는 낡은 검보 『낙화검보(落花劍譜)』가 들어 있었다. 첫 장에 “꽃이 질 때처럼 힘을 빼라”는 한 줄이 적혀 있었다.',{skill:6,scroll:'낙화검보'}]]:[]))}
+return event('절벽 아래의 빛',(s.cnt['절벽 아래의 빛']?'또 그 빛이다. 몇 해 전 본 것과 닮은 빛이 이번엔 다른 골짜기 절벽 아래서 새어 나온다.':'산길을 걷다 이상한 것을 보았다.')+' 깎아지른 절벽 아래, 이끼 낀 바위틈에서 한 줄기 빛이 새어 나온다. 짐승의 눈빛도, 반딧불도 아니다.\n절벽은 열 길이 넘는다. 바위마다 이슬이 맺혀 미끄럽고, 아래쪽에서 물 흐르는 소리가 들린다.\n'+(s.level===0?'성공 가능성 약 '+num(rate)+'%':s.level===1?(rate<50?'발을 헛디디기 쉬워 보인다.':'발 디딜 틈이 군데군데 보인다.'):'골짜기에서 바람이 거세게 올라온다.'),['칡넝쿨을 잡고 내려간다','넝쿨을 손목에 감고 한 발씩 바위를 더듬어 내려갔다.',{risk:rate,p:{brave:1}}],['길을 재촉한다','빛을 등지고 걸음을 서둘렀다. 해 지기 전 마을에 닿았지만, 그날 밤 꿈에 그 빛이 나왔다.',{p:{brave:-1}}],['표식을 남기고 사람을 데려온다','바위에 칼로 표식을 새기고 마을로 내려가 밧줄과 사람을 구했다. 이튿날 돌아왔을 때 빛은 사라졌지만, 바위틈에서 이끼 낀 옻칠 약함을 건졌다. 안에는 밀랍으로 봉한 환약 한 알. 겉에 ‘대환단(大還丹) 반 알’이라는 글씨가 희미했다.',{pills:1,p:{brave:-1,curious:1}}],...(s.qi>=20?[['경공으로 단숨에 뛰어내린다','숨을 들이쉬고 몸을 던졌다. 바위 세 개를 디딘 끝에 소리 없이 내려섰다. 빛의 정체는 백골의 허리춤에서 반짝이던 청동 검패였다. 그 품에는 낡은 검보 『낙화검보(落花劍譜)』가 들어 있었다. 첫 장에 “꽃이 질 때처럼 힘을 빼라”는 한 줄이 적혀 있었다.',{skill:6,scroll:'낙화검보'}]]:[]))}
 if(!s.pet&&a>=8&&s.petAge==null&&available('눈처럼 흰 담비',1)&&chance(s.flags.includes('redfruit')?.3:.055)){return event('눈처럼 흰 담비','산길 옆 바위틈에서 낑낑대는 소리가 난다. 들여다보니 눈처럼 흰 담비 한 마리가 웅크리고 있다.\n뒷발에 사냥꾼의 쇠덫이 물려 있고, 하얀 털이 피로 물들었다. 담비는 이를 드러내며 으르렁거리지만 눈빛은 겁에 질려 있다.\n이런 털빛은 처음 본다. 장터에 가져가면 꽤 값이 나갈 것이다.',['덫을 풀고 상처를 치료한다','손등을 두 번 물렸다. 그래도 덫을 벌려 발을 빼내고 약초를 짓이겨 발라 주었다. 담비는 도망가지 않고 내 뒤를 따라왔다.'+(s.flags.includes('redfruit')?' 그 털빛을 보고서야 알았다. 혈영과 바위틈에 걸려 있던 흰 털의 주인이었다. 영물 담비라 산에서 귀한 풀을 찾아내는 재주가 있었다.':' 이 녀석은 산에서 귀한 풀 냄새를 기막히게 맡았다. 이름을 백령초라 지어 주었다.'),{pet:'백령초',petAge:a,p:{kind:2}}],['먹을 것을 두고 물러난다','말린 고기를 바위 위에 놓고 멀찍이 물러났다. 한참 뒤 돌아보니 고기도 담비도 사라지고 없었다. 덫만 벌어져 있었다.',{heart:2,p:{kind:1}}],['잡아서 장터에 판다','보자기로 담비를 감싸 장터로 갔다. 모피상이 눈을 반짝이며 은자를 세었다.',{money:1500,p:{kind:-2},evil:1}],['지나간다','못 들은 척 걸음을 옮겼다. 해가 저물었다.',{}])}
 if(s.crime>=3&&available('관아의 추적')&&chance(.4))return event('관아의 추적','객잔에서 국밥을 먹는데 문이 거칠게 열렸다. 붉은 띠를 두른 포쾌 셋이 들어선다. 맨 앞의 사내가 방문(榜文)을 펼쳐 들고 내 얼굴과 번갈아 본다.\n“이 자다. 목격자가 셋이야.”\n손님들이 슬금슬금 자리를 뜬다. 뒷문 쪽 창문이 반쯤 열려 있다.',['벌금을 낸다','은자 두 냥을 내밀었다. 포쾌는 돈을 세어 보더니 방문을 찢었다.',{money:-2000,crime:-s.crime}],['맞선다','젓가락을 내려놓고 일어섰다. 포쾌들이 일제히 칼을 뽑았다.',{fight:65,evil:4,p:{brave:1}}],['창문으로 도망친다','의자를 걷어차고 창밖으로 뛰어내렸다. 지붕을 세 개 넘고서야 호각 소리가 멀어졌다. 발목을 접질렸다.',{health:-5,p:{brave:1,honest:-1}}],['순순히 죄를 자백한다','두 손을 내밀었다. 옥에서 석 달을 보냈다. 나오던 날, 옥졸이 “당신 같은 사람은 처음 봤소” 하였다.',{crime:-s.crime,health:-6,evil:-3,p:{honest:2}}],['다른 이에게 누명을 씌운다','“저 사람이오. 내가 다 봤소.” 구석의 떠돌이를 가리켰다. 포쾌가 떠돌이를 끌고 나갔다.',{crime:-s.crime,evil:8,p:{honest:-3,kind:-2}},{honest:-3}])
 }
@@ -2755,6 +2756,7 @@ let affinity=Object.entries(fx.p||{}).reduce((v,[k,n])=>v+Math.sign(n)*Math.sign
 let w=Math.pow(3,Math.max(-2,Math.min(2,affinity)))*(need?1.6:1)
 if(gentle&&fx.evil>0)w=.005
 if(label==='발길을 돌린다')w*=Math.pow(.45,s.declined||0)
+if(fx.fight){let wp=Math.max(.07,Math.min(.96,.5+(power()+mastery(1)-fx.fight)/65));w*=Math.max(.05,wp*wp*2)}
 if(age()>=70&&(fx.fight||fx.risk||/도망|도주|달아나|뛰어내/.test(label)))w*=.02
 return w
 })
