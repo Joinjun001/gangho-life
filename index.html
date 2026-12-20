@@ -1825,7 +1825,7 @@ if(k==='item')return !!s.items?.includes(v)
 if(k==='realm')return Math.max(0,realmIndex())>=v
 return (k==='int'?(s.talent||s.stats)[1]:s[k]||0)>=v
 })}
-function tag(n){if(!n)return '';let E=Object.entries(n),[k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길',pupil:'제자',student:'곁의 제자'}[k]||k}
+function tag(n){if(!n)return '';let E=Object.entries(n),[k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길',pupil:'제자',student:'곁의 제자',honor:'공헌 '+v}[k]||k}
 function fxText(e){let r=[];for(let [k,v] of Object.entries(e||{})){if(k==='p'){for(let [a,n] of Object.entries(v))if(n)r.push(AX[a][n>0?0:1]+(Math.abs(n)>=3?' ▲▲':' ▲'));continue}
 if(k==='rel')for(let [key,n] of Object.entries(v))r.push(({seoha:'윤서하',senior:'사형',child:'자녀'})[key]+' 정 '+(n>0?'+':'')+n)
 if(k==='lose'&&v==='arm')r.push('한 팔을 잃었다 · 전투력 −15%')
@@ -2098,7 +2098,7 @@ stories.push([16+i,125,again,msg,[gifts[i],['가족에게 소식을 전한다','
 
 const regions=['호북성','섬서성','절강성','사천성','하남성','강소성','안휘성','신강'],sects=['무당파','화산파','청월문','사천당가','소림사','개방','남궁세가','천마신교'],styles=['태극검법','매화검법','취월십삼검','비침술','나한권','타구봉법','창궁검법','천마도법'],jobs=['농사','약초꾼','표사','의원','대장장이','상인'],realms=['삼류','이류','일류','절정','초절정','화경','현경','생사경','자연경'],plans=['수련','가족','탐색','생업','자유']
 let s,book=[],codex={},running=false,speed=1,interval,panel='',cancel,selectedArt=0
-const key='gangho.life.1',age=()=>Math.floor(s.m/12),date=()=>'천하력 '+(310+num((s.m+2)/12))+'년 '+((s.m+2)%12+1)+'월 · '+age()+'세',chance=p=>Math.random()<p,clamp=v=>Math.min(100,Math.max(0,v)),num=v=>Math.floor(v),escapeHtml=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=v=>num(v).toLocaleString('ko-KR'),power=()=>num((statPower()+s.skill+s.qi/2+gearBonus()+s.health/8)*(s.lost?.includes('arm')?.85:1)),realm=()=>s.skill<1?'일반인':realms[realmIndex()]+' '+steps[realmStep()%4],nick=()=>s.evil>=30?'혈수':s.fame>60?(SECT[s.sect]?.fame[1]||'검성'):s.fame>25?(SECT[s.sect]?.fame[0]||'청풍검객'):s.family>85?'효심 깊은 이':'무명',tech=()=>[s.sect?s.sect+' 심법':'토납법',s.custom||s.legacyArt||styles[sects.indexOf(s.sect)]||'기초검법','팔괘보','제운종']
+const key='gangho.life.1',age=()=>Math.floor(s.m/12),date=()=>'천하력 '+(310+num((s.m+2)/12))+'년 '+((s.m+2)%12+1)+'월 · '+age()+'세',chance=p=>Math.random()<p,clamp=v=>Math.min(100,Math.max(0,v)),num=v=>Math.floor(v),escapeHtml=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=v=>num(v).toLocaleString('ko-KR'),power=()=>Math.max(1,num((statPower()+s.skill+s.qi/2+gearBonus()+s.health/8)*(s.lost?.includes('arm')?.85:1))),realm=()=>s.skill<1?'일반인':realms[realmIndex()]+' '+steps[realmStep()%4],nick=()=>s.evil>=30?'혈수':s.fame>60?(SECT[s.sect]?.fame[1]||'검성'):s.fame>25?(SECT[s.sect]?.fame[0]||'청풍검객'):s.family>85?'효심 깊은 이':'무명',tech=()=>[s.sect?s.sect+' 심법':'토납법',s.custom||s.legacyArt||styles[sects.indexOf(s.sect)]||'기초검법','팔괘보','제운종']
 function log(t){meet(t);s.logs.push([date(),t])}
 function save(){try{localStorage.setItem(key,JSON.stringify({s,book,met,codex}))}catch{q('#date').title='저장 공간 부족'}}
 function weightedIndex(weights){
@@ -2118,6 +2118,14 @@ life.seasonCount??=0
 life.lastRealm??=life.skill<1?-1:Math.min(8,num(Math.sqrt(life.skill/7)))
 life.flags??=[]
 if(life.child&&life.childAt==null){let b=(life.logs||[]).find(x=>/아이가 태어났다/.test(x[1]));life.childAt=b?+(/(\d+)세/.exec(b[0])||[])[1]||num(life.m/12)-10:num(life.m/12)-10}
+{const lm=re=>{let d=(life.logs||[]).findLast?.(x=>re.test(x[1]))?.[0]||'',a=d.match(/(\d+)세/),m=d.match(/(\d+)월/);return a&&m?+a[1]*12+(+m[1]+9)%12:undefined}
+if(life.flags.includes('promise')&&!life.married&&!life.flags.includes('lostlove')&&!life.seen?.includes('삼 년 뒤')&&life.cnt['비가 그친 저녁']?.m==null)life.cnt['비가 그친 저녁']={n:1,m:lm(/삼 년만 기다려 달라/)??life.m}
+life.lastEv??=Object.values(life.cnt).reduce((m,x)=>Math.max(m,x?.m??0),0)||life.m
+if(life.arc?.ending)life.endAt??=lm(/^결말 · /)??life.m
+if(life.student)life.studentAt??=life.cnt['새로운 제자']?.m??life.cnt['다시 온 아이']?.m??life.cnt['처마 밑의 아이']?.m??life.m
+life.offerRewarded??=(life.logs||[]).some(x=>/^(혼자 익히겠다고 한다|집에 남는다) · /.test(x[1]||''))
+life.joinedOnce??=!!(life.sect&&!life.founded||life.leftAt!=null)
+life.due??=null}
 if(!life.arc&&!life.dead&&life.arc!==null){
 let ids=Object.keys(ARCS).filter(id=>(ARCS[id].beats[0]?.to??99)*12>=life.m),i=weightedIndex(ids.map(id=>Math.max(0,ARCS[id].weight(life))))
 life.arc??=i<0?null:newArc(ids[i])
@@ -2176,6 +2184,7 @@ skill:0,qi:0,fame:0,evil:0,crime:0,family:origin[1].startsWith('고아')?30:55,h
 }
 function die(cause){
 if(s.dead)return
+if(s.bequest){s.money-=Math.min(s.money,s.bequest);s.bequest=0}
 finishArc('fade')
 s.dead=cause;s.event=null;s.fight=null
 let last={병사:age()<12?'약한 몸이 끝내 계절을 넘기지 못했다. 머리맡의 약사발이 식어 갔다.':'오래 앓던 몸이 끝내 일어나지 못했다. 머리맡의 약사발이 식어 갔다.','내상 악화':'아물지 않은 내상이 단전을 갉아먹었다. 마지막 숨에 피 냄새가 섞여 있었다.',전사:'검이 손에서 미끄러졌다. 하늘이 기울며 상대의 발끝이 보였다.'}[cause];if(last)log(last)
@@ -2209,7 +2218,7 @@ if(k==='onWin'||k==='onLose'){if(s.fight)s.fight[k]=v;continue}
 if(k==='say'){log(fill(v));continue}
 if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()+mastery(1)-v)/65))),enemy:v};continue}
 if(k==='flag'){s.flags.push(v);s.moments??={};s.moments[v]=date();if(v==='oldmandead'&&s.masterName==='외팔이 노인'&&!s.flags.includes('mdead'))s.flags.push('mdead')}
-else if(k==='sect'){let r=sects.indexOf(v);if(r>=0&&r!==s.region){s.region=r;if(!s.discovered.includes(r))s.discovered.push(r)}s.sect=v;if(!s.joinedOnce){s.skill+=4;s.qi+=2;s.joinedOnce=1}s.flags=s.flags.filter(f=>f!=='mdead');s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';meet(s.masterName)}
+else if(k==='sect'){let r=sects.indexOf(v);if(r>=0&&r!==s.region){s.region=r;if(!s.discovered.includes(r))s.discovered.push(r)}if(s.flags.includes('mdead')&&s.masterName)(s.deadMasters??={})[s.masterName]=1;if(s.sect)(s.seniorRel??={})[s.sect]=s.rel.senior;s.rel.senior=s.seniorRel?.[v]??0;s.sect=v;if(!s.joinedOnce){s.skill+=4;s.qi+=2;s.joinedOnce=1}s.flags=s.flags.filter(f=>f!=='mdead');s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';if(s.deadMasters?.[s.masterName])s.flags.push('mdead');meet(s.masterName)}
 else if(k==='befriend'){s.friend||=who('벗')}
 else if(k==='student'){if(v&&!s.student)s.studentAt=s.m;s.student=v}
 else if(k==='death')die(v)
@@ -2217,7 +2226,7 @@ else if(typeof v==='number')s[k]=(s[k]||0)+v
 else s[k]=v
 }
 for(let k of ['health','family','heart'])s[k]=clamp(s[k])
-if(s.honor<0)s.honor=0
+if(s.honor<0)s.honor=0;if(s.evil<0)s.evil=0
 if(s.money<0){s.debt-=s.money;s.money=0}
 if(s.health<=0)die(s.injury?'내상 악화':'병사')
 }
@@ -2268,7 +2277,7 @@ function leaveRule(){return s.sect==='천마신교'?'교를 등지면 흑풍대�
 function leaveSect(){
 if(s.sect==='천마신교')s.pursuit=s.m+3+num(Math.random()*6)
 if(['소림사','무당파'].includes(s.sect)){log(jo(tech()[s.focus],'을를')+' 거두고 사문의 절학을 쓰지 않겠다고 맹세했다.');s.exp[s.focus]*=.5}
-s.leftAt=s.m;s.flags=s.flags.filter(f=>f!=='sealDeclined');delete s.cnt['봉인된 인함'];s.sect='';s.chief='';s.honor=0;s.founded=false;s.master=false;s.masterName='';s.sealAfter=0}
+if(s.flags.includes('mdead')&&s.masterName)(s.deadMasters??={})[s.masterName]=1;(s.seniorRel??={})[s.sect]=s.rel.senior;s.rel.senior=0;s.leftAt=s.m;s.flags=s.flags.filter(f=>f!=='sealDeclined');delete s.cnt['봉인된 인함'];s.sect='';s.chief='';s.honor=0;s.founded=false;s.master=false;s.masterName='';s.sealAfter=0}
 const commissions=[
 ['서고 정리','안전 · 공헌 3, 학식 2','좀먹은 장부를 펼치니 낱장 사이로 마른 은행잎이 우수수 쏟아졌다.',['등잔을 켜고 베껴 쓴다','동이 틀 무렵 마지막 글자에 먹이 말랐다.',{honor:3,knowledge:2}],['책을 볕에 말린다','뜰 가득 책장을 펼쳐 놓고 아래위를 뒤집었다.',{honor:2,heart:2}]],
 ['약초 채집','험로 · 공헌 6, 환약 1알, 건강 −4','절벽에 석곡이 노랗게 피었다. 비를 머금은 흙이 발밑에서 조금씩 무너진다.',['밧줄을 매고 내려간다','손바닥이 쓸렸지만 약낭을 가득 채웠다. 약당에서 환약 한 알을 내주었다.',{honor:6,pills:1,health:-4}],['개울가의 쑥을 벤다','젖은 쑥을 한 짐 져다 약당 처마에 걸었다.',{honor:2}]],
@@ -2304,7 +2313,7 @@ const workBook=[
 ['나루의 시세와 뱃삯을 따져 비단과 찻잎을 사들인다.',17,1,'지능',38]]
 function wage(i){return i*23+112}
 function accounts(p){
-let main=wage(s.job)*(p===3?2:1),side=s.side>=0?75:0,shop=s.shop?145:0,living=s.sect?50:105,child=s.child&&!(s.childAt!=null&&age()-s.childAt>=20)?40:0,wit=s.talent&&age()>=12?num(Math.max(0,(s.stats[1]-40)*1.2)):0
+let main=wage(s.job)*(p===3?2:1),side=s.side>=0?75:0,shop=s.shop?100:0,living=s.sect?50:105,child=s.child&&!(s.childAt!=null&&age()-s.childAt>=20)?40:0,wit=s.talent&&age()>=12?num(Math.max(0,(s.stats[1]-40)*1.2)):0
 return {main,side,shop,living,child,wit,net:main+side+shop+wit-living-child}}
 // ==ARCS BEGIN==
 const ARCS={
@@ -2416,7 +2425,7 @@ const MID=[
 [42,60,'혼담','중매쟁이가 대문을 두드렸다. 이웃 고을 포목점 집에서 {자녀}에게 혼담이 들어왔다고 한다.\n정작 {자녀:은는} 저녁상 앞에서 숟가락만 만지작거린다. 얼굴이 붉다. 마음에 둔 사람이 따로 있는 모양이다.',[
 ['아이 마음을 먼저 묻는다','밤에 마당에서 둘이 앉았다. 한참을 망설이던 아이가 이름 하나를 꺼냈다. 대장간 집 막내였다. 이듬해 봄, 대장간 마당에서 혼례를 치렀다.',{family:8,heart:4,money:-1500,p:{kind:1}}],
 ['좋은 자리니 서두른다','혼례는 성대했다. 아이는 끝까지 웃었다. 웃는 얼굴이 내 젊을 적과 똑같아서 오히려 마음에 걸렸다.',{family:2,fame:2,money:-2500}],
-['둘이 모은 돈으로 조촐히 치르게 한다','“너희 살림은 너희가 시작하거라.” 아이들이 모은 돈으로 대장간 마당에서 조촐한 혼례를 치렀다. 잔칫상은 작았지만 웃음소리는 컸다.',{family:2,heart:2}],['{배우자}에게 맡긴다','“당신이 나설 일이 아니에요.” {배우자:이가} 웃으며 나를 내보냈다. 어떻게 됐는지는 혼례 날에야 알았다. 대장간 집 막내였다.',{family:6,heart:2,money:-1200}]],()=>(s.child&&s.married&&s.childAt!=null&&age()-s.childAt>=18)&&!s.flags.includes('widowed')],
+['둘이 모은 돈으로 조촐히 치르게 한다','“너희 살림은 너희가 시작하거라.” 아이들이 모은 돈으로 대장간 마당에서 조촐한 혼례를 치렀다. 잔칫상은 작았지만 웃음소리는 컸다.',{family:2,heart:2}],['{배우자}에게 맡긴다','“당신이 나설 일이 아니에요.” {배우자:이가} 웃으며 나를 내보냈다. 어떻게 됐는지는 혼례 날에야 알았다. 대장간 집 막내였다.',{family:6,heart:2,rel:{child:5},money:-1200}]],()=>(s.child&&s.married&&s.childAt!=null&&age()-s.childAt>=18)&&!s.flags.includes('widowed')],
 [44,62,'무너진 돌다리','어릴 적 아이들을 건네주던 고향 돌다리가 지난 장마에 무너졌다. 마을 사람들은 나룻배 삯을 감당하지 못해 십 리를 돌아다닌다.\n이장이 머뭇거리며 말을 꺼낸다. “다리 놓을 돈이 모이질 않아서……”',[
 ['다릿돌 값을 댄다','석공 셋을 불러 다리를 다시 놓았다. 다릿목에 이름을 새기자는 걸 말렸다. 그래도 아이들은 그 다리를 내 이름으로 불렀다.',{money:-4000,fame:6,heart:5,p:{kind:1}}],
 ['직접 돌을 나른다','한 달 동안 아침마다 강가에서 돌을 날랐다. 마을 장정들이 하나둘 따라 나왔다. 다리는 볼품없었지만 튼튼했다.',{health:-5,fame:4,heart:6,skill:2,p:{honest:1}}],
@@ -2452,7 +2461,7 @@ const SOLO=[
 ['장작을 받고 아이도 받는다','“장작은 처마 밑에 쌓아라. 너는 이제 여기서 자고.” 석이가 장작을 떨어뜨렸다. 그리고 울었다.',{flag:'seoki',student:true,family:10,heart:7,p:{kind:1}}],
 ['장작값을 쳐서 돌려보낸다','엽전 몇 닢을 쥐여 주었다. 석이는 그 돈을 대문 앞에 가지런히 놓고 갔다.',{heart:-2,flag:'seoki_gone',p:{kind:-2}}]],()=>(!s.married&&(s.flags.includes('seoki_soon')||s.flags.includes('seoki_gone'))&&!s.flags.includes('seoki')&&yrs('처마 밑의 아이')>=1&&yrs('처마 밑의 아이')<=4)&&!s.student],
 [35,100,'첫 목검','밤새 대추나무 가지를 깎아 목검 하나를 만들었다. 석이 손에 맞게 한 치 짧게.\n아침상 옆에 목검을 놓아두자 석이가 숟가락을 든 채 굳었다. 내 얼굴과 목검을 번갈아 본다.',[
-['쥐는 법부터 가르친다','“검은 꽉 쥐는 게 아니다. 새를 쥐듯이.” 석이 손가락을 하나하나 고쳐 잡아 주었다. 처음 검을 쥐던 날 들은 말 그대로였다.',{skill:1,heart:5,family:4,p:{honest:1}}],
+['쥐는 법부터 가르친다','“검은 꽉 쥐는 게 아니다. 새를 쥐듯이.” 석이 손가락을 하나하나 고쳐 잡아 주었다. 나도 옆에서 같은 자세로 쥐어 보았다.',{skill:1,heart:5,family:4,p:{honest:1}}],
 ['마당 백 바퀴부터 시킨다','“검보다 다리가 먼저다.” 석이는 입을 내밀고 마당을 돌았다. 아흔 바퀴째에 쓰러졌다가 일어나서 열 바퀴를 마저 돌았다.',{heart:3,family:3,p:{brave:1}}]],()=>sk()&&sa()>=11&&!s.flags.includes('seoki_left')],
 [36,100,'석이의 열병','한밤중에 앓는 소리가 났다. 석이의 이마가 불덩이다. 헛소리로 누군가를 부르는데, 내 이름이 아니다. 먼저 간 제 어미 이름인 모양이다.\n의원 댁은 고개 너머 십 리. 밖에는 눈보라가 친다.',[
 ['업고 고개를 넘는다','석이를 업고 눈보라 속을 걸었다. 등에 닿은 열기가 무서웠다. 새벽에 의원이 문을 열었고, 사흘 뒤 석이가 눈을 떴다. 처음 한 말은 “사부님 발 괜찮아요?”였다.',{health:-8,family:8,heart:6,p:{kind:1,brave:1}}],
@@ -2477,7 +2486,7 @@ const SOLO=[
 ['“그 찐빵값 아직 안 갚았다.”','석이가 웃다가 울었다. 나도 웃었다. 그날 밤 석이가 내 발을 주물렀다. 오래전 처마 밑의 아이를 내가 돌보았던 것처럼.',{family:8,heart:8}],
 ['검결 한 줄을 남긴다','“검은 멈출 줄 알아야 검이다.” 평생 걸려 알게 된 말을 건넸다. 석이가 그 말을 받아 적지 않고 소리 내어 세 번 외웠다.',{heart:6,fame:3}]],()=>s.flags.includes('seoki_down')&&s.seen.includes('사조님')&&yrs('사조님')>=2]
 ]
-const PROMISE=[[21,60,'삼 년 뒤','약속한 삼 년이 지났다. {약방} 앞 멍석 위에 그때 받은 손수건을 펴 놓고 한참 앉아 있었다.\n{배우자:이가} 문을 열고 나왔다. {남:머리에 꽂은 비녀가|허리춤에 찬 낡은 약주머니가} 그날 것 그대로다. “……늦었어.”',[
+const PROMISE=[[21,150,'삼 년 뒤','약속한 삼 년이 지났다. {약방} 앞 멍석 위에 그때 받은 손수건을 펴 놓고 한참 앉아 있었다.\n{배우자:이가} 문을 열고 나왔다. {남:머리에 꽂은 비녀가|허리춤에 찬 낡은 약주머니가} 그날 것 그대로다. “……늦었어.”',[
 ['“기다려 줘서 고맙다.” 손을 내민다','{배우자:이가} 손을 잡았다. 그해 가을 작은 마당에서 절을 올렸다. 동네 아낙들이 “삼 년 묵은 국수”라며 웃었다.',{married:true,family:14,heart:4}],
 ['“아직 이루지 못했다.” 고개를 숙인다','{배우자:이가} 손수건을 도로 가져갔다. “그럼 이번엔 내가 안 기다릴게.” 그해 겨울, {배우자:은는} 이웃 고을로 {남:시집갔다|장가를 갔다}.',{flag:'lostlove',heart:-6}]],()=>s.flags.includes('promise')&&!s.married&&!s.flags.includes('lostlove')&&yrs('비가 그친 저녁')>=3]]
 const ye=()=>s.endAt==null?-1:(s.m-s.endAt)/12,endIs=(...k)=>k.includes(s.arc?.ending)
@@ -2497,7 +2506,7 @@ const AFTER=[[45,90,'등불 거는 밤','붉은 달이 떴던 그해로부터 �
 ['마군 역을 자청한다','“마군은 내가 하마.” 아이들이 와 소리를 지르며 막대기로 내 소매를 쳤다. 일부러 크게 쓰러져 주었다. 무릎이 좀 아팠다.',{heart:6,family:2}],
 ['진짜 이야기를 들려준다','붉은 달 아래 산마루의 이야기를 했다. 아이들은 끝까지 들었지만 마지막에 하나가 물었다. “근데 어르신은 어떻게 알아요?” 웃고 말았다.',{heart:3,fame:2}],
 ['웃으며 지나친다','등 뒤에서 아이들 다툼이 한참 이어졌다. 그 다툼이 듣기 좋았다.',{heart:2}]],()=>endIs('seal')&&ye()>=5],
-[40,70,'두 번의 제사','동짓날, 제상을 두 번 차렸다. 한 번은 내 아버지에게, 한 번은 이름도 모르는 도윤의 부모에게.\n두 번째 잔을 올린 도윤이 물었다. “스승님, 그날 제 부모님과 스승님의 아버지 사이에 무슨 일이 있었나요?”',[
+[40,70,'두 번의 제사','기일을 맞아 제상을 두 번 차렸다. 한 번은 내 아버지에게, 한 번은 도윤의 부모에게.\n두 번째 잔을 올린 도윤이 물었다. “스승님, 그날 제 부모님과 스승님의 아버지 사이에 무슨 일이 있었나요?”',[
 ['사실대로 말한다','그날 밤의 불, 장부, 연못가의 노인. 다 들은 도윤이 한참 말이 없었다. 이튿날 새벽, 도윤은 평소보다 일찍 마당에 나와 비질을 하고 있었다.',{family:5,heart:3,flag:'doyun_knows'}],
 ['아직은 말하지 못한다','“아직은 말할 용기가 없구나.” 도윤은 고개를 끄덕이고 더 묻지 않았다. 그 뒤로 목검을 놓지 않았다. 그게 마음에 걸렸다.',{skill:2,heart:-1}],
 ['함께 절만 한다','둘이 나란히 절했다. 누구에게 하는 절인지 몰라도 절은 절이다.',{heart:4}]],()=>endIs('disciple')&&ye()>=3],
@@ -2515,17 +2524,17 @@ const AFTER=[[45,90,'등불 거는 밤','붉은 달이 떴던 그해로부터 �
 ['그 장소에 데려간다','이튿날 아이 손을 잡고 길을 나섰다. 그 자리에 서자 아이가 말없이 내 손을 꼭 쥐었다.',{family:8,money:-200}]],()=>(!!s.child&&!!s.arc?.ending&&s.arc.ending!=='heir'&&ye()>=3&&age()-(s.childAt??age())>=10&&!s.seen.includes('아이의 물음'))&&age()-(s.childAt??age())<=19],
 [45,75,'의원 없는 고을','고을에 의원이 없다. 아픈 사람은 십 리 밖까지 업혀 간다. 지난겨울에는 업혀 가던 아이 하나가 고개를 넘지 못했다.\n이장이 장부를 펴 놓고 한숨을 쉰다. “의원 한 분 모셔 오려면 스무 냥은 있어야 한다는데…….”',[
 ['의원을 모셔 온다 · 20냥','스무 냥을 내놓았다. 봄이 오기 전 젊은 의원 하나가 약방 문을 열었다. 내 무릎도 그 의원 손에 한결 나아졌다.',{money:-20000,health:8,fame:6,heart:3},{money:20000}],
-['약재를 직접 구해 둔다','산을 돌며 약초를 캐 마을 창고에 말려 두었다. 의원은 못 되어도 급한 불은 끌 수 있다.',{money:-500,health:2,knowledge:1}],
-['형편이 닿지 않는다','고개를 저었다. 그날 밤 업혀 가던 아이 이야기가 오래 귀에 남았다.',{heart:-2}]],()=>s.money>=15000&&!s.flags.includes('hermit')&&!s.flags.includes('wanderold')],
+['약재를 직접 구해 둔다 · 500문','산을 돌며 약초를 캐 마을 창고에 말려 두었다. 의원은 못 되어도 급한 불은 끌 수 있다.',{money:-500,health:2,knowledge:1}],
+['형편이 닿지 않는다','고개를 저었다. 그날 밤 업혀 가던 아이 이야기가 오래 귀에 남았다.',{heart:-2}]],()=>s.money>=20000&&!s.flags.includes('hermit')&&!s.flags.includes('wanderold')],
 [45,80,'장로의 비고','사문 장로가 은밀히 불렀다. “그대가 쌓은 공이 넘친다. 그 공을 내놓으면 비고의 문을 한 번 열어 주겠네.”',[
-['공헌을 내고 비고에 든다','사흘 밤낮을 비고에서 지냈다. 나올 때 손끝에 새 검로 하나가 남아 있었다.',{honor:-20,skill:4,qi:2},{honor:120}],
-['그 공은 후배들 몫으로 둔다','“제 공은 아이들 밥값으로 써 주십시오.” 장로가 오래 웃었다.',{fame:3,heart:3}]],()=>!!s.sect&&s.honor>=100],
+['공헌 20을 내고 비고에 든다','사흘 밤낮을 비고에서 지냈다. 나올 때 손끝에 새 검로 하나가 남아 있었다.',{honor:-20,skill:4,qi:2},{honor:120}],
+['그 공은 후배들 몫으로 둔다','“제 공은 아이들 밥값으로 써 주십시오.” 장로가 오래 웃었다.',{fame:3,heart:3}]],()=>!!s.sect&&s.honor>=120],
 [55,90,'비석 앞의 손님','불탄 집터의 비석을 닦고 있는데 등 뒤에 인기척이 났다. 무명옷을 입은 늙은이 하나가 서 있다. 연못가에서 찻잔을 떨어뜨리던 그 사람의 집사였다.\n“대인의 기일이라 산소에 다녀오는 길이오. 대인을 벤 분이 어떤 얼굴로 늙었는지 한 번은 보고 싶었소.”',[
 ['함께 술을 따른다','비석 앞에 잔 두 개를 놓았다. 늙은이는 한참 망설이다 한 잔을 받았다. 둘 다 끝까지 아무 말도 하지 않았다. 잔을 다 비우고서야 그가 고개를 숙였다.',{heart:6,evil:-2}],
 ['“그 얼굴, 이제 보셨소.”','늙은이는 내 얼굴을 오래 보다가 돌아섰다. “생각보다 평범하구려.” 그 말이 그날 밤 내내 귓가에 남았다.',{heart:2}],
 ['대인의 무덤이 어디냐 묻는다','이튿날 그 산소에 올라 술 한 잔을 부었다. 비석에는 관직도 이름도 없이 ‘찻잔을 좋아한 사람’이라고만 적혀 있었다.',{heart:5}]],()=>endIs('revenge')&&ye()>=10],
 [72,100,'돌아온 도전자','대문 앞에 중년의 무인이 섰다. 허리의 검이 낯익다. 그 뒤에 열 살쯤 된 아이 하나가 고개를 빼꼼 내민다.\n{도전자} “제 제자에게 그날 이야기를 하다가, 직접 보여 드리고 싶어졌습니다.”',[
-['아이에게 찻잔 드는 법부터 가르친다','“검보다 찻잔이 먼저다.” 아이가 찻잔을 두 손으로 받쳐 들었다. 사내가 뒤에서 웃었다. 그날 자기도 그렇게 들었다고 했다.',{heart:7,fame:2}],
+['아이에게 찻잔 드는 법부터 가르친다','“검보다 찻잔이 먼저다.” 아이가 찻잔을 두 손으로 받쳐 들었다. 사내가 뒤에서 웃었다. 아이의 손을 보며 제 첫 방문을 떠올리는 눈치였다.',{heart:7,fame:2}],
 ['지팡이로 한 수 보여 준다','지팡이 끝이 마당 흙에 원 하나를 그렸다. 아이는 무엇을 본 건지 몰랐고, 사내는 알았다. 사내의 눈가가 붉어졌다.',{skill:1,heart:5}],
 ['사내와 마주 앉아 늙은 이야기를 한다','그도 이제 무릎이 시리다고 했다. 서로의 무릎을 두고 한참 웃었다. 아이는 마루 끝에서 졸았다.',{heart:6,family:2}]],()=>s.seen.includes('마지막 비무')&&yrs('마지막 비무')>=8&&!s.flags.includes('hermit')&&!s.flags.includes('wanderold')],
 [50,90,'인장의 무게','문파 창고 장부를 넘기다 손이 멈췄다. 올겨울 쌀이 석 달 치 모자란다. 그 아래 줄에는 지난달 산문을 나간 어린 제자들 이름이 적혀 있다. 먹일 입을 줄이려고 장로들이 내보낸 아이들이다.',[
@@ -2560,8 +2569,11 @@ const QUIET=[
 ['나루에서 온 기별','묵던 객잔 주인이 편지 한 통을 내민다. 고향 사람이 몇 고을을 돌고 돌아 보낸 것이다. 겉봉이 닳아 글씨가 반쯤 지워졌다.',[['답장을 쓴다','밤새 답장을 썼다. 내가 어디쯤 걷고 있는지 적다 보니 지나온 길이 한 권이었다.',{family:3,heart:2}],['고향 쪽으로 길을 꺾는다','한 달을 걸어 고향 어귀까지 갔다가, 마을 불빛만 보고 다시 돌아섰다.',{health:-2,family:5}],['편지를 품에 넣고 계속 걷는다','편지는 읽지 않았다. 품 안에서 종이가 바스락거릴 때마다 걸음이 가벼웠다.',{heart:3}]],1],
 ['길가의 비석','이름 모를 고개에서 비석 하나를 보았다. 이끼를 걷어 내니 오래전 이 고개를 지키다 죽은 무인의 이름이 나왔다.',[['이끼를 마저 걷어 낸다','해 질 녘까지 비석을 닦았다. 다 닦고 나니 내 이름이 아닌 게 이상하게 서운했다.',{heart:4}],['술 한 잔을 붓고 지나간다','호리병에 남은 술을 다 부었다. 고개를 넘는 바람이 술 냄새를 싣고 갔다.',{heart:3,health:1}]],1],
 ['골목의 빈집','이웃 노인이 떠난 뒤 비어 있던 골목 끝 집의 지붕이 장마에 내려앉았다. 아이들이 그 안에서 숨바꼭질을 한다.',[['직접 지붕을 고친다','사다리에 올랐다. 서까래 세 개를 올리고 내려오니 다리가 떨렸다.',{health:-2,fame:3}],['목수를 부른다 · 3냥','목수가 사흘 만에 지붕을 올렸다. 아이들은 그 집을 이제 우리 집이라 불렀다.',{money:-3000,health:2,fame:2,heart:2},{money:3000}],['젊은이들에게 방법을 가르친다','마당에 앉아 손짓으로 일렀다. 젊은이들이 서툴게 지붕을 올렸다. 조금 비뚤었다.',{knowledge:1,heart:3}]],2],
+['약초 말리는 볕','가을볕이 좋다. 산을 돌며 캔 약초를 암자 마당 멍석에 널었다. 이름을 아는 풀보다 모르는 풀이 더 많다.',[['이름을 하나씩 붙여 준다','모르는 풀마다 이름을 지어 붙였다. 아랫마을 젊은이가 그 이름을 받아 적어 갔다.',{knowledge:1,heart:3}],['아랫마을 약방에 보낸다','약초를 지게에 지워 보냈다. 약방에서 쌀 한 말이 올라왔다.',{money:300,heart:2}]],0],
+['객잔의 아이','묵던 객잔의 심부름하는 아이가 내 지팡이를 자꾸 힐끔거린다. 결국 묻는다. “할아버지, 그거 칼이에요?”',[['지팡이를 쥐여 준다','아이가 지팡이를 두 손으로 들고 허공을 베었다. 자세가 엉망이라 웃음이 났다. 손목 하나만 고쳐 주었다.',{heart:4}],['옛이야기 하나를 들려준다','아이는 끝까지 들었다. 이튿날 떠날 때 아이가 주먹밥 하나를 쥐여 주었다.',{heart:3,health:1}]],1],
+['처마 밑 제비','올해도 처마 밑에 제비가 돌아왔다. 몇 해째인지 이제 세지 않는다. 새끼들 입이 다섯이다.',[['제비 똥을 치우며 웃는다','마루 끝 제비 똥을 닦으며 혼잣말을 했다. 이웃이 누구와 이야기하느냐고 물었다.',{heart:4}],['아이들을 불러 보여 준다','골목 아이들이 처마 밑에 몰려와 숨을 죽였다. 새끼 하나가 처음 날았다. 아이들이 손뼉을 쳤다.',{heart:3,family:2}]],2],
 ['장날의 바둑판','{바둑판}',[['앉아서 한 판 둔다','세 판을 내리 졌다. 진 사람이 막걸리를 샀다. 그 막걸리가 이긴 날보다 맛있었다.',{heart:4,money:-50}],['훈수만 둔다','훈수 한 마디에 판이 뒤집혔다. 진 노인이 다음 장날엔 꼭 앉으라고 했다.',{heart:3,fame:1}]],2]]
-function quietScene(){s.lastEv=s.m;let home=s.flags.includes('hermit')?0:s.flags.includes('wanderold')?1:2,list=QUIET.filter(q=>q[3]===home&&q[0]!==s.lastQuiet&&(s.cnt[q[0]]?.n||0)<2);if(!list.length)return season(true);let q=pick(list);s.lastQuiet=q[0];return event(q[0],q[1],...q[2])}
+function quietScene(){let mon=(s.m+2)%12+1;let home=s.flags.includes('hermit')?0:s.flags.includes('wanderold')?1:2,list=QUIET.filter(q=>q[3]===home&&q[0]!==s.lastQuiet&&(s.cnt[q[0]]?.n||0)<2&&(q[0]!=='샘터가 얼었다'||[11,12,1,2].includes(mon)));if(!list.length)return false;let q=pick(list);s.lastQuiet=q[0];event(q[0],q[1],...q[2]);return true}
 const HERMIT=[[66,120,'암자의 손님','샘물을 길어 오는데 산길 아래서 숨찬 소리가 났다. 마을에서 올라온 젊은이가 떡 보따리를 내민다. “아랫마을에서 다들 안부를 물어요. 언제 내려오시냐고.”',[
 ['떡을 나눠 먹고 돌려보낸다','젊은이와 툇마루에 앉아 떡을 나눠 먹었다. 내려가는 뒷모습이 산모퉁이를 돌 때까지 보았다.',{heart:5,family:2}],
 ['한 철만 내려가 본다','오랜만에 마을에 내려갔다. 다들 반가워했지만 사흘째 되는 날 샘물 소리가 그리워 다시 올라왔다.',{family:4,heart:3}]],()=>s.flags.includes('hermit')&&yrs('빈 암자')>=1],
@@ -2596,7 +2608,7 @@ const ELDER2=[
 [74,110,'유언','먹을 갈았다. 남길 것을 적어 두어야 할 때가 되었다. 붓이 자꾸 멈춘다. 남길 것보다 남기지 못한 것이 더 많이 떠오른다.',[
 ['가진 것을 식구들에게 나눈다','하나하나 이름을 적어 나눴다. 마지막 줄에 “싸우지 말 것”이라고 썼다가, 웃으며 한 줄을 더 보탰다. “싸우더라도 저녁은 같이 먹을 것.”',{family:6,heart:4},{kin:1}],['석이에게 남긴다','가진 것은 몇 줄이 안 되었다. 맨 끝에 “처마 밑에서 자던 아이에게”라고 썼다가 지우고 “내 제자에게”라고 고쳐 썼다.',{heart:6},{alone:1,flag:'seoki'}],['이웃 아이들에게 나눈다','장작을 날라 주던 골목 아이들 이름을 하나씩 적었다. 이름을 다 아는 줄 알았는데 세 아이는 끝내 이름을 몰랐다. “장작 쌓던 셋째 아이”라고 적었다.',{heart:5,fame:2},{alone:1}],
 ['마을에 서당 하나를 남긴다','가진 것을 모아 마을에 서당을 세우라고 적었다. 붓 한 자루가 사람 하나를 바꾸는 것을 본 적이 있다.',{fame:6,heart:5,money:-2000,p:{kind:1}}],
-['서당에 논을 사 준다 · 30냥','고을 서당 이름으로 논 열 마지기를 샀다. 소출로 가난한 집 아이들 붓값을 대라고 적었다.',{money:-30000,fame:10,heart:5},{money:30000}],['검결만 적어 남긴다','재물은 적지 않았다. 평생 쌓은 검결 몇 줄만 적었다. 누가 이걸 읽을지는 모르겠다. 읽을 사람은 찾아올 것이다.',{heart:4,fame:2}]]],
+['서당에 논을 사 준다 · 30냥','고을 서당 이름으로 논 열 마지기를 샀다. 소출로 가난한 집 아이들 붓값을 대라고 적었다.',{bequest:30000,fame:10,heart:5},{money:30000}],['검결만 적어 남긴다','재물은 적지 않았다. 평생 쌓은 검결 몇 줄만 적었다. 누가 이걸 읽을지는 모르겠다. 읽을 사람은 찾아올 것이다.',{heart:4,fame:2}]]],
 [76,110,'검을 묻다','이제 검이 무겁다. 뽑아 드는 것만으로 숨이 찬다. 평생 허리에 차던 검을 무릎에 놓고 오래 쓰다듬었다.',[
 ['뒷산 소나무 아래 묻는다','소나무 아래 검을 묻었다. 흙을 덮으며 처음 검을 쥐던 열 몇 살의 새벽이 떠올랐다.',{heart:6}],
 ['제자에게 보낸다','검을 기름 먹인 천에 싸서 제자에게 보냈다. 편지는 쓰지 않았다. 검이 다 말해 줄 것이다.',{heart:5,fame:2,flag:'swordGiven'},{pupil:1}],
@@ -2659,7 +2671,7 @@ function practice(p,a){if(!s.talent)return;let d=s.drill,up=(i,x)=>d[i]=Math.min
 ;[[[4,.003],[0,.002]],[[3,.002],[2,.0015],[1,.001]],[[0,.003],[3,.003],[4,.002]],[[1,.003],[4,.0015],[0,.001]]][p]?.forEach(([i,x])=>up(i,x))
 if(s.skill>0&&p===0){up(4,.002);up(5,.002);up(3,.001);up(6,s.focus===0?.0045:.002);up(7,s.focus===1?.0045:.0015)}
 let k=[6,7,7,1,4,3,7,4][sects.indexOf(s.sect)];if(k!=null)up(k,.001)}
-const statPower=()=>s.talent?((s.stats[3]-50)/10+(s.stats[4]-50)/8+(s.stats[7]-50)/8)*(s.skill>0?1:.4):0
+const statPower=()=>{if(!s.talent)return 0;let z=(s.stats[3]-50)/10+(s.stats[4]-50)/8+(s.stats[7]-50)/8;return z*(s.skill>0&&z>0?1:.4)}
 function innateYear(a){if(!s.innate?.length)return;let K=x=>{if(!s.known.includes(x)){s.known.push(x);return s.level>0}};let has=x=>s.innate.includes(x)
 if(has('과목불망')&&a===7&&K('과목불망'))log('서당 담 너머로 한 번 들은 천자문을 처음부터 끝까지 외웠다. 훈장이 붓을 떨어뜨렸다. 한 번 본 것은 잊지 않는 아이, 과목불망이었다.')
 if(has('괴력')&&a===10&&K('괴력'))log('장터에서 쌀가마를 번쩍 들어 올리자 어른들이 혀를 내둘렀다. 타고난 괴력이었다.')
@@ -2692,7 +2704,8 @@ if(a<12||a===s.lastTraining||!quiet&&a-(s.lastTraining??9)<3||s.seasonCount>=21)
 let wand=s.flags.includes('wanderold'),old=a>=55,key=wand?'wander':old?'old':s.sect;s.usedLines??=[]
 let choices=wand?WANDERL:old?AGEDL:TRAINLINES[s.sect]||TRAINLINES['무소속']||['장날 번 돈으로 해진 짚신을 갈았다.','가을볕에 이불을 널었다. 그날 밤에는 볕 냄새가 났다.','처마 밑에 매단 곶감을 이웃과 나누었다.']
 if(!s.seasons?.length||s.seasonSect!==key){s.seasons=choices.filter(x=>!s.usedLines.includes(x));s.seasonSect=key;if(!s.seasons.length)return}
-if(a>=50&&!s.agedLines){s.agedLines=1;s.seasons=s.seasons.concat(['새벽 수련을 반 시진 줄였다. 줄인 반 시진은 마당 비질로 채웠다.','검을 들기 전에 무릎부터 주물렀다. 그래도 검로는 젊을 때보다 곧았다.','젊어서 서두르던 초식을 반의반 빠르기로 펼쳤다. 비로소 그 초식의 뜻이 보였다.','눈을 감고 한나절 앉아 있었다. 바람이 어디서 와 어디로 가는지 알 것 같았다.'])}
+if(a>=50&&a<55&&!s.agedLines){s.agedLines=1;s.seasons=s.seasons.concat(['새벽 수련을 반 시진 줄였다. 줄인 반 시진은 마당 비질로 채웠다.','검을 들기 전에 무릎부터 주물렀다. 그래도 검로는 젊을 때보다 곧았다.','젊어서 서두르던 초식을 반의반 빠르기로 펼쳤다. 비로소 그 초식의 뜻이 보였다.','눈을 감고 한나절 앉아 있었다. 바람이 어디서 와 어디로 가는지 알 것 같았다.'])}
+s.seasons=[...new Set(s.seasons)].filter(x=>!s.usedLines.includes(x));if(!s.seasons.length)return
 let i=num(Math.random()*s.seasons.length)
 if(s.seasons[i]===s.lastSeason)i=(i+1)%s.seasons.length
 s.lastSeason=s.seasons.splice(i,1)[0];s.usedLines.push(s.lastSeason)
@@ -2707,7 +2720,7 @@ log(jo(tech()[s.focus],'이가')+' 손에 붙었다. '+realm()+'에 들어섰다
 }
 function event(title,body,...opts){
 s.cnt[title]={n:(s.cnt[title]?.n||0)+1,m:s.m}
-s.lastEv=s.m;let K=(s.orphan||s.flags.includes('parentsDead'))&&KINT.includes(title)?kin:x=>x;meet(fill(body));s.event={title,body:K(fill(body)),opts:opts.filter(o=>!((o[3]?.fam||o[3]?.kin||o[3]?.alone)&&!ok(o[3]))).map(o=>[K(fill(o[0])),K(fill(o[1])),...o.slice(2)])}}
+s.lastEv=s.m;let K=(s.orphan||s.flags.includes('parentsDead'))&&KINT.includes(title)?kin:x=>x;meet(fill(body));s.event={title,body:K(fill(body)),opts:opts.filter(o=>!((o[3]?.fam||o[3]?.kin||o[3]?.alone)&&!ok(o[3]))).map(o=>{let c=Math.max(0,-(o[2]?.money||0)),need=Math.max(0,c-Math.max(0,5000-s.debt)),n=o[3];if(c&&need>s.money)n={...(n||{}),money:Math.max(need,n?.money||0)};return [K(fill(o[0])),K(fill(o[1])),o[2],n,...o.slice(4)]})}}
 function choose(i){
 let a=s.event.opts[i];if(!a||!ok(a[3]))return
 let prefix=s.event.arc?'〔'+s.event.title+'〕 ':''
@@ -2733,7 +2746,7 @@ if(s.trip&&s.innate?.includes('역마살')&&s.trip.left>1&&chance(.3))s.trip.lef
 if(s.trip&&!--s.trip.left){s.region=s.trip.to;s.trip=null;s.discovered.push(s.region);log(regions[s.region]+'에 도착했다.')}
 if(a===12&&s.m%12===0&&s.skill===0&&chance(.3)){log('무관에서 무료로 기본 자세를 배웠다.');s.skill=1}
 if(a>=12){
-s.money+=accounts(p).net;if(p===1&&s.family>=100&&s.child&&s.m%12===0){s.rel.child=clamp((s.rel.child??0)+2)}if(s.debt>0&&s.money>3000){let r=Math.min(s.debt,s.money-3000,Math.max(50,num(accounts(p).net/2)));s.debt-=r;s.money-=r}
+s.money+=accounts(p).net;if(p===1&&s.family>=100&&s.child&&s.m%12===0){s.rel.child=clamp((s.rel.child??0)+2)}if(s.debt>0&&s.money>3000){let r=Math.min(s.debt,s.money-3000,Math.max(0,num(accounts(p).net/2)));s.debt-=r;s.money-=r}
 if(s.money<0){s.money=0;s.health-=.8}
 if(p===1)s.family=clamp(s.family+.55)
 if(s.skill>0){
@@ -2771,13 +2784,13 @@ if(s.m%12===0&&canSucceed()&&a<70&&available('봉인된 인함',2,1))return conf
 if(a<60&&!s.trip&&s.pet==='백령초'&&!s.martenGuide&&a>(s.petAge??0)&&s.m%6===0&&available('흰 담비와의 재회')&&findSite(true))return
 if(!s.trip&&p===2&&a>=10&&a<60&&s.m%3===0&&chance(.13)&&available('지도에 없는 길')&&findSite(false))return
 for(let [arr,ti,go] of [[PROMISE,'삼 년 뒤',()=>1],[SOLO,'석이의 하산',()=>s.flags.includes('seoki_wait')],[HERMIT,'암자의 손님',()=>yrs('빈 암자')>=2&&!s.seen.includes('샘가의 노루')],[AFTER,'낯선 나루',()=>yrs('빈 암자')>=2]]){let t=arr.find(x=>x[2]===ti);if(t&&a>=t[0]&&a<=t[1]&&!s.seen.includes(ti)&&go()&&t[5]()){s.seen.push(ti);return event(ti,t[3],...t[4])}}
-if(a>=60&&!s.due&&s.m-(s.lastEv??s.m)>=48)return quietScene()
+if(a>=60&&!s.due&&s.m-(s.lastEv??s.m)>=48&&quietScene())return
 if(s.m<s.next)return
 s.next=s.m+(a<12?[16,11,8][s.freq]+num(Math.random()*4):a<=40?[17,10,7][s.freq]+num(Math.random()*4):a<=60?[30,18,11][s.freq]+num(Math.random()*6):[38,24,14][s.freq]+num(Math.random()*8))
 if(arcDue(a)){if(s.due)s.next=s.m+1;return}
 let candidates=a<60?(a>=38?MID.concat(AFTER,SOLO,PROMISE,stories):SOLO.concat(PROMISE,stories)):ELDER.concat(ELDER2,HERMIT,AFTER,MID,SOLO,stories.filter(t=>t[0]>=50||/\{자녀|\{배우자/.test(t[3])||matters.some(m=>m[9]===t[2])))
 let mon=(s.m+2)%12+1,pool=candidates.filter(t=>a>=t[0]&&a<=t[1]&&!s.seen.includes(t[2])&&available(t[2],1)&&(!t[5]||t[5]())&&!((s.orphan||s.flags.includes('parentsDead'))&&!AFTER.includes(t)&&/(?<![할외])(아버지|어머니)(가 |께서|는 |를 |와 |께 )|부모님(이|께|을)/.test(t[3]+JSON.stringify(t[4]))))
-if(s.due){let t=pool.find(x=>x[2]===s.due);if(!t)s.due=null;else if(SEASONM[t[2]]?.includes(mon)){s.due=null;s.seen.push(t[2]);let past=matters.find(m=>m[9]===t[2]),memo=past&&s.moments?.[past[0]];return event(t[2],(memo?'〈'+memo+' · '+past[0]+'의 인연〉\n':'')+t[3],...t[4])}}
+if(s.due){let t=pool.find(x=>x[2]===s.due);if(!t)s.due=null;else if(SEASONM[t[2]]&&!SEASONM[t[2]].includes(mon)){s.next=s.m+Math.min(...SEASONM[t[2]].map(x=>(x-mon+12)%12));return}else{s.due=null;s.seen.push(t[2]);let past=matters.find(m=>m[9]===t[2]),memo=past&&s.moments?.[past[0]];return event(t[2],(memo?'〈'+memo+' · '+past[0]+'의 인연〉\n':'')+t[3],...t[4])}}
 if(!pool.length&&a>=12&&(s.sect||s.skill||a>=35))return season(true)
 if(a<60){
 if(s.innate?.includes('천살성')&&a>=14&&a<60&&chance(.1)&&available('피를 부르는 별')){s.flags.push('살성');return event('피를 부르는 별',pick(['객잔에서 국밥을 먹는데, 옆자리 사내가 일부러 내 발을 밟고 지나간다. 돌아보니 셋이 이쪽을 보며 웃고 있다.','좁은 고갯길에서 맞은편에서 오던 무사가 길을 비키지 않는다. 그의 손이 이미 칼자루에 가 있다.','장터 한복판에서 술 취한 낭인이 나를 가리키며 소리친다. “네놈, 어제 그놈이지?” 처음 보는 얼굴이다.'])+'\n이상하게도 이런 일이 자주 일어난다. 피가 피를 부르는 날이 있다.',['맞선다','물러설 마음이 없었다. 상대가 먼저 칼을 뽑았다.',{fight:Math.max(12,num(power()*.9+4)),p:{brave:1}}],['고개를 숙이고 물러난다','고개를 숙였다. 등 뒤에서 비웃음이 들렸지만, 오늘 피는 흐르지 않았다.',{heart:-2,p:{brave:-1}}])}
@@ -2799,7 +2812,7 @@ if(s.skill&&available('외나무다리',1)&&chance(.5))return event('외나무�
 if(!available('약장수의 봇짐',1))return season(true)
 event('약장수의 봇짐','길가 느티나무 아래 늙은 약장수가 주저앉아 있다. 봇짐 끈이 끊어져 약병들이 흙바닥에 굴러다닌다.\n“허리가…… 허리가 나가서…….” 노인이 신음한다. 봇짐 옆에는 묵직한 돈주머니가 아무렇게나 놓여 있다.\n오가는 사람은 없다.',['봇짐을 고쳐 메고 마을까지 업어 드린다','노인을 업고 십 리를 걸었다. 마을 어귀에서 노인이 흰 사기 약병 하나를 내 손에 쥐여 주었다. “설련환(雪蓮丸)이라네. 천산 꼭대기 눈 속에서 핀 연꽃으로 지은 거지. 숨이 넘어갈 때 한 알 삼키게.”',{pills:1,fame:1,p:{kind:1}}],['돈주머니를 슬쩍한다','허리를 굽혀 약병을 주워 주는 척하며 돈주머니를 소매에 넣었다. 동전 소리에 노인이 고개를 들었다.',{money:1300,evil:6,crime:4,p:{honest:-2}}],['약을 넉넉히 사 드린다 · 300문','“장사 공쳤으니 제가 몇 병 사지요.” 노인이 눈물을 글썽이며 약을 두 병 싸 주었다.',{money:-300,pills:2,p:{kind:1}},{money:300}],['약초 이야기를 청해 듣는다','노인을 그늘에 앉히고 허리를 주물러 드렸다. 노인은 고마워하며 약초 보는 법을 한참 들려주었다.',{knowledge:4,p:{curious:1}},{curious:2}])
 }
-function offer(far){let name=far||sects[s.region],P=SECT[name],dark=name==='천마신교'?{evil:3}:{},dec=far?{}:{flag:'decline'},go=far?' 그를 따라 '+regions[sects.indexOf(name)]+'까지 석 달을 걸었다.':'';event(far?'먼 곳의 손님':'사문의 초대',(far?'장날 객잔 앞에서 ':'마을 공터에서 ')+(s.flags.includes('tale')?'이야기꾼에게 들은 검법을 흉내 내고':'나뭇가지를 휘두르며 놀고')+' 있는데, '+(far?'낯선 ':'지나가던 ')+jo(P.who,'이가')+' 발을 멈췄다. '+(far?'먼 '+regions[sects.indexOf(name)]+'에서 볼일을 보러 왔다가 돌아가는 길이라 했다. ':'')+P.look+'.\n그가 한참 내 손목과 발놀림을 지켜보더니 다가와 어깨를 짚었다. 단단한 손이다.\n'+P.line+'\n“나는 '+name+'의 '+P.master+(/[가-힣]/.test(P.master.slice(-1))&&(P.master.charCodeAt(P.master.length-1)-44032)%28?'이다':'다')+'.”',['무릎 꿇고 입문한다','그 자리에서 세 번 절했다. 떠나던 날 새벽, 어머니는 대문 밖까지 따라 나와 오래 손을 흔들었다.'+go+' '+P.join,{sect:name,p:{brave:1},...dark}],['부모님 허락부터 받겠다고 한다','“집에 가서 여쭙고 오겠습니다.” 그가 웃었다. “효심이 있구나.” 부모님은 밤새 의논한 끝에 보따리를 싸 주셨다.'+go+' '+P.join,{sect:name,...(s.joinedOnce?{}:{family:3,p:{honest:1}}),...dark}],['혼자 익히겠다고 한다','“제 길은 제가 찾겠습니다.” 그는 어깨를 으쓱하고 기본 자세 하나만 일러 주고 떠났다. 그날부터 나무 검으로 그 자세를 수천 번 반복했다.',s.offerRewarded?{skill:.1}:{skill:1,p:{brave:1},offerRewarded:true}],['집에 남는다','“집안일을 거들어야 해서요.” 그는 아쉬운 얼굴로 돌아섰다. 그날 저녁, 가족과 둘러앉은 밥상이 유난히 따뜻했다.',{...dec,...(s.offerRewarded?{}:{family:5,offerRewarded:true})}],['무엇을 가르치는지 캐묻는다','“'+tech0(name)+'입니까? 내공은 언제 배웁니까?” 질문이 끝없이 이어지자 그가 껄껄 웃었다. “그 호기심이면 됐다. 따라오너라.”'+go+' '+P.join,{sect:name,knowledge:2,p:{curious:1},...dark},{curious:3}])}
+function offer(far){let name=far||sects[s.region],P=SECT[name],dark=name==='천마신교'?{evil:3}:{},dec=far?{}:{flag:'decline'},go=far?' 그를 따라 '+regions[sects.indexOf(name)]+'까지 석 달을 걸었다.':'';event(far?'먼 곳의 손님':'사문의 초대',(far?'장날 객잔 앞에서 ':'마을 공터에서 ')+(s.flags.includes('tale')?'이야기꾼에게 들은 검법을 흉내 내고':'나뭇가지를 휘두르며 놀고')+' 있는데, '+(far?'낯선 ':'지나가던 ')+jo(P.who,'이가')+' 발을 멈췄다. '+(far?'먼 '+regions[sects.indexOf(name)]+'에서 볼일을 보러 왔다가 돌아가는 길이라 했다. ':'')+P.look+'.\n그가 한참 내 손목과 발놀림을 지켜보더니 다가와 어깨를 짚었다. 단단한 손이다.\n'+P.line+'\n“나는 '+name+'의 '+P.master+(/[가-힣]/.test(P.master.slice(-1))&&(P.master.charCodeAt(P.master.length-1)-44032)%28?'이다':'다')+'.”',['무릎 꿇고 입문한다','그 자리에서 세 번 절했다. 떠나던 날 새벽, 어머니는 대문 밖까지 따라 나와 오래 손을 흔들었다.'+go+' '+P.join,{sect:name,...(s.joinedOnce?{}:{p:{brave:1}}),...dark}],['부모님 허락부터 받겠다고 한다','“집에 가서 여쭙고 오겠습니다.” 그가 웃었다. “효심이 있구나.” 부모님은 밤새 의논한 끝에 보따리를 싸 주셨다.'+go+' '+P.join,{sect:name,...(s.joinedOnce?{}:{family:3,p:{honest:1}}),...dark}],['혼자 익히겠다고 한다','“제 길은 제가 찾겠습니다.” 그는 어깨를 으쓱하고 기본 자세 하나만 일러 주고 떠났다. 그날부터 나무 검으로 그 자세를 수천 번 반복했다.',s.offerRewarded?{flag:'decline'}:{skill:1,p:{brave:1},offerRewarded:true}],['집에 남는다','“집안일을 거들어야 해서요.” 그는 아쉬운 얼굴로 돌아섰다. 그날 저녁, 가족과 둘러앉은 밥상이 유난히 따뜻했다.',{...dec,...(s.offerRewarded?{}:{family:5,offerRewarded:true})}],['무엇을 가르치는지 캐묻는다','“'+tech0(name)+'입니까? 내공은 언제 배웁니까?” 질문이 끝없이 이어지자 그가 껄껄 웃었다. “그 호기심이면 됐다. 따라오너라.”'+go+' '+P.join,{sect:name,...(s.joinedOnce?{}:{knowledge:2,p:{curious:1}}),...dark},{curious:3}])}
 function tech0(n){return styles[sects.indexOf(n)]||'검법'}
 
 let clock=0,backRun=false,ctxMusic,melody
@@ -3038,7 +3051,7 @@ add(b,'b',kin+'　'+n)}
 if(!s.sect){
 line('현재 소속','무소속')
 action(side,sect+' 입문 신청 · 10세부터'+(s.leftAt!=null&&s.m-s.leftAt<24?' · 하산 뒤 두 해가 지나야 한다':''),()=>offer(),age()<10||!!s.trip||s.leftAt!=null&&s.m-s.leftAt<24)
-action(side,'문파 창설 · 18세부터 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18)
+action(side,'문파 창설 · 18세부터 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18||!!s.trip)
 }else{
 title('사문 내 직위');line('공헌 '+s.honor,realm())
 let names=['외문제자','내문제자','장로',role]
@@ -3047,7 +3060,7 @@ if(rank<3){gauge(side,s.honor/ranks[rank+1][0]);if(rank===2)action(side,s.m<s.se
 title('사문의 일');txt(s.mission===age()?'올해 맡은 일을 마쳤다. 내년 봄에 새 일감이 온다.':'해마다 한 가지 일을 맡을 수 있다.')
 for(let [t,note,body,...opts] of commissions){
 let m=folio(t);add(m,'small',note)
-action(m,'맡는다',()=>{s.mission=age();event(t,body,...opts)},s.mission===age())}
+action(m,'맡는다'+(t==='약재 호송'&&age()<12?' · 12세부터':''),()=>{s.mission=age();event(t,body,...opts)},s.mission===age()||t==='약재 호송'&&age()<12)}
 title('하산');txt('떠나면 직위와 공헌을 모두 잃는다. '+leaveRule())
 action(side,'사문을 떠난다',()=>event('문패를 내려놓다',leaveRule()+' 지금까지 쌓은 공헌과 직위는 되찾을 수 없다.',['문패를 돌려준다',jo(s.sect,'을를')+' 떠났다. 산문이 닫히는 소리가 고갯마루까지 따라왔다.',{leaveSect:true}],['다시 품에 넣는다','문패를 쥔 손에 힘이 들어갔다.',{}]))}
 line('명성 '+s.fame,'악명 '+s.evil);line('수배',s.crime>0?s.crime+'년':'없음')
@@ -3106,9 +3119,9 @@ add(c,'small',min+'세 이상'+(stat?' · '+stat+' '+target+' 이상':'')+(missi
 action(c,main&&active?'현재 주업':'주업으로 삼는다',()=>{if(sideJob)s.side=-1;s.job=i;log('주업으로 '+jo(t,'을를')+' 택했다.')},main||!!missing.length)
 action(c,sideJob?'부업을 놓는다':'부업으로 삼는다',()=>{s.side=sideJob?-1:i;log(jo(t,'을를')+(sideJob?' 그만두었다.':' 부업으로 삼았다.'))},main||(!sideJob&&!!missing.length))})
 title('전장과 저잣거리')
-action(side,'1냥 빌리기 · 한도 5냥',()=>effect({money:1000,debt:1000}),s.debt>4000||!active)
-action(side,'빚 갚기 · '+silver(Math.min(s.money,s.debt)),()=>{let n=Math.min(s.money,s.debt);s.money-=n;s.debt-=n},!s.debt||!s.money)
-if(!s.shop)action(side,'객잔 매입 · 18세부터 10냥 · 월 145문',()=>{s.money-=10000;s.shop=true},s.money<10000||age()<18)
+action(side,'1냥 빌리기 · 한도 5냥',()=>{effect({money:1000,debt:1000});log('전장에서 1냥을 빌렸다.')},s.debt>4000||!active)
+action(side,'빚 갚기 · '+silver(Math.min(s.money,s.debt)),()=>{let n=Math.min(s.money,s.debt);s.money-=n;s.debt-=n;log('빚 상환 · '+silver(n))},!s.debt||!s.money)
+if(!s.shop)action(side,'객잔 매입 · 18세부터 10냥 · 월 100문',()=>{s.money-=10000;s.shop=true;log('객잔 하나를 사들였다.')},s.money<10000||age()<18)
 if(active&&age()%3===0&&!s.seen.includes('경매'+age())){
 let n=gearLevel('weapon'),item=gearBook.weapon[3][Math.min(8,n+2)][0]
 action(side,'정기 경매 · '+item+' 3냥',()=>{s.seen.push('경매'+age());s.money-=3000;improveGear('weapon',2);log('경매에서 '+jo(item,'을를')+' 낙찰받았다.')},s.money<3000||n>=8)}
