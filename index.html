@@ -2248,7 +2248,7 @@ if(k==='say'){log(fill(v));continue}
 if(k==='fight'){s.fight={win:chance(Math.max(.07,Math.min(.96,.5+(power()+mastery(1)-v)/65))),enemy:v};continue}
 if(k==='flag'){if(!s.flags.includes(v))s.flags.push(v);s.moments??={};s.moments[v]=date();if(v==='oldmandead'&&s.masterName==='외팔이 노인'&&!s.flags.includes('mdead'))s.flags.push('mdead')}
 else if(k==='sect'){let r=sects.indexOf(v);if(r>=0&&r!==s.region){s.region=r;if(!s.discovered.includes(r))s.discovered.push(r)}if(s.flags.includes('mdead')&&s.masterName)(s.deadMasters??={})[s.masterName]=1;if(s.sect)(s.seniorRel??={})[s.sect]=s.rel.senior;s.rel.senior=s.seniorRel?.[v]??0;s.sect=v;if(!s.joinedOnce){s.skill+=4;s.qi+=2;s.joinedOnce=1}s.flags=s.flags.filter(f=>f!=='mdead');s.master=true;s.masterName=SECT[v]?.master||'외팔이 노인';if(s.deadMasters?.[s.masterName])s.flags.push('mdead');meet(s.masterName)}
-else if(k==='retireSeal'){(s.retiredSects??={})[s.sect]=true;s.chief='';delete s.chiefNick}
+else if(k==='retireSeal'){(s.retiredSects??={})[s.sect]=true;s.chief='';delete s.chiefNick;delete s.chiefSince}
 else if(k==='cheatedOn'){s.cheatedOn??=v}
 else if(k==='befriend'){s.friend||=who('벗')}
 else if(k==='student'){if(v&&!s.student)s.studentAt=s.m;s.student=v}
@@ -2374,7 +2374,7 @@ beats:[
 ['고향으로 달려간다','사흘 밤낮을 달렸다. 마을 어귀 느티나무에 불이 붙어 있었다. 약방 앞에서 붉은 옷의 무리와 맞섰다.',{fight:38,onWin:{say:'마지막 한 놈이 쓰러지자 무리가 흩어졌다. 불탄 약방 앞에서 윤서하가 그을린 얼굴로 나를 보았다. 아무 말도 하지 않고 내 소매를 붙잡았다.',arc:{v:{hearth:1}},rel:{seoha:10},fame:5},onLose:{say:'무리를 끝까지 막지 못했다. 정신을 차렸을 때 마을의 절반이 재가 되어 있었다. 그래도 사람들은 내가 버틴 반 시진 동안 산으로 피했다.',arc:{v:{scar:1}},flag:'pharmacyBurned'},p:{brave:1,kind:1}}],
 ['연합의 소집에 응한다','연합 진영에서 사흘을 기다렸다. 본대는 오지 않았다. 나흘째, 고향이 불탔다는 소식이 왔다. 사람은 대부분 피했지만 약방은 재가 되었다.',{flag:'pharmacyBurned',arc:{v:{duty:1}},honor:5,heart:-6}],
 ['조각을 미끼로 협상한다','“너희가 찾는 건 내 머릿속에 있다.” 혈영당 무리 앞에 홀로 걸어 나가 역혈경 구결 한 줄을 읊었다. 그들의 눈빛이 달라졌다. 마을을 물리는 대가로 나는 그들의 객이 되었다.',{arc:{v:{ma:1,deal:1}},evil:5,p:{brave:1,honest:-1}},{arcv:{ma:1}}]]},
-{id:'hy6',from:28,to:39,need:()=>!!s.sect&&!s.flags.includes('seniorgone'),title:'사형의 붉은 눈',body:'사형 {사형}의 눈가가 붉다. 요즘 밤마다 홀로 산에 오른다는 소문이 돌았다. 연무장에서 그의 장력이 닿은 바위가 녹아내렸다. 그런 무공은 사문에 없다.\n그날 밤 사형이 나를 불러냈다. “너도 느꼈지. 이 힘이면 혈영당 따위 혼자서도 쓸어버린다.” 그의 손바닥이 붉게 달아올라 있다.',opts:[
+{id:'hy6',from:28,to:39,need:()=>!!s.sect&&!s.founded&&!s.flags.includes('seniorgone'),title:'사형의 붉은 눈',body:'사형 {사형}의 눈가가 붉다. 요즘 밤마다 홀로 산에 오른다는 소문이 돌았다. 연무장에서 그의 장력이 닿은 바위가 녹아내렸다. 그런 무공은 사문에 없다.\n그날 밤 사형이 나를 불러냈다. “너도 느꼈지. 이 힘이면 혈영당 따위 혼자서도 쓸어버린다.” 그의 손바닥이 붉게 달아올라 있다.',opts:[
 ['붙잡고 설득한다','“사형, 그 힘이 사형을 먹고 있어요.” 밤새 붙들고 이야기했다. 어린 날 첫 비무 이야기까지 나왔을 때, 사형이 무너지듯 주저앉았다. 붉은빛이 천천히 꺼졌다.',{arc:{v:{senior:1}},rel:{senior:15},p:{kind:1}},{rel:{senior:15}}],
 ['검을 뽑아 막는다','사형의 붉은 장력과 내 검이 맞부딪쳤다.',{fight:52,onWin:{say:'사형의 손목을 쳐서 장력을 흩뜨렸다. 쓰러진 사형이 눈을 감았다. “고맙다…… 끝까지 고맙다.” 붉은 눈빛이 걷혀 있었다.',arc:{v:{senior:1}},rel:{senior:5}},onLose:{say:'사형의 손바닥이 가슴을 스쳤다. 정신을 차렸을 때 사형은 사라지고 없었다. 그 뒤로 사형은 혈영당의 붉은 깃발 아래서 목격되었다.',arc:{v:{lostsenior:1}}},p:{brave:1}}],
 ['함께 익힌다','“가르쳐 줘요, 사형.” 사형이 웃었다. 그 웃음이 낯설었다. 그날부터 밤마다 함께 산에 올랐다. 내공이 들끓었다. 꿈속의 붉은 달이 점점 커졌다.',{arc:{v:{ma:2}},qi:6,evil:3,p:{honest:-1}}]]},
