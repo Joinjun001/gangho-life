@@ -1827,7 +1827,7 @@ if(k==='item')return !!s.items?.includes(v)
 if(k==='realm')return Math.max(0,realmIndex())>=v
 return (k==='int'?(s.talent||s.stats)[1]:s[k]||0)>=v
 })}
-function tag(n){if(!n)return '';let E=Object.entries(n).filter(([k])=>k!=='hide');if(!E.length)return '',[k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길을 택함',chief:'수장',hide:'',pupil:'제자',student:'곁의 제자',honor:'공헌 '+v}[k]||k}
+function tag(n){if(!n)return '';let E=Object.entries(n).filter(([k])=>k!=='hide');if(!E.length)return '';let [k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길을 택함',chief:'수장',hide:'',pupil:'제자',student:'곁의 제자',honor:'공헌 '+v}[k]||k}
 function fxText(e){let r=[];for(let [k,v] of Object.entries(e||{})){if(k==='p'){for(let [a,n] of Object.entries(v))if(n)r.push(AX[a][n>0?0:1]+(Math.abs(n)>=3?' ▲▲':' ▲'));continue}
 if(k==='rel')for(let [key,n] of Object.entries(v))r.push(({seoha:'윤서하',senior:'사형',child:'자녀'})[key]+' 정 '+(n>0?'+':'')+n)
 if(k==='lose'&&v==='arm')r.push('한 팔을 잃었다 · 전투력 −15%')
