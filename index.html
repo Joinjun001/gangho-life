@@ -1827,7 +1827,7 @@ if(k==='item')return !!s.items?.includes(v)
 if(k==='realm')return Math.max(0,realmIndex())>=v
 return (k==='int'?(s.talent||s.stats)[1]:s[k]||0)>=v
 })}
-function tag(n){if(!n)return '';let E=Object.entries(n),[k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길을 택함',chief:'수장',hide:'',pupil:'제자',student:'곁의 제자',honor:'공헌 '+v}[k]||k}
+function tag(n){if(!n)return '';let E=Object.entries(n).filter(([k])=>k!=='hide');if(!E.length)return '',[k,v]=E.find(([a,b])=>!ok({[a]:b}))||E[0];if(k==='fam'||k==='kin'||k==='alone')return '';return AX[k]?AX[k][v>0?0:1]:{int:'총명',skill:'무공',qi:'내공',money:'재물',arcv:'줄기 조건',rel:'인연',item:v,realm:realms[v],flag:'선행 사건',noflag:'이미 다른 길을 택함',chief:'수장',hide:'',pupil:'제자',student:'곁의 제자',honor:'공헌 '+v}[k]||k}
 function fxText(e){let r=[];for(let [k,v] of Object.entries(e||{})){if(k==='p'){for(let [a,n] of Object.entries(v))if(n)r.push(AX[a][n>0?0:1]+(Math.abs(n)>=3?' ▲▲':' ▲'));continue}
 if(k==='rel')for(let [key,n] of Object.entries(v))r.push(({seoha:'윤서하',senior:'사형',child:'자녀'})[key]+' 정 '+(n>0?'+':'')+n)
 if(k==='lose'&&v==='arm')r.push('한 팔을 잃었다 · 전투력 −15%')
@@ -1962,7 +1962,7 @@ const stories=[
  ['무릎 꿇고 사과한다','“제가 땄어요. 잘못했어요.” 영감은 혀를 차더니 “올여름 밭일로 갚아라” 하였다. 여름 내내 밭을 매며, 참외 한 개를 키우는 데 얼마나 많은 땀이 드는지 알았다.',{fame:2,p:{honest:3}}],
  ['칠복이가 시켰다고 한다','반은 사실이었다. 칠복이네 집에서 밤새 회초리 소리가 났다. 이튿날부터 칠복이는 나와 눈을 마주치지 않았다.',{p:{honest:-1,kind:-2},heart:-3}],
  ['끝까지 잡아뗀다','“제 것이 아니에요.” 영감은 말없이 짚신을 내려놓고 돌아갔다. 아버지가 영감을 따라가 참외 값을 치렀다. 그날 밤 아버지는 아무 말도 하지 않았다.',{family:-7,p:{honest:-3}}],
- ['모아 둔 돈으로 갚겠다고 한다','동전 주머니를 통째로 내밀었다. 영감은 주머니를 열어 보지도 않고 돌려주었다. “그 마음이면 됐다. 내년에는 먼저 물어보고 따거라.”',{p:{honest:2,kind:1},fame:1}]],()=>s.flags.includes('melon')],
+ ['모아 둔 돈으로 갚겠다고 한다','동전 주머니를 통째로 내밀었다. 영감은 주머니를 열어 보지도 않고 돌려주었다. “그 마음이면 됐다. 내년에는 먼저 물어보고 따거라.”',{p:{honest:2,kind:1},fame:1}]],()=>(s.flags.includes('melon'))&&yrs('참외밭')>=1],
 [6,10,'어머니의 열병','한밤중, 끙끙 앓는 소리에 잠이 깼다. 어머니의 이마가 불덩이 같다. 아버지는 장삿길에 나서 사흘째 돌아오지 않았다.\n의원 댁은 고개 너머 십 리. 달도 없는 밤이고, 고갯길에는 늑대가 나온다는 말이 있다.\n어머니가 잠꼬대처럼 내 이름을 부른다.',[
  ['횃불을 들고 고개를 넘는다','숨이 턱까지 차도록 달렸다. 덤불 속에서 무언가 번뜩였지만 멈추지 않았다. 새벽녘 의원과 함께 돌아왔을 때, 어머니는 내 얼굴을 보고 울었다.',{p:{brave:3,kind:1},family:6,health:-2}],
  ['밤새 물수건을 갈아 드린다','우물물을 길어 와 밤새 수건을 갈았다. 닭이 울 무렵 열이 조금 내렸다. 어머니는 오래도록 그 밤 이야기를 했다.',{p:{kind:3},family:5}],
@@ -2141,6 +2141,8 @@ if(life.student)life.studentAt??=life.cnt['새로운 제자']?.m??life.cnt['다�
 life.offerRewarded??=(life.logs||[]).some(x=>/^(혼자 익히겠다고 한다|집에 남는다) · /.test(x[1]||''))
 life.joinedOnce??=!!(life.sect&&!life.founded||life.leftAt!=null)
 life.due??=null}
+if(life.flags.includes('chiefRetired')&&!life.retiredSects&&life.sect&&!life.chief)life.retiredSects={[life.sect]:true}
+for(const o of life.event?.opts||[])if(o[2]?.chief===''){o[2]={...o[2],retireSeal:1};delete o[2].chief}
 if(!life.arc&&!life.dead&&life.arc!==null){
 let ids=Object.keys(ARCS).filter(id=>(ARCS[id].beats[0]?.to??99)*12>=life.m),i=weightedIndex(ids.map(id=>Math.max(0,ARCS[id].weight(life))))
 life.arc??=i<0?null:newArc(ids[i])
@@ -2222,7 +2224,7 @@ if(k==='discoverSite'){s.sites??={};s.sites[v]??={region:s.region,found:date()};
 if(k==='visitSite'){let site=s.sites?.[v];if(site&&!site.visited&&site.region===s.region){site.visited=date();effect(hiddenPlaces[v][3])}continue}
 if(k==='leaveSect'){leaveSect();continue}
 if(k==='takeSeal'){if(canSucceed()){s.chief=s.sect;s.fame+=8;spread(({무당파:'현무검주',화산파:'매화검존',청월문:'청월거사',사천당가:'만독가주',소림사:'불인',개방:'타구신개',남궁세가:'창궁검주',천마신교:'혈월천마'})[s.sect]||'금인객',s.sect+'의 인장을 받았다','하룻밤에 아홉 문파를 평정하고 수장에 올랐다');log(s.sect+'의 '+jo(SECT[s.sect]?.title||'문주','이가')+' 되었다.')}continue}
-if(k==='deferSeal'){s.sealAfter=s.m+24+num(Math.random()*24);continue}
+if(k==='deferSeal'){s.sealAfter=s.m+12+num(Math.random()*12);continue}
 if(k==='escort'){effect({fight:v});s.fight.escort=true;continue}
 if(k==='weapon'){improveGear(k,v);continue}
 if(s.drill&&typeof v==='number'&&v>0&&(k==='knowledge'||k==='heart'))s.drill[k==='knowledge'?1:3]=Math.min(.45,s.drill[k==='knowledge'?1:3]+v*(k==='knowledge'?.004:.003))
@@ -2571,6 +2573,10 @@ const AFTER=[[45,90,'등불 거는 밤','붉은 달이 떴던 그해로부터 {@
 ['장에 나가 새 줄을 사 온다','그날 밤 소월이 비파를 탔다. 서툰 곡이었다. 객잔에서 처음 들었던 그 곡이라는 걸 세 소절째에야 알았다.',{family:8,heart:5,flag:'sowolSong'}],
 ['끊긴 줄 그대로 한 곡 청한다','줄이 모자란 비파에서 반쯤 빈 곡이 나왔다. 빈 데는 소월이 흥얼거려 메웠다. 그게 더 좋았다.',{family:6,heart:6}],
 ['비파를 다시 올려 둔다','“다음에.” 소월이 먼저 말했다. 그 다음은 오지 않았다.',{heart:-2}]],()=>s.married&&!s.flags.includes('widowed')&&who('배우자')==='한소월'],
+[45,90,'붉은 달의 그림자','객잔 구석에서 국밥을 먹는데 옆자리가 조용해졌다. 내 소매 끝 붉은 수실을 본 것이다.\n주인이 떨리는 손으로 국밥값을 받지 않겠다고 한다. 문 앞에서 놀던 아이 하나만 나를 빤히 올려다본다. “{남:아저씨|아주머니}가 그 붉은 달이에요?”',[
+['“그런 사람은 없다.” 웃어 준다','아이는 고개를 갸웃하다 다시 놀러 갔다. 국밥값은 탁자 위에 두고 나왔다. 그 이름을 부정한 것이 몇 해 만인지 모르겠다.',{heart:4}],
+['국밥값을 두 배로 치른다','주인은 돈을 받고도 허리를 펴지 못했다. 두려움은 값을 치러도 사라지지 않는다. 그걸 아는 데 반평생이 걸렸다.',{evil:-2,heart:2,money:-100}],
+['“그렇다.” 하고 일어선다','객잔이 얼어붙었다. 문을 나서며 뒤를 돌아보지 않았다. 등 뒤에서 아이 울음이 터졌다. 붉은 달은 아직 지지 않았다.',{fame:3,evil:3}]],()=>endIs('heir')&&ye()>=5],
 [52,90,'문파의 송사','산문 아래 마을과 문파 사이에 물길 다툼이 났다. 문파 논에 물을 대느라 마을 아래 논이 말랐다는 것이다. 마을 이장이 문 앞에 꿇어앉았다.\n장로들은 “선대부터 쓰던 물길”이라며 인장만 찍어 주면 된다고 한다.',[
 ['물길을 반으로 나눈다','이튿날 아침 수문을 반만 열게 했다. 문파 논 몇 마지기가 말랐다. 가을에 마을에서 햅쌀 세 섬이 올라왔다. 장로들은 쌀을 보고서야 입을 다물었다.',{honor:-2,fame:5,heart:4}],
 ['선대의 관례를 따른다','인장을 찍었다. 이장이 일어나 절을 하고 돌아갔다. 그해 겨울 산문 아래 국밥집이 문을 닫았다. 제자들이 끼니를 사 먹던 곳이었다.',{honor:3,heart:-4}],
@@ -2592,7 +2598,7 @@ const AFTER=[[45,90,'등불 거는 밤','붉은 달이 떴던 그해로부터 {@
 [76,110,'무딘 검','검을 물려준 뒤로 허리에 찬 것은 장터 대장간에서 산 무딘 검이었다. 그 검도 이제 무겁다. 이름도 붙여 주지 못한 검을 무릎에 놓고 오래 쓰다듬었다.',[
 ['이 검도 묻는다','이름 없는 검을 소나무 아래 묻었다. 평생의 검은 이제 다른 손에 있다. 이걸로 셈이 맞았다.',{heart:6,flags:['swordGone','swordPine']}],
 ['검을 받은 이에게 편지를 쓴다','“네 허리의 검, 아직 녹슬지 않았느냐.” 답장은 한 줄이었다. “매일 닦습니다.”',{family:4,heart:3}]],()=>(s.flags.includes('swordGiven')&&s.skill>=20&&!s.flags.includes('wanderold'))&&!s.seen.includes('검을 묻다')],
-[76,110,'길 위에서 검을 풀다','{@준:고갯마루 주막 툇마루에서 허리의 검을 풀었다. 평생의 검은 제자에게 갔고, 이건 장터에서 산 무딘 쇠다. 그래도 이 쇳덩이를 지고 고개를 넘을 힘이 없다.|고갯마루 주막 툇마루에서 검을 풀었다. 이제 이 쇳덩이를 지고 고개를 넘을 힘이 없다.}',[
+[76,110,'길 위에서 검을 풀다','{@준:고갯마루 주막 툇마루에서 허리의 검을 풀었다. 평생의 검은 다른 손에 갔고, 이건 장터에서 산 무딘 쇠다. 그래도 이 쇳덩이를 지고 고개를 넘을 힘이 없다.|고갯마루 주막 툇마루에서 검을 풀었다. 이제 이 쇳덩이를 지고 고개를 넘을 힘이 없다.}',[
 ['길가 돌무더기 아래 묻는다','이름 모를 고개의 돌무더기 아래 검을 눕혔다. 지나는 길손들이 돌을 하나씩 얹고 가는 곳이다. 내 검 위에도 돌이 쌓일 것이다.',{heart:6,flags:['swordGone']}],
 ['주막 주인에게 맡긴다','“누가 이 검을 알아보거든 그냥 주시오.” 주인이 검을 대들보에 걸었다. 어느 집 대들보든 상관없었다.',{heart:4,fame:1,flags:['swordGone']}]],()=>s.flags.includes('wanderold')&&s.skill>=20],
 [40,58,'교두의 자리','사문에서 어린 제자 열두 명을 맡기겠다는 기별이 왔다. 첫날, 연무장에 선 아이들 가운데 하나가 목검을 거꾸로 쥐고 있다.',[
@@ -2657,7 +2663,7 @@ const ELDER2=[
 [74,110,'유언','먹을 갈았다. 남길 것을 적어 두어야 할 때가 되었다. 붓이 자꾸 멈춘다. 남길 것보다 남기지 못한 것이 더 많이 떠오른다.',[
 ['가진 것을 식구들에게 나눈다','하나하나 이름을 적어 나눴다. 마지막 줄에 “싸우지 말 것”이라고 썼다가, 웃으며 한 줄을 더 보탰다. “싸우더라도 저녁은 같이 먹을 것.”',{family:6,heart:4},{kin:1}],['석이에게 남긴다','가진 것은 몇 줄이 안 되었다. 맨 끝에 “처마 밑에서 자던 아이에게”라고 썼다가 지우고 “내 제자에게”라고 고쳐 썼다.',{heart:6},{alone:1,flag:'seoki'}],['이웃 아이들에게 나눈다','장작을 날라 주던 골목 아이들 이름을 하나씩 적었다. 이름을 다 아는 줄 알았는데 세 아이는 끝내 이름을 몰랐다. “장작 쌓던 셋째 아이”라고 적었다.',{heart:5,fame:2},{alone:1}],
 ['{@떠:고향 마을에 서당을 부탁한다|{@암:암자를 아랫마을 아이들 글방으로 내준다|마을에 서당 하나를 남긴다}}','{@떠:고향 마을에 서당을 세우라고 적어 객잔 주인에게 맡겼다.|{@암:내가 떠나면 이 암자를 아랫마을 아이들 글방으로 쓰라고 적었다. 샘물이 좋으니 먹 가는 물은 걱정 없을 것이다.|가진 것을 모아 마을에 서당을 세우라고 적었다.}} 붓 한 자루가 사람 하나를 바꾸는 것을 본 적이 있다.',{fame:6,heart:5,money:-2000,p:{kind:1}}],
-['서당에 논을 사 준다 · 30냥','고을 서당 이름으로 논 열 마지기를 샀다. 소출로 가난한 집 아이들 붓값을 대라고 적었다.',{bequest:30000,fame:10,heart:5},{money:30000}],['검결만 적어 남긴다','재물은 적지 않았다. 평생 쌓은 검결 몇 줄만 적었다. 누가 이걸 읽을지는 모르겠다. 읽을 사람은 찾아올 것이다.',{heart:4,fame:2}]]],
+['서당에 논을 사 준다 · 30냥','고을 서당 이름으로 논 열 마지기를 사 달라고 적었다. 소출로 가난한 집 아이들 붓값을 대라고 적었다.',{bequest:30000,fame:10,heart:5},{money:30000}],['검결만 적어 남긴다','재물은 적지 않았다. 평생 쌓은 검결 몇 줄만 적었다. 누가 이걸 읽을지는 모르겠다. 읽을 사람은 찾아올 것이다.',{heart:4,fame:2}]]],
 [76,110,'검을 묻다','이제 검이 무겁다. 뽑아 드는 것만으로 숨이 찬다. 평생 허리에 차던 검을 무릎에 놓고 오래 쓰다듬었다.',[
 ['뒷산 소나무 아래 묻는다','소나무 아래 검을 묻었다. 흙을 덮으며 처음 검을 쥐던 열 몇 살의 새벽이 떠올랐다.',{heart:6,flags:['swordGone','swordPine']}],
 ['제자에게 보낸다','검을 기름 먹인 천에 싸서 제자에게 보냈다. 편지는 쓰지 않았다. 검이 다 말해 줄 것이다.',{heart:5,fame:2,flag:'swordGiven',flags:['swordGone']},{pupil:1}],
@@ -2758,7 +2764,7 @@ let a=age()
 if(a<12||a===s.lastTraining||!quiet&&a-(s.lastTraining??9)<3||s.seasonCount>=21)return
 let wand=s.flags.includes('wanderold'),old=a>=55,key=wand?'wander':old?'old':s.sect;s.usedLines??=[]
 let choices=wand?WANDERL:old?AGEDL.concat(AGEB):TRAINLINES[s.sect]||TRAINLINES['무소속']||['장날 번 돈으로 해진 짚신을 갈았다.','가을볕에 이불을 널었다. 그날 밤에는 볕 냄새가 났다.','처마 밑에 매단 곶감을 이웃과 나누었다.']
-if(!s.seasons?.length||s.seasonSect!==key){s.seasons=choices.filter(x=>!s.usedLines.includes(x));s.seasonSect=key;if(!s.seasons.length)return}
+if(!s.seasons?.length||s.seasonSect!==key){s.seasons=choices.filter(x=>!s.usedLines.includes(x));s.seasonSect=key}
 if(a>=50&&a<55&&!s.agedLines){s.agedLines=1;s.seasons=s.seasons.concat(['새벽 수련을 반 시진 줄였다. 줄인 반 시진은 마당 비질로 채웠다.','검을 들기 전에 무릎부터 주물렀다. 그래도 검로는 젊을 때보다 곧았다.','젊어서 서두르던 초식을 반의반 빠르기로 펼쳤다. 비로소 그 초식의 뜻이 보였다.','눈을 감고 한나절 앉아 있었다. 바람이 어디서 와 어디로 가는지 알 것 같았다.'])}
 s.seasons=[...new Set(s.seasons)].filter(x=>!s.usedLines.includes(x));if(!s.seasons.length)return
 let av=s.seasons.filter(lineOK);if(!av.length){s.seasons=[...new Set(s.seasons.concat(choices.filter(x=>!s.usedLines.includes(x))))];av=s.seasons.filter(lineOK);if(!av.length)return}let x=av[num(Math.random()*av.length)];if(x===s.lastSeason&&av.length>1)x=av[(av.indexOf(x)+1)%av.length]
@@ -2803,7 +2809,7 @@ if(a===12&&s.m%12===0&&s.skill===0&&chance(.3)){log('무관에서 무료로 기�
 if(a>=12){
 s.money+=accounts(p).net;if(p===1&&s.family>=100&&s.child&&s.m%12===0){s.rel.child=clamp((s.rel.child??0)+2)}if(s.debt>0&&s.money>3000){let r=Math.min(s.debt,s.money-3000,Math.max(0,num(accounts(p).net/2)));s.debt-=r;s.money-=r}
 if(s.money<0){s.money=0;s.health-=.8}
-if(p===1)s.family=clamp(s.family+.55)
+if(p===1&&s.family<90)s.family=Math.min(90,s.family+.55)
 if(s.skill>0){
 let b=(p===0?.21:.064)*(1+s.stats[5]/110)*(s.body==='천생무골'?1.5:1)*(s.injury?.4:1)
 s.skill+=b*(s.talent&&s.focus===1?.8+s.stats[7]/250:1);s.qi+=b*(s.focus===0?.75:.36)*(s.talent?.6+s.stats[6]/125:1);s.exp[s.focus]+=b
@@ -2839,7 +2845,7 @@ if(s.m%12===0&&canSucceed()&&a<70&&available('봉인된 인함',2,1))return conf
 if(a<60&&!s.trip&&s.pet==='백령초'&&!s.martenGuide&&a>(s.petAge??0)&&s.m%6===0&&available('흰 담비와의 재회')&&findSite(true))return
 if(!s.trip&&p===2&&a>=10&&a<60&&s.m%3===0&&chance(.13)&&available('지도에 없는 길')&&findSite(false))return
 for(let [arr,ti,go] of [[MID,'늦은 귀향',()=>age()>=60&&chance(.06)],[ELDER,'제자의 하산',()=>!!s.student&&s.m-(s.studentAt??s.m)>=120&&chance(.06)],[stories,'짚신 한 짝',()=>s.flags.includes('melon')&&yrs('참외밭')>=1&&s.orphan],[stories,'흙 묻은 짚신',()=>s.flags.includes('melon')&&yrs('참외밭')>=1&&!s.orphan&&!s.flags.includes('parentsDead')],[PROMISE,'삼 년 뒤',()=>1],[SOLO,'석이의 하산',()=>s.flags.includes('seoki_wait')],[HERMIT,'암자의 손님',()=>yrs('빈 암자')>=1&&!s.seen.includes('샘가의 노루')],[AFTER,'낯선 나루',()=>yrs('빈 암자')>=1]]){let t=arr.find(x=>x[2]===ti);if(t&&a>=t[0]&&a<=t[1]&&!s.seen.includes(ti)&&go()&&t[5]()){s.seen.push(ti);return event(ti,t[3],...t[4])}}
-if(s.endAt!=null&&!s.afterDone&&ye()>=6&&ye()<=20){let AE=AFTER.filter(t=>t[5]&&/ye\(\)|endIs/.test(String(t[5])));if(AE.some(t=>s.seen.includes(t[2])))s.afterDone=1;else{let c=AE.filter(t=>a>=t[0]&&a<=t[1]&&t[5]());if(c.length&&!s.due&&s.m>=s.next){let c0=c.filter(t=>/endIs/.test(String(t[5])));s.afterDone=1;s.due=pick(c0.length?c0:c)[2]}}}
+if(s.endAt!=null&&!s.afterDone&&ye()>=6&&ye()<=20){let AE=AFTER.filter(t=>t[5]&&/endIs/.test(String(t[5])));if(AE.some(t=>s.seen.includes(t[2])))s.afterDone=1;else{let c=AE.filter(t=>a>=t[0]&&a<=t[1]&&t[5]());if(c.length&&!s.due&&s.m>=s.next){let c0=c.filter(t=>/endIs/.test(String(t[5])));s.afterDone=1;s.due=pick(c0.length?c0:c)[2]}}}
 if(a>=40&&(!s.due||s.m<s.next)&&s.m-(s.lastEv??s.m)>=(a>=60?48:36)){if(a>=60&&quietScene())return;let F=LETTERS.filter(q=>q[0]!==s.lastQuiet&&(s.cnt[q[0]]?.n||0)<3);if(F.length){let q=pick(F);s.lastQuiet=q[0];return event(q[0],fill(q[1]),...q[2])}}
 if(s.m<s.next)return
 s.next=s.m+(a<12?[16,11,8][s.freq]+num(Math.random()*4):a<=40?[17,10,7][s.freq]+num(Math.random()*4):a<=60?[30,18,11][s.freq]+num(Math.random()*6):[38,24,14][s.freq]+num(Math.random()*8))
@@ -2909,7 +2915,7 @@ function done(){if(!s.fight)return;cancel?.();cancel=null;arena.hidden=true;art.
 button(arena,'건너뛰기',done);cancel=window.duel(c,s.fight.win,done)
 }
 function autoChoice(){
-let o=s.event.opts,av=o.map((x,i)=>i).filter(i=>ok(o[i][3]))
+let o=s.event.opts,av=o.map((x,i)=>i).filter(i=>ok(costNeed(o[i])))
 if(!av.length)throw Error('선택 가능한 항목이 없음 · '+s.event.title)
 let gentle=(s.persona?.kind||0)>=3||(s.persona?.honest||0)>=3
 let weights=av.map(i=>{
@@ -3107,7 +3113,7 @@ add(b,'b',kin+'　'+n)}
 if(!s.sect){
 line('현재 소속','무소속')
 action(side,sect+' 입문 신청 · 10세부터'+(s.leftAt!=null&&s.m-s.leftAt<24?' · 하산 뒤 두 해가 지나야 한다':''),()=>offer(),age()<10||!!s.trip||s.leftAt!=null&&s.m-s.leftAt<24)
-action(side,'문파 창설 · 18세부터 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18||!!s.trip)
+action(side,'문파 창설 · 18세부터 20냥',()=>{s.founded=true;s.sect=pick(['백운','진월','현천'])+'문';s.chief=s.sect;s.money-=20000;log(jo(s.sect,'을를')+' 세웠다.')},s.money<20000||age()<18||!!s.trip)
 }else{
 title('사문 내 직위');line('공헌 '+s.honor,realm())
 let names=['외문제자','내문제자','장로',role]
